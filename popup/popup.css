@@ -23,6 +23,9 @@ button {
 button:hover:not(:disabled) { background: #2e2e38; }
 button:disabled { opacity: 0.45; cursor: default; }
 #marca button { padding: 1px 8px; margin-left: 4px; }
+#permiso { color: #ffcf70; }
+#permiso p { margin: 0 0 8px; }
+#permitir { border-color: #ffcf70; font-weight: 600; }
 label { display: flex; gap: 8px; align-items: center; padding: 4px 0; cursor: pointer; }
 label.fila { justify-content: space-between; }
 select { font: inherit; color: inherit; background: #24242c; border: 1px solid #4a4a56; border-radius: 4px; padding: 2px 4px; }

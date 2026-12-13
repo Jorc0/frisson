@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Frisson para YouTube",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Pasa el audio de YouTube de calidad baja a la original sin cortes, a mano (Q) o sola en la subida marcada de cada vídeo.",
   "permissions": ["storage"],
   "host_permissions": ["https://www.youtube.com/*", "https://music.youtube.com/*", "https://m.youtube.com/*"],
@@ -12,6 +12,7 @@
       "data_collection_permissions": { "required": ["none"] }
     }
   },
+  "background": { "scripts": ["src/fondo.js"] },
   "action": {
     "default_title": "Frisson para YouTube",
     "default_popup": "popup/popup.html"

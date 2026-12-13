@@ -7,6 +7,19 @@ const txtEstado = document.getElementById('estado');
 const txtMarca = document.getElementById('marca');
 const btnCambiar = document.getElementById('cambiar');
 const btnMarcar = document.getElementById('marcar');
+const secPermiso = document.getElementById('permiso');
+const ORIGENES = chrome.runtime.getManifest().host_permissions;
+
+// Firefox no da en la instalación el permiso de entrar en las webs a una extensión MV3: sin él,
+// los scripts no se cargan en YouTube.
+async function mirarPermiso() {
+  secPermiso.hidden = await chrome.permissions.contains({ origins: ORIGENES });
+}
+// request() tiene que salir directamente del clic: nada de await antes.
+document.getElementById('permitir').addEventListener('click', () => {
+  chrome.permissions.request({ origins: ORIGENES }).then(mirarPermiso);
+});
+mirarPermiso();
 
 for (const [clave, c] of Object.entries(L.CALIDADES)) selCalidad.add(new Option(c.nombre, clave));
 
