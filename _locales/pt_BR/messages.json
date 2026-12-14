@@ -528,7 +528,10 @@
     "message": "Círculo"
   },
   "p_visual_nota": {
-    "message": "Cinza e apagado durante o efeito; explode em cores quando o original volta. Ligado, o Frisson assume o áudio de cada vídeo, então outras extensões de áudio (equalizadores, amplificadores de volume) não conseguem usá-lo ao mesmo tempo."
+    "message": "Aparece quando você passa para o efeito, cinza e apagado; explode em cores quando o original volta e some alguns segundos depois. Nos vídeos em que você não aperta Q, nada é alterado."
+  },
+  "p_visual_musica": {
+    "message": "Só no YouTube Music"
   },
   "p_empezar": {
     "message": "Começar cada vídeo com o efeito"

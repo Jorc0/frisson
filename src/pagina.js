@@ -74,6 +74,7 @@
     video = v;
     grafo = grafos.get(v) || null;
     estado = 'alta';
+    visorHasta = 0;
     if (ajustes && seguirConEfecto()) inicioPendiente = true;
     for (const ev of EVENTOS) v.addEventListener(ev, alEvento);
     planificar();
@@ -387,6 +388,8 @@
       mover(g, 'mojado', e.mojado, t0, d);
     }
     if (hacia === 'alta' && estado === 'baja') destello = performance.now() + (modo === 'apertura' ? dur * 600 : 0);
+    if (hacia === 'baja' && estado !== 'baja') visorDesde = performance.now();
+    if (hacia === 'alta') visorHasta = 0;
     estado = hacia;
   }
 
@@ -406,8 +409,8 @@
       pintarVisor();
       return;
     }
-    // Para empezar en baja o para dibujar, el audio tiene que pasar ya por Frisson.
-    if (!grafo && (inicioPendiente || (visorPedido() && !video.paused))) {
+    // Para empezar en baja, el audio tiene que pasar ya por Frisson. Si no, no se toca hasta la primera Q.
+    if (!grafo && inicioPendiente) {
       enganchar().then(ok => { if (ok) planificar(); });
       return;
     }
@@ -419,6 +422,7 @@
   }
 
   function nuevoVideo() {
+    visorHasta = 0;
     inicioPendiente = !!idVideo && ajustes.activado && (ajustes.empezarEnBaja || seguirConEfecto());
     if (!inicioPendiente && grafo && estado === 'baja') cambiar('alta', { modo: 'corte' });
   }
@@ -437,6 +441,8 @@
     inicioPendiente = false;
     const hacia = estado === 'baja' ? 'alta' : 'baja';
     cambiar(hacia);
+    // Tras abrirse el sonido, el visualizador sigue un rato en color y luego se va.
+    if (hacia === 'alta') visorHasta = destello + VISOR_QUEDA;
     if (fin) fin.estado = hacia;
     avisar(L.t(hacia === 'baja' ? 'a_efecto' : 'a_original', { nombre: calidadActual().nombre }));
     pintarVisor();
@@ -465,9 +471,13 @@
 
   // ── Visualizador ────────────────────────────────────────────────────────────────────────────────
   // Dibuja lo que suena de verdad (después del efecto) encima del vídeo, por debajo de los controles de
-  // YouTube. En calidad baja va gris y sin agudos; al volver a la original se abre en color, con un destello.
+  // YouTube, solo mientras se usa Frisson: aparece con el efecto, gris y sin agudos; al volver a la original
+  // se abre en color, con un destello, y se desvanece unos segundos después.
 
   const BARRAS = 72;
+  const VISOR_QUEDA = 4000; // ms en color tras el destello
+  const VISOR_ENTRA = 400; // ms del fundido de entrada
+  const VISOR_SALE = 1500; // ms del fundido de salida (dentro de VISOR_QUEDA)
   let lienzo = null;
   let pincel = null;
   let dibujo = 0;
@@ -475,8 +485,12 @@
   let bandas = null;
   let pausadoDesde = 0;
   let destello = -Infinity;
+  let visorDesde = -Infinity; // cuándo se pasó al efecto
+  let visorHasta = 0; // hasta cuándo se ve, ya en la original
 
-  const visorPedido = () => !!ajustes && ajustes.activado && !!ajustes.visual && ajustes.visual !== 'no';
+  const visorPedido = () => !!ajustes && ajustes.activado && !!ajustes.visual && ajustes.visual !== 'no'
+    && (!ajustes.visualSoloMusica || location.hostname === 'music.youtube.com')
+    && (estado === 'baja' || performance.now() < visorHasta);
 
   function pintarVisor() {
     if (visorPedido() && grafo && video && !video.paused && !dibujo) dibujo = requestAnimationFrame(cuadro);
@@ -543,6 +557,8 @@
       return `hsla(${tono}, ${12 + 78 * abierto}%, ${58 + 18 * brillo}%, ${(0.38 + 0.4 * abierto + 0.2 * brillo) * alfa})`;
     };
     pincel.shadowBlur = 24 * brillo * r;
+    pincel.globalAlpha = Math.max(0, Math.min(1, (ahora - visorDesde) / VISOR_ENTRA,
+      estado === 'baja' ? 1 : (visorHasta - ahora) / VISOR_SALE));
     pincel.shadowColor = 'rgba(255, 207, 64, 0.9)';
     const estilo = ajustes.visual;
     if (estilo === 'circulo') dibujarCirculo(alturas, w, h, r, color);

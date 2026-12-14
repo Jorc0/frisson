@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.2
+
+- The visualizer only shows while you use Frisson: it appears with the effect and fades out a few seconds after the original comes back. Videos where you never press Q are left alone (Frisson no longer takes over their audio just to draw).
+- New option: visualizer only on YouTube Music.
+
 ## 0.6.1
 
 - Works in Chrome, Edge and Brave (version 121 or later) as well as Firefox: the same package for all of them.

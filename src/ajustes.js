@@ -8,7 +8,8 @@ var YFR_AJUSTES_BASE = {
   volumenBaja: 0, // dB de más o de menos para el efecto
   transicion: 'apertura', // 'corte' | 'fundido' | 'apertura'
   duracion: 1.5, // s que tarda el paso (no cuenta en 'corte')
-  visual: 'barras', // visualizador sobre el vídeo: 'no' | 'barras' | 'montana' | 'circulo'
+  visual: 'barras', // visualizador sobre el vídeo (solo mientras se usa el efecto): 'no' | 'barras' | 'montana' | 'circulo'
+  visualSoloMusica: false, // visualizador solo en music.youtube.com
   empezarEnBaja: false,
   seguirEnAutoplay: false, // si YouTube pasa solo al siguiente vídeo, seguir con el efecto
   avisos: true,

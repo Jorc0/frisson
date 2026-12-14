@@ -528,7 +528,10 @@
     "message": "Cerchio"
   },
   "p_visual_nota": {
-    "message": "Grigio e spento durante l'effetto; esplode a colori quando torna l'originale. Quando è attivo, Frisson prende l'audio di ogni video, quindi le altre estensioni audio (equalizzatori, amplificatori di volume) non possono usarlo contemporaneamente."
+    "message": "Compare quando passi all'effetto, grigio e spento; esplode a colori quando torna l'originale e sparisce qualche secondo dopo. I video in cui non premi Q restano intatti."
+  },
+  "p_visual_musica": {
+    "message": "Solo su YouTube Music"
   },
   "p_empezar": {
     "message": "Inizia ogni video con l'effetto"

@@ -528,7 +528,10 @@
     "message": "Círculo"
   },
   "p_visual_nota": {
-    "message": "Gris y apagado con el efecto; al volver a la calidad original se abre en color. Encendido, Frisson toma el audio de cada vídeo y otras extensiones de audio (ecualizadores, volumen extra) no pueden usarlo a la vez."
+    "message": "Sale al pasar al efecto, gris y apagado; al volver a la calidad original se abre en color y unos segundos después se va. En los vídeos donde no pulsas Q no se toca nada."
+  },
+  "p_visual_musica": {
+    "message": "Solo en YouTube Music"
   },
   "p_empezar": {
     "message": "Empezar cada vídeo con el efecto"

@@ -528,7 +528,10 @@
     "message": "圆环"
   },
   "p_visual_nota": {
-    "message": "效果期间它灰暗无光；回到原始音质时，一下子绽放出色彩。开启时，Frisson 会接管每个视频的音频，所以其他音频扩展（均衡器、音量增强器）无法同时使用。"
+    "message": "切换到效果时出现，灰暗无光；回到原始音质时一下子绽放出色彩，几秒后淡出。没有按 Q 的视频不会被改动。"
+  },
+  "p_visual_musica": {
+    "message": "仅在 YouTube Music"
   },
   "p_empezar": {
     "message": "每个视频都从效果开始"

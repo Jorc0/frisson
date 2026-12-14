@@ -528,7 +528,10 @@
     "message": "Cercle"
   },
   "p_visual_nota": {
-    "message": "Gris et terne pendant l'effet ; il éclate en couleurs quand l'original revient. Activé, Frisson prend en charge le son de chaque vidéo : les autres extensions audio (égaliseurs, boosters de volume) ne peuvent pas l'utiliser en même temps."
+    "message": "Il apparaît quand vous passez à l'effet, gris et terne ; il éclate en couleurs quand l'original revient, puis s'efface quelques secondes plus tard. Les vidéos où vous n'appuyez pas sur Q ne sont pas touchées."
+  },
+  "p_visual_musica": {
+    "message": "Seulement sur YouTube Music"
   },
   "p_empezar": {
     "message": "Démarrer chaque vidéo avec l'effet"

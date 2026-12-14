@@ -184,6 +184,7 @@ legend { padding: 0; margin-bottom: 4px; }
 }
 .casilla input:checked + span::before { transform: none; background: var(--oro); }
 .casilla input:focus-visible + span { outline: 1px solid var(--oro); outline-offset: 3px; }
+.casilla:has(:disabled) { opacity: 0.35; cursor: default; }
 .interruptor { margin-bottom: -6px; }
 
 @media (prefers-reduced-motion: reduce) {

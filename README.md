@@ -52,7 +52,7 @@ Every effect has its own sliders, named after what you would change in real life
 ## More settings
 
 - **Transition:** opens up (the sound blooms over a second or two), crossfade, or instant; duration from a fraction of a second to several seconds.
-- **Visualizer over the video:** bars, mountain or circle. Grey while the effect is on, in colour when the sound opens.
+- **Visualizer over the video:** bars, mountain or circle. It appears with the effect, grey, bursts into colour when the sound opens and fades out a few seconds later. Optionally, only on YouTube Music.
 - **Start every video with the effect**, so the next song is already "before".
 - **Keep the effect when YouTube autoplays the next video** (off by default). Only applies when a video ends on its own; picking another video by hand always starts in full quality.
 - Effect volume, short notices over the video, and the round on-page button can be adjusted or turned off.

@@ -90,6 +90,7 @@ function marcar(r) {
 function pintarDetalles() {
   salidaDuracion.textContent = L.unidad('s')(Number(form.elements.duracion.value));
   form.elements.duracion.disabled = form.elements.transicion.value === 'corte';
+  form.elements.visualSoloMusica.disabled = form.elements.visual.value === 'no';
   const vol = Number(form.elements.volumenBaja.value);
   salidaVolumen.textContent = vol === 0 ? t('p_igual') : `${vol > 0 ? '+' : '−'}${t('u_db', { v: L.numero(Math.abs(vol)) })}`;
   for (const r of form.querySelectorAll('input[type=range]')) marcar(r);
@@ -181,6 +182,7 @@ form.addEventListener('input', ev => {
       duracion: Number(e.duracion.value),
       volumenBaja: Number(e.volumenBaja.value),
       visual: e.visual.value,
+      visualSoloMusica: e.visualSoloMusica.checked,
       empezarEnBaja: e.empezarEnBaja.checked,
       seguirEnAutoplay: e.seguirEnAutoplay.checked,
       avisos: e.avisos.checked,

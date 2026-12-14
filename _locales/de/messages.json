@@ -528,7 +528,10 @@
     "message": "Kreis"
   },
   "p_visual_nota": {
-    "message": "Grau und blass während des Effekts; sobald das Original zurückkommt, explodiert sie in Farbe. Solange sie an ist, übernimmt Frisson den Ton jedes Videos, sodass andere Audio-Erweiterungen (Equalizer, Lautstärke-Booster) ihn nicht gleichzeitig nutzen können."
+    "message": "Sie erscheint, sobald du zum Effekt wechselst, grau und blass; wenn das Original zurückkommt, explodiert sie in Farbe und verschwindet ein paar Sekunden später. Videos, in denen du nie Q drückst, bleiben unberührt."
+  },
+  "p_visual_musica": {
+    "message": "Nur auf YouTube Music"
   },
   "p_empezar": {
     "message": "Jedes Video mit dem Effekt starten"

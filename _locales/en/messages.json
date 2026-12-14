@@ -660,7 +660,10 @@
     "message": "Circle"
   },
   "p_visual_nota": {
-    "message": "Grey and dull during the effect; it bursts into colour when the original comes back. While it's on, Frisson takes over each video's audio, so other audio extensions (equalizers, volume boosters) can't use it at the same time."
+    "message": "It appears when you switch to the effect, grey and dull, bursts into colour when the original comes back and fades out a few seconds later. Videos where you never press Q are left untouched."
+  },
+  "p_visual_musica": {
+    "message": "Only on YouTube Music"
   },
   "p_empezar": {
     "message": "Start every video with the effect"
