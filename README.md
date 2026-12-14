@@ -121,6 +121,7 @@ Frisson collects nothing and sends nothing anywhere. All audio processing happen
 - **Found a bug?** [Open an issue](https://github.com/Jorc0/frisson/issues/new?template=bug.yml).
 - **Speak one of the 11 languages natively?** Corrections to `_locales/<language>/messages.json` are very welcome. English (`_locales/en`) is the reference and carries notes for translators.
 - Code contributions: read [CONTRIBUTING.md](CONTRIBUTING.md) first.
+- **Want to say thanks?** Frisson is free and will stay free. If it gave you chills, you can buy me a coffee on [Ko-fi](https://ko-fi.com/jorc0) or [Buy Me a Coffee](https://buymeacoffee.com/jorc0).
 
 ## Development
 

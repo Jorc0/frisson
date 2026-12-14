@@ -14,9 +14,9 @@
 
 [Web](https://jorc0.github.io/frisson/index.es.html) · [Descargar](https://github.com/Jorc0/frisson/releases/latest) · [Cuéntanos qué tal](https://github.com/Jorc0/frisson/issues/new?template=feedback.yml) · [Read in English](README.md)
 
-<img src="docs/images/demo.gif" width="800" alt="Frisson en un vídeo: el panel dice 'The room next door' en letras grises borrosas y el visualizador está gris; se pulsa Q, el nombre pasa a un 'Original' dorado, el vello dibujado se eriza y el visualizador se llena de color">
+<img src="docs/images/demo.es.gif" width="800" alt="Frisson en un vídeo: el panel dice «En la habitación de al lado» en letras grises borrosas y el visualizador está gris; se pulsa Q, el nombre pasa a un «Original» dorado, el vello dibujado se eriza y el visualizador se llena de color">
 
-*El GIF no tiene sonido, y el sonido es lo importante: **[míralo con sonido](https://jorc0.github.io/frisson/images/demo.mp4)** (13 s).*
+*El GIF no tiene sonido, y el sonido es lo importante: **[míralo con sonido](https://jorc0.github.io/frisson/images/demo.es.mp4)** (13 s).*
 
 </div>
 
@@ -121,6 +121,7 @@ Frisson no recoge nada ni envía nada a ningún sitio. Todo el sonido se procesa
 - **¿Un fallo?** [Abre un issue](https://github.com/Jorc0/frisson/issues/new?template=bug.yml).
 - **¿Hablas como nativo alguno de los 11 idiomas?** Las correcciones de `_locales/<idioma>/messages.json` son muy bienvenidas. El inglés (`_locales/en`) es la referencia y lleva notas para quien traduzca.
 - Para aportar código, lee antes [CONTRIBUTING.md](CONTRIBUTING.md).
+- **¿Quieres dar las gracias?** Frisson es gratis y lo seguirá siendo. Si te dio escalofríos, puedes invitarme a un café en [Ko-fi](https://ko-fi.com/jorc0) o [Buy Me a Coffee](https://buymeacoffee.com/jorc0).
 
 ## Desarrollo
 
