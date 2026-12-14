@@ -12,7 +12,7 @@
   const ANTELACION = 1.5; // s: los cambios de una marca se programan en el reloj del audio con este margen
   const CORTE = 0.01; // s: hasta el corte seco lleva una rampa mínima para que no chasquee
   const AJUSTE = { modo: 'fundido', dur: 0.08 }; // poner en su sitio tras un salto en el vídeo
-  const EVENTOS = ['play', 'playing', 'pause', 'waiting', 'seeking', 'seeked', 'timeupdate', 'ratechange', 'emptied', 'durationchange'];
+  const EVENTOS = ['play', 'playing', 'pause', 'waiting', 'seeking', 'seeked', 'timeupdate', 'ratechange', 'emptied', 'durationchange', 'volumechange'];
 
   // Automático: el análisis va 'RETRASO' s por delante de lo que se oye (el audio sale con ese retraso),
   // así la apertura del drop cae en el golpe aunque se detecte unos milisegundos después de que empiece.
@@ -26,7 +26,7 @@
 
   let ajustes = null; // llega del puente; hasta entonces no se hace nada
   let marcas = {};
-  let calidadAplicada = null;
+  let calidadAplicada = null; // la cadena puesta en el grafo, como texto, para no rehacerla si no cambia
 
   let ctx = null;
   const grafos = new WeakMap(); // <video> → su grafo (createMediaElementSource solo se puede una vez)
@@ -52,10 +52,10 @@
     let d;
     try { d = JSON.parse(e.detail); } catch { return; }
     if (!d || !d.ajustes) return;
-    ajustes = d.ajustes;
+    ajustes = L.migrar(d.ajustes);
     marcas = d.marcas || {};
     if (grafo) {
-      if (calidadAplicada !== ajustes.calidad) aplicarCalidad(grafo);
+      if (calidadAplicada !== JSON.stringify(calidadActual())) aplicarCalidad(grafo);
       aplicarRetraso(grafo);
     }
     planificar();
@@ -102,6 +102,7 @@
 
   function alEvento(e) {
     if (e.type === 'seeking') forzado = false;
+    if (grafo) ajustarRuido(grafo);
     planificar();
   }
 
@@ -182,7 +183,9 @@
   // fuente → analizador (el automático escucha aquí, antes del retraso)
   // fuente → retraso → seco → altavoces
   //                  → mojado: graves → agudos (dos filtros = corte más brusco) → mono
-  //                            → escalones/saturación → compensación → altavoces
+  //                            → escalones/saturación → compensación → directo ─────┬→ mojado → altavoces
+  //                                                                   → sala → eco ─┘
+  // La estática entra antes de los filtros (suena por la misma «radio») y el oleaje mueve los agudos.
   function construir(fuente) {
     const filtro = (tipo, q) => {
       const f = ctx.createBiquadFilter();
@@ -196,23 +199,52 @@
       hp: filtro('highpass', Math.SQRT1_2),
       lp1: filtro('lowpass', 0.541), // Butterworth de 4.º orden en dos etapas
       lp2: filtro('lowpass', 1.307),
+      ola: filtro('lowpass', Math.SQRT1_2), // el del oleaje (agua); abierto en las demás
       mono: ctx.createGain(),
       forma: ctx.createWaveShaper(),
       compensa: ctx.createGain(),
+      directo: ctx.createGain(),
+      sala: ctx.createConvolver(),
+      eco: ctx.createGain(),
+      ruido: ctx.createBufferSource(),
+      ruidoNivel: ctx.createGain(),
+      oleaje: ctx.createOscillator(),
+      oleajeHz: ctx.createGain(),
       seco: ctx.createGain(),
       mojado: ctx.createGain(),
       rampas: new Map(),
+      salaSeg: 0,
+      curva: null,
     };
     g.params = { seco: g.seco.gain, mojado: g.mojado.gain, lp1: g.lp1.frequency, lp2: g.lp2.frequency, hp: g.hp.frequency };
     g.analizador.fftSize = FFT;
     g.analizador.smoothingTimeConstant = 0;
     g.retardo.delayTime.value = retrasoQuerido();
     g.mono.channelInterpretation = 'speakers';
+    g.eco.gain.value = 0;
+    g.ruidoNivel.gain.value = 0;
+    g.oleajeHz.gain.value = 0;
     fuente.connect(g.analizador);
     fuente.connect(g.retardo);
     g.retardo.connect(g.seco).connect(ctx.destination);
-    g.retardo.connect(g.hp).connect(g.lp1).connect(g.lp2).connect(g.mono).connect(g.forma)
-      .connect(g.compensa).connect(g.mojado).connect(ctx.destination);
+    g.retardo.connect(g.hp).connect(g.lp1).connect(g.lp2).connect(g.ola).connect(g.mono).connect(g.forma).connect(g.compensa);
+    g.compensa.connect(g.directo).connect(g.mojado);
+    g.compensa.connect(g.sala).connect(g.eco).connect(g.mojado);
+    g.mojado.connect(ctx.destination);
+
+    const n = ctx.sampleRate * 2;
+    const blanco = ctx.createBuffer(1, n, ctx.sampleRate);
+    const datos = blanco.getChannelData(0);
+    for (let i = 0; i < n; i++) datos[i] = Math.random() * 2 - 1;
+    g.ruido.buffer = blanco;
+    g.ruido.loop = true;
+    g.ruido.connect(g.ruidoNivel).connect(g.hp);
+    g.ruido.start();
+    g.oleaje.frequency.value = 0.35;
+    g.oleaje.connect(g.oleajeHz);
+    g.oleajeHz.connect(g.ola.frequency);
+    g.oleaje.start();
+
     const t = ctx.currentTime;
     mover(g, 'seco', 1, t, 0);
     mover(g, 'mojado', 0, t, 0);
@@ -220,17 +252,54 @@
     return g;
   }
 
+  // La calidad baja elegida con sus controles y el volumen en baja.
+  const calidadActual = () => L.calidad(ajustes.calidad, ajustes.controles && ajustes.controles[ajustes.calidad], ajustes.volumenBaja || 0);
+
+  // Eco de una sala: ruido que se apaga en 'seg' s (60 dB), distinto en cada oído.
+  function respuestaSala(seg) {
+    const n = Math.max(1, Math.round(ctx.sampleRate * seg));
+    const b = ctx.createBuffer(2, n, ctx.sampleRate);
+    for (let canal = 0; canal < 2; canal++) {
+      const d = b.getChannelData(canal);
+      for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.exp((-6.9 * i) / n);
+    }
+    return b;
+  }
+
+  // Un valor que se mueve un poco cada vez que se toca un deslizador: sin saltos (chasquidos).
+  const suave = (p, v) => p.setTargetAtTime(v, ctx.currentTime, 0.03);
+
   function aplicarCalidad(g) {
-    const c = L.calidad(ajustes.calidad);
+    const c = calidadActual();
     const t = ctx.currentTime;
     mover(g, 'lp1', c.lp || L.abiertoLp(ctx.sampleRate), t, 0.05, { exp: true });
     mover(g, 'lp2', c.lp || L.abiertoLp(ctx.sampleRate), t, 0.05, { exp: true });
     mover(g, 'hp', c.hp || L.ABIERTO_HP, t, 0.05, { exp: true });
     g.mono.channelCount = c.mono ? 1 : 2;
     g.mono.channelCountMode = c.mono ? 'explicit' : 'max';
-    g.forma.curve = L.curvaForma(c);
-    g.compensa.gain.value = 10 ** (c.ganancia / 20);
-    calidadAplicada = ajustes.calidad;
+    const curva = `${c.bits}:${c.drive}`;
+    if (curva !== g.curva) {
+      g.forma.curve = L.curvaForma(c);
+      g.curva = curva;
+    }
+    suave(g.compensa.gain, 10 ** (c.ganancia / 20));
+    suave(g.directo.gain, c.directo);
+    const seg = Math.round(c.sala * 10) / 10;
+    if (c.eco > 0 && seg > 0 && seg !== g.salaSeg) {
+      g.sala.buffer = respuestaSala(seg);
+      g.salaSeg = seg;
+    }
+    suave(g.eco.gain, c.eco > 0 && g.salaSeg > 0 ? c.eco : 0);
+    suave(g.ola.frequency, c.ola || L.abiertoLp(ctx.sampleRate));
+    suave(g.oleajeHz.gain, c.oleaje);
+    calidadAplicada = JSON.stringify(c);
+    ajustarRuido(g, c);
+  }
+
+  // La estática solo suena con el vídeo en marcha, y baja con el volumen de YouTube como la música.
+  function ajustarRuido(g, c = calidadActual()) {
+    const suena = video && !video.paused && !video.muted && video.readyState >= 3;
+    suave(g.ruidoNivel.gain, suena ? 0.12 * c.ruido * video.volume : 0);
   }
 
   const retrasoQuerido = () => (ajustes && ajustes.automatico ? RETRASO : 0);
@@ -284,7 +353,7 @@
   function cambiar(hacia, { cuando = 0, modo = ajustes.transicion, dur = ajustes.duracion } = {}) {
     const g = grafo;
     if (!g) return;
-    const c = L.calidad(ajustes.calidad);
+    const c = calidadActual();
     const abierto = L.abiertoLp(ctx.sampleRate);
     const lp = c.lp || abierto;
     const hp = c.hp || L.ABIERTO_HP;
@@ -317,7 +386,7 @@
   // Apaga aún más el sonido bajo entre t0 y t0+dur (tensión). 'f0' > 0 = se empieza ya a esa fracción.
   function oscurecer(t0, dur, f0 = 0) {
     const g = grafo;
-    const c = L.calidad(ajustes.calidad);
+    const c = calidadActual();
     const lp = c.lp || L.abiertoLp(ctx.sampleRate);
     const T = L.TENSION;
     for (const n of ['lp1', 'lp2']) mover(g, n, lp * T.lp, t0, dur, { exp: true, desde: f0 > 0 ? lp * T.lp ** f0 : undefined });
@@ -327,7 +396,7 @@
   // Devuelve el sonido bajo a su calidad sin tensión.
   function aclarar() {
     const g = grafo;
-    const c = L.calidad(ajustes.calidad);
+    const c = calidadActual();
     const t = ctx.currentTime;
     for (const n of ['lp1', 'lp2']) mover(g, n, c.lp || L.abiertoLp(ctx.sampleRate), t, 0.08, { exp: true });
     mover(g, 'mojado', 1, t, 0.08);
@@ -520,7 +589,7 @@
     const hacia = estado === 'baja' ? 'alta' : 'baja';
     forzado = true;
     cambiar(hacia);
-    avisar(hacia === 'baja' ? `▼ ${L.calidad(ajustes.calidad).nombre}` : '▲ Calidad original');
+    avisar(hacia === 'baja' ? `▼ ${calidadActual().nombre}` : '▲ Calidad original');
   }
 
   function guardarMarca(id, t) {
