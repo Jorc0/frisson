@@ -333,5 +333,11 @@ function pintarEstado(r) {
 }
 
 btnCambiar.addEventListener('click', () => orden('cambiar'));
+// Con el panel delante, la Q llega aquí y no al vídeo: hace lo mismo que en la página.
+document.addEventListener('keydown', e => {
+  if (e.code !== 'KeyQ' || e.shiftKey || e.ctrlKey || e.altKey || e.metaKey || e.repeat || btnCambiar.disabled) return;
+  e.preventDefault();
+  orden('cambiar');
+});
 orden('estado');
 setInterval(() => orden('estado'), 1000);

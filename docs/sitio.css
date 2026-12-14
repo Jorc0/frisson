@@ -1,0 +1,203 @@
+/* SPDX-License-Identifier: GPL-3.0-only
+   Copyright (C) 2026 Jorc0 */
+/* La web de Frisson, con la piel del panel: negro cálido, papel, Instrument Serif, cada efecto se ve como
+   suena y los vellos tumbados se ponen de punta (dorados) cuando se abre el sonido. El oro es solo para eso. */
+@font-face { font-family: 'Instrument Serif'; src: url('fuentes/InstrumentSerif-Regular.ttf'); font-style: normal; font-display: swap; }
+@font-face { font-family: 'Instrument Serif'; src: url('fuentes/InstrumentSerif-Italic.ttf'); font-style: italic; font-display: swap; }
+
+:root {
+  --fondo: #0e0d0c;
+  --papel: #ece5d8;
+  --tenue: #8b857a;
+  --linea: #2b2824;
+  --sucio: #8fa3b8;
+  --oro: #ffcf40;
+  --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  --margen: clamp(20px, 5vw, 56px);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font: 17px/1.6 system-ui, sans-serif;
+  color: var(--papel);
+  background: var(--fondo);
+  overflow-x: hidden;
+}
+.filtros { position: absolute; width: 0; height: 0; overflow: hidden; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 1px solid var(--oro); outline-offset: 3px; }
+a { color: inherit; text-decoration: underline 1px var(--tenue); text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--papel); }
+p { margin: 0 0 1em; }
+code { font: 0.86em ui-monospace, Consolas, monospace; padding: 1px 5px; border: 1px solid var(--linea); border-radius: 3px; overflow-wrap: anywhere; }
+kbd { font: 0.68em ui-monospace, Consolas, monospace; padding: 1px 6px; border: 1px solid currentColor; border-radius: 3px; opacity: 0.75; }
+h1, h2, h3 { font-weight: 400; }
+
+.hoja { max-width: 72rem; margin: 0 auto; padding: 0 var(--margen); }
+.rotulo { margin: 0; color: var(--tenue); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; }
+
+/* ── Cabecera ─────────────────────────────────────────────────────────────────────────────────── */
+.cabecera { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 22px 0 0; }
+.marca { font: italic 30px/1 var(--serif); letter-spacing: 0.01em; text-decoration: none; }
+.cabecera nav { display: flex; gap: 20px; font-size: 14px; color: var(--tenue); }
+.cabecera nav a { text-decoration-color: var(--linea); }
+.cabecera nav a:hover { color: var(--papel); }
+
+/* ── Portada: la frase y una muestra del panel ─────────────────────────────────────────────────── */
+.portada { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; padding: clamp(40px, 9vw, 104px) 0 clamp(36px, 6vw, 64px); }
+h1 { margin: 0 0 28px; font: clamp(42px, 6.4vw, 80px)/1.02 var(--serif); letter-spacing: -0.005em; }
+h1 .entera { transition: color 0.9s ease 0.5s; }
+.entrada { max-width: 34em; margin: 0; color: var(--papel); font-size: 18px; }
+.entrada em { font: italic 1.25em/1 var(--serif); }
+
+.muestra {
+  align-self: end; display: flex; flex-direction: column;
+  padding: 18px 22px 20px; border: 1px solid var(--linea); border-radius: 14px;
+}
+.muestra .estado { margin: 6px 0 0; min-height: 1.1em; font: clamp(34px, 4vw, 44px)/1.05 var(--serif); }
+/* En una línea: si no cabe, la letra encoge (ver el script de la página). */
+.muestra .estado .nombre > span { white-space: nowrap; }
+.vello { display: block; width: 100%; height: 64px; margin: 6px 0 12px; }
+.cambiar {
+  display: flex; justify-content: space-between; align-items: center;
+  width: 100%; padding: 10px 14px; border: 1px solid var(--linea); background: none; text-align: left;
+  font-size: 15px; letter-spacing: 0.04em; transition: border-color 0.2s, color 0.2s;
+}
+.cambiar:hover { border-color: var(--oro); color: var(--oro); }
+.cambiar kbd { font-size: 12px; }
+.muestra .nota { margin: 12px 0 0; color: var(--tenue); font-size: 13.5px; }
+.abierto .muestra .estado, .abierto h1 .entera { color: var(--oro); }
+
+@media (min-width: 900px) {
+  .portada { grid-template-columns: minmax(0, 1.45fr) minmax(300px, 1fr); gap: 64px; align-items: end; }
+}
+
+/* ── La demostración: su caja tiene ya la forma del vídeo antes de que cargue ──────────────────── */
+.demo { max-width: 1000px; margin: 0 0 clamp(56px, 9vw, 112px); }
+.demo .sonido { margin-bottom: 10px; }
+.demo .sonido::before { height: 11px; margin: 0 16px -1px 3px; }
+.demo .marco {
+  position: relative; aspect-ratio: 1000 / 460; overflow: hidden;
+  border: 1px solid var(--linea); border-radius: 12px;
+  /* Mientras no llega, vellos tumbados. */
+  background: repeating-linear-gradient(118deg, transparent 0 9px, #1a1816 9px 10.5px) var(--fondo);
+}
+.demo video, .demo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.demo figcaption { margin-top: 10px; color: var(--tenue); font-size: 14px; }
+
+/* ── Secciones: el título en el margen, como en las notas de un disco ──────────────────────────── */
+.seccion { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px 64px; padding: clamp(36px, 6vw, 64px) 0; border-top: 1px solid var(--linea); }
+.seccion > h2 { margin: 0; font: italic clamp(30px, 3.4vw, 38px)/1.1 var(--serif); }
+.seccion > div { min-width: 0; max-width: 48rem; }
+#efectos > div { max-width: none; }
+#efectos .al-pie { max-width: 48rem; }
+.prosa { font: clamp(22px, 2.4vw, 27px)/1.35 var(--serif); }
+.prosa p { margin-bottom: 0.7em; }
+@media (min-width: 900px) {
+  .seccion { grid-template-columns: 15rem minmax(0, 1fr); }
+  .seccion > h2 { position: sticky; top: 24px; align-self: start; }
+  /* Los efectos necesitan el ancho entero para sus tres columnas: el título va encima. */
+  #efectos { grid-template-columns: minmax(0, 1fr); }
+  #efectos > h2 { position: static; }
+}
+
+/* Pasos */
+.pasos { margin: 0; padding: 0; list-style: none; counter-reset: paso; }
+.pasos li { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); padding: 6px 0 22px; counter-increment: paso; }
+.pasos li::before { content: counter(paso); font: italic 34px/1 var(--serif); color: var(--tenue); }
+.pasos h3 { margin: 0 0 6px; font: 30px/1.05 var(--serif); }
+.pasos p { margin: 0; color: #cfc8bb; }
+.pasos li > div { min-width: 0; }
+
+/* ── Vellos sueltos: tumbados; de punta y dorados al abrirse el sonido, en ola ───────────────────── */
+.sonido::before, .efecto::before, .lista > li::before {
+  content: ''; display: inline-block; width: 1.5px; height: 15px;
+  background: var(--tenue); transform-origin: 50% 100%; transform: rotate(62deg);
+  transition: transform 0.5s ease var(--d, 0s), background 0.5s ease var(--d, 0s);
+}
+.abierto .sonido::before, .abierto .lista > li::before { transform: none; background: var(--oro); }
+
+.lista { margin: 0; padding: 0; list-style: none; }
+.lista > li { position: relative; padding: 4px 0 4px 26px; }
+.lista > li::before { position: absolute; left: 6px; top: 0.55em; }
+
+/* ── Un nombre que suena: la capa sucia lleva el filtro de su efecto; la limpia aparece al abrirse ── */
+.nombre { display: inline-grid; }
+.nombre > span { grid-area: 1 / 1; transition: opacity 0.6s ease var(--d, 0s); }
+.nombre .limpio { opacity: 0; }
+.sucio { color: var(--sucio); transform-origin: left center; }
+.limpiable:hover .sucio { opacity: 0; }
+.limpiable:hover .limpio { opacity: 1; }
+.abierto .nombre .sucio { opacity: 0; }
+.abierto .nombre .limpio { opacity: 1; }
+
+/* Como en el panel, pero en em: aquí los nombres van de 24 a 80 px. */
+.fx-comprimido { filter: url(#f-bloques2) blur(0.018em); }
+.fx-movil { transform: scale(0.84, 0.76) translateY(-0.12em); letter-spacing: 0.06em; opacity: 0.85; }
+.fx-telefono { transform: scaleX(0.7); filter: url(#f-grano); }
+.fx-walkie { transform: scaleX(0.74); filter: url(#f-roto) url(#f-grano); }
+.fx-radio { filter: url(#f-grano) blur(0.02em); }
+.fx-megafonia { transform: scaleX(0.9); text-shadow: 0.32em 0 0 rgba(143, 163, 184, 0.32), 0.64em 0 0 rgba(143, 163, 184, 0.14); }
+.fx-pared { filter: blur(0.06em); opacity: 0.8; }
+.fx-auriculares { color: transparent; -webkit-text-stroke: 0.027em var(--sucio); transform: scale(0.82); letter-spacing: 0.08em; }
+.fx-coche { filter: blur(0.045em); transform: scaleY(1.1); animation: bombo 0.48s ease-out infinite; }
+.fx-estadio { filter: blur(0.05em); text-shadow: 0.9em 0 0.14em rgba(143, 163, 184, 0.3); opacity: 0.85; }
+.fx-cueva {
+  filter: blur(0.018em);
+  text-shadow: 0.12em 0 0.05em rgba(143, 163, 184, 0.5), 0.3em 0 0.09em rgba(143, 163, 184, 0.32),
+    0.55em 0 0.14em rgba(143, 163, 184, 0.2), 0.9em 0 0.18em rgba(143, 163, 184, 0.1);
+}
+.fx-agua { filter: url(#f-agua) blur(0.023em); color: #7fa6c4; }
+.fx-vinilo { filter: url(#f-grano) blur(0.014em); color: #b9a483; }
+.fx-casete { filter: blur(0.023em); animation: cinta 2.6s ease-in-out infinite; }
+.fx-8bits { font: bold 0.78em/1.65 ui-monospace, Consolas, monospace; letter-spacing: 0.02em; filter: url(#f-bloques2); }
+/* En la portada, letras grandes: el walkie se rompe más y no se encoge (dejaría hueco en la frase). */
+h1 .fx-walkie { transform: none; filter: url(#f-roto-grande) url(#f-grano); }
+@keyframes bombo { 0% { translate: 0 0.07em; } 30%, 100% { translate: 0 0; } }
+@keyframes cinta {
+  0%, 100% { translate: 0 0; skew: 0deg; }
+  30% { translate: 0.03em 0.02em; skew: -1.5deg; }
+  55% { translate: -0.02em -0.015em; skew: 1deg; }
+  80% { translate: 0.015em 0; skew: -0.5deg; }
+}
+
+/* ── Los efectos: se eligen como en el panel ───────────────────────────────────────────────────── */
+.grupos { display: grid; grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr)); gap: 8px 36px; margin: 0 0 22px; }
+.grupos fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.grupos legend { padding: 0; margin: 14px 0 6px; color: var(--tenue); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; }
+.efecto { position: relative; display: block; padding: 2px 0 2px 20px; font: 25px/1.3 var(--serif); cursor: pointer; }
+.efecto input { position: absolute; opacity: 0; pointer-events: none; }
+.efecto::before { position: absolute; left: 5px; top: 0.4em; background: var(--linea); }
+.efecto:has(:checked)::before, .abierto .efecto::before { transform: none; background: var(--oro); }
+.efecto:hover .sucio, .efecto:has(:focus-visible) .sucio, .efecto:has(:checked) .sucio { opacity: 0; }
+.efecto:hover .limpio, .efecto:has(:focus-visible) .limpio, .efecto:has(:checked) .limpio { opacity: 1; }
+.efecto:has(:focus-visible) .limpio { text-decoration: underline 1px var(--oro); text-underline-offset: 4px; }
+.efecto .desc {
+  display: none; margin: 4px 0 8px; padding: 0 0 2px 12px; border-left: 1px solid var(--linea);
+  color: var(--tenue); font: italic 18px/1.35 var(--serif);
+}
+.efecto:has(:checked) .desc { display: block; }
+.al-pie { color: var(--tenue); font-size: 15px; }
+
+/* ── Instalar ─────────────────────────────────────────────────────────────────────────────────── */
+.navegadores { margin: 0; }
+.navegadores dt { margin: 0 0 4px; font: 28px/1.1 var(--serif); }
+.navegadores dt small { display: block; margin-top: 4px; color: var(--tenue); font: 14px/1.4 system-ui, sans-serif; }
+.navegadores dd { margin: 0 0 30px; }
+.navegadores dd:last-child { margin-bottom: 0; }
+.pronto { color: var(--tenue); font: italic 1.2em/1 var(--serif); }
+.navegadores .nota { margin: 10px 0 0; color: var(--tenue); font-size: 15px; }
+
+/* ── Pie: una última hilera de vellos ──────────────────────────────────────────────────────────── */
+.pie { margin-top: clamp(24px, 5vw, 48px); padding-bottom: 36px; }
+.pie .vello { height: 54px; margin: 0 0 18px; }
+.pie-fila { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 26px; }
+.pie .marca { margin-right: auto; font-size: 24px; }
+.pie ul { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; padding: 0; list-style: none; color: var(--tenue); font-size: 14px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

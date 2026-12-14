@@ -203,3 +203,13 @@ test('saca el id de cada tipo de dirección de YouTube', () => {
   expect(L.idDeUrl('https://www.youtube.com/watch')).toBeNull();
 });
 
+
+// Chromium mete cada archivo una sola vez por página: si los dos mundos nombran logica.js igual, el aislado
+// se queda sin ella (y sin puente, botón ni efecto). Por eso el aislado la escribe «src//logica.js».
+test('logica.js entra en los dos mundos con nombres distintos', () => {
+  const m = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'manifest.json'), 'utf8'));
+  const nombres = m.content_scripts.map(c => c.js.find(j => j.endsWith('logica.js')));
+  expect(nombres.length).toBe(2);
+  expect(new Set(nombres).size).toBe(2);
+  for (const n of nombres) expect(path.normalize(n)).toBe(path.normalize('src/logica.js'));
+});

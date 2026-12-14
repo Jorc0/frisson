@@ -1,0 +1,361 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-only
+     Copyright (C) 2026 Jorc0 -->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frisson — pulsa Q y el sonido se abre</title>
+  <meta name="description" content="Una extensión del navegador para YouTube: la música suena apagada, lejos o rota hasta que pulsas Q, y entonces se abre a la calidad original, sin cortes. Para los escalofríos.">
+  <meta name="theme-color" content="#0e0d0c">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://jorc0.github.io/frisson/index.es.html">
+  <link rel="alternate" hreflang="en" href="https://jorc0.github.io/frisson/">
+  <link rel="alternate" hreflang="es" href="https://jorc0.github.io/frisson/index.es.html">
+  <link rel="alternate" hreflang="x-default" href="https://jorc0.github.io/frisson/">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+  <link rel="preload" href="fuentes/InstrumentSerif-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="sitio.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Frisson">
+  <meta property="og:title" content="Frisson — pulsa Q y el sonido se abre">
+  <meta property="og:description" content="Una extensión del navegador para YouTube: la música suena apagada, lejos o rota hasta que pulsas Q, y entonces se abre a la calidad original, sin cortes.">
+  <meta property="og:url" content="https://jorc0.github.io/frisson/index.es.html">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://jorc0.github.io/frisson/images/social.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Frisson: vellos grises tumbados que se ponen de punta, dorados">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Frisson — pulsa Q y el sonido se abre">
+  <meta name="twitter:description" content="Una extensión del navegador para YouTube: la música suena apagada, lejos o rota hasta que pulsas Q, y entonces se abre a la calidad original, sin cortes.">
+  <meta name="twitter:image" content="https://jorc0.github.io/frisson/images/social.png">
+</head>
+<body>
+  <!-- Los filtros que dan a cada nombre el sonido de su efecto (los del panel, ver sitio.css .fx-*). -->
+  <svg class="filtros" aria-hidden="true" focusable="false" width="0" height="0">
+    <filter id="f-bloques2" x="0" y="0" width="1" height="1">
+      <feFlood x="0.5" y="0.5" width="1" height="1"/><feComposite width="2" height="2"/><feTile result="rejilla"/>
+      <feComposite in="SourceGraphic" in2="rejilla" operator="in"/><feMorphology operator="dilate" radius="1"/>
+    </filter>
+    <filter id="f-grano" x="-5%" y="-20%" width="110%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="3" result="ruido"/>
+      <feColorMatrix in="ruido" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.25" result="agujeros"/>
+      <feComposite in="SourceGraphic" in2="agujeros" operator="in"/>
+    </filter>
+    <filter id="f-roto" x="-5%" y="-20%" width="110%" height="140%">
+      <feTurbulence type="turbulence" baseFrequency="0.02 0.9" numOctaves="1" seed="8" result="ruido"/>
+      <feDisplacementMap in="SourceGraphic" in2="ruido" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="f-roto-grande" x="-5%" y="-20%" width="110%" height="140%">
+      <feTurbulence type="turbulence" baseFrequency="0.01 0.5" numOctaves="1" seed="8" result="ruido"/>
+      <feDisplacementMap in="SourceGraphic" in2="ruido" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="f-agua" x="-5%" y="-30%" width="110%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.09" numOctaves="2" seed="2" result="ruido">
+        <animate attributeName="baseFrequency" dur="7s" values="0.012 0.09;0.016 0.12;0.012 0.09" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="ruido" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
+  <div class="hoja">
+    <header class="cabecera">
+      <a class="marca" href="index.es.html">Frisson</a>
+      <nav>
+        <a href="./" hreflang="en" lang="en">English</a>
+        <a href="https://github.com/Jorc0/frisson">GitHub</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="portada">
+        <div>
+          <h1>La música ha sonado todo el rato
+            <span class="nombre limpiable"><span class="sucio fx-pared" aria-hidden="true">apagada</span><span class="limpio">apagada</span></span>,
+            <span class="nombre limpiable"><span class="sucio fx-estadio" aria-hidden="true">lejos</span><span class="limpio">lejos</span></span> o
+            <span class="nombre limpiable"><span class="sucio fx-walkie" aria-hidden="true">rota</span><span class="limpio">rota</span></span>.
+            Y de pronto suena <span class="entera">entera</span>.</h1>
+          <p class="entrada"><em>Frisson</em> es una extensión del navegador para YouTube. Pulsa <kbd>Q</kbd> y el sonido se abre a la calidad original, sin corte y sin que el vídeo vuelva a empezar. Tú eliges cuándo.</p>
+        </div>
+
+        <!-- Una muestra del panel: aquí no suena nada, solo se mueven los vellos. -->
+        <div class="muestra">
+          <p class="rotulo">Ahora suena</p>
+          <p class="estado" aria-live="polite"><span class="nombre" aria-hidden="true"><span class="sucio fx-pared">En la habitación de al lado</span><span class="limpio">Original</span></span><span class="sr">En la habitación de al lado</span></p>
+          <canvas class="vello" aria-hidden="true"></canvas>
+          <button class="cambiar" type="button" aria-pressed="false"><span>Cambiar</span><kbd>Q</kbd></button>
+          <p class="nota">Aquí no suena nada: solo se mueven los vellos. Pulsa Q, o el botón.</p>
+        </div>
+      </section>
+
+      <figure class="demo">
+        <p class="rotulo sonido">Con sonido: el efecto se oye, no se ve</p>
+        <div class="marco">
+          <video src="images/demo.mp4" poster="images/demo-poster.jpg" width="1000" height="460" controls playsinline preload="metadata"
+            aria-label="Frisson en un vídeo de YouTube: la canción suena «En la habitación de al lado», la Q la abre a la calidad original y otra Q devuelve la pared.">
+            <img src="images/demo.gif" width="800" height="368"
+              alt="Un vídeo de YouTube que suena con el efecto «En la habitación de al lado» de Frisson; al pulsar Q el sonido se abre y los vellos del panel se ponen de punta, dorados.">
+          </video>
+        </div>
+        <figcaption>Trece segundos: la habitación de al lado; a los cuatro, la Q y la canción se abre; a los diez, otra Q y vuelve la pared.</figcaption>
+      </figure>
+
+      <section class="seccion" id="por-que">
+        <h2>El antes y el después</h2>
+        <div class="prosa">
+          <p>Ese salto es una forma clásica de provocar <em>frisson</em>, los escalofríos que da cierta música. El cine lo hace cuando una canción sale de la habitación de al lado y llena la pantalla; los DJ, con un filtro que se abre antes del drop.</p>
+          <p>Frisson te deja hacerlo con cualquier vídeo de YouTube, a mano y en el segundo exacto que quieras.</p>
+        </div>
+      </section>
+
+      <section class="seccion" id="uso">
+        <h2>Cómo se usa</h2>
+        <div>
+          <ol class="pasos">
+            <li><div>
+              <h3>Elige un efecto</h3>
+              <p>Abre un vídeo de YouTube y elige un efecto en el panel: el botón de la barra del navegador, o el botón redondo que Frisson pone en la página. Desde ese momento el vídeo suena a través de él.</p>
+            </div></li>
+            <li><div>
+              <h3>Escucha</h3>
+              <p>El sonido estropeado es a propósito: es el «antes» que hace que el «después» llegue.</p>
+            </div></li>
+            <li><div>
+              <h3>Pulsa <kbd>Q</kbd></h3>
+              <p>Cuando la canción vaya a romper. El sonido se abre a la calidad original, sin corte y sin volver a empezar. Otra vez, para volver.</p>
+            </div></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="seccion" id="efectos">
+        <h2>Quince formas de estropear una canción</h2>
+        <div>
+          <!-- Cada nombre se ve como suena; al elegirlo (o al pasar por encima) se limpia. -->
+          <form class="grupos" aria-label="Efectos">
+            <fieldset>
+              <legend>Por un aparato</legend>
+              <label class="efecto"><input type="radio" name="efecto" value="comprimido"><span class="nombre"><span class="sucio fx-comprimido" aria-hidden="true">Vídeo comprimido</span><span class="limpio">Vídeo comprimido</span></span><span class="desc">Como un vídeo resubido: apagado y sin aire. Por debajo de 40 kbps, en mono.</span></label>
+              <label class="efecto"><input type="radio" name="efecto" value="movil"><span class="nombre"><span class="sucio fx-movil" aria-hidden="true">Altavoz de móvil</span><span class="limpio">Altavoz de móvil</span></span><span class="desc">Sin graves y chillón.</span></label>
+              <label class="efecto"><input type="radio" name="efecto" value="telefono"><span class="nombre"><span class="sucio fx-telefono" aria-hidden="true">Llamada de teléfono</span><span class="limpio">Llamada de teléfono</span></span><span class="desc">Voz de teléfono, con grano.</span></label>
+              <label class="efecto"><input type="radio" name="efecto" value="walkie"><span class="nombre"><span class="sucio fx-walkie" aria-hidden="true">Walkie-talkie</span><span class="limpio">Walkie-talkie</span></span><span class="desc">Estrecho, roto y con ruido de radio.</span></label>
+              <label class="efecto"><input type="radio" name="efecto" value="radio"><span class="nombre"><span class="sucio fx-radio" aria-hidden="true">Radio AM</span><span class="limpio">Radio AM</span></span><span class="desc">Estrecho, con estática y algo saturado.</span></label>
+              <label class="efecto"><input type="radio" name="efecto" value="megafonia"><span class="nombre"><span class="sucio fx-megafonia" aria-hidden="true">Megafonía de estación</span><span class="limpio">Megafonía de estación</span></span><span class="desc">Una bocina metálica que rebota por todo el andén.</span></label>
+            </fieldset>
+            <fieldset>
+              <legend>Lejos o a través de algo</legend>
+              <label class="efecto"><input type="radio" name="efecto" value="pared" checked><span class="nombre"><span class="sucio fx-pared" aria-hidden="true">En la habitación de al lado</span><span class="limpio">En la habitación de al lado</span></span><span class="desc">Solo llegan los graves, a través de la pared.</span></label>
+              <label class="efecto"><input type="radio" name="efecto" value="auriculares"><span class="nombre"><span class="sucio fx-auriculares" aria-hidden="true">Auriculares de otro</span><span class="limpio">Auriculares de otro</span></span><span class="desc">El tss-tss que se escapa de los cascos del de al lado.</span></label>
+              <label class="efecto"><input type="radio" name="efecto" value="coche"><span class="nombre"><span class="sucio fx-coche" aria-hidden="true">Coche con el bajo a tope</span><span class="limpio">Coche con el bajo a tope</span></span><span class="desc">Desde la acera: solo el bombo, y la chapa que vibra.</span></label>
+              <label class="efecto"><input type="radio" name="efecto" value="estadio"><span class="nombre"><span class="sucio fx-estadio" aria-hidden="true">Concierto desde fuera</span><span class="limpio">Concierto desde fuera</span></span><span class="desc">El estadio retumba al otro lado de los muros.</span></label>
+              <label class="efecto"><input type="radio" name="efecto" value="cueva"><span class="nombre"><span class="sucio fx-cueva" aria-hidden="true">Cueva o catedral</span><span class="limpio">Cueva o catedral</span></span><span class="desc">Todo rebota: un eco largo que lo envuelve.</span></label>
+              <label class="efecto"><input type="radio" name="efecto" value="agua"><span class="nombre"><span class="sucio fx-agua" aria-hidden="true">Bajo el agua</span><span class="limpio">Bajo el agua</span></span><span class="desc">Como al meter la cabeza en la piscina.</span></label>
+            </fieldset>
+            <fieldset>
+              <legend>De otra época</legend>
+              <label class="efecto"><input type="radio" name="efecto" value="vinilo"><span class="nombre"><span class="sucio fx-vinilo" aria-hidden="true">Disco de vinilo viejo</span><span class="limpio">Disco de vinilo viejo</span></span><span class="desc">Crujidos, el disco que ondula y la banda estrecha de los de antes.</span></label>
+              <label class="efecto"><input type="radio" name="efecto" value="casete"><span class="nombre"><span class="sucio fx-casete" aria-hidden="true">Cinta de casete gastada</span><span class="limpio">Cinta de casete gastada</span></span><span class="desc">Siseo, agudos que se van y una cinta que tiembla.</span></label>
+              <label class="efecto"><input type="radio" name="efecto" value="8bits"><span class="nombre"><span class="sucio fx-8bits" aria-hidden="true">Consola de 8 bits</span><span class="limpio">Consola de 8 bits</span></span><span class="desc">Áspero, con escalones.</span></label>
+            </fieldset>
+          </form>
+          <p class="al-pie">Cada efecto tiene sus deslizadores, con el nombre de lo que cambiarías en la vida real: lo gruesa que es la pared, lo lejos del escenario que estás, lo hondo que estás bajo el agua, de qué década es el disco, lo gastada que está la cinta. Los cambios se oyen mientras suena el vídeo.</p>
+        </div>
+      </section>
+
+      <section class="seccion" id="instalar">
+        <h2>Instalar</h2>
+        <div>
+          <dl class="navegadores">
+            <dt>Firefox</dt>
+            <dd><a href="https://addons.mozilla.org/firefox/addon/frisson/">addons.mozilla.org</a> <span class="pronto">— pronto</span></dd>
+
+            <dt>Desde el código<small>Firefox 128 o posterior, Zen, LibreWolf, Floorp…</small></dt>
+            <dd>
+              <ol class="lista">
+                <li>Descarga el código de la <a href="https://github.com/Jorc0/frisson/releases/latest">última versión</a> y descomprímelo, o clona el repositorio.</li>
+                <li>Abre <code>about:debugging#/runtime/this-firefox</code> y elige <b>Cargar complemento temporal…</b></li>
+                <li>Selecciona <code>manifest.json</code>.</li>
+              </ol>
+              <p class="nota">La primera vez, el panel pide permiso para funcionar en YouTube; sin él, la extensión no hace nada.</p>
+            </dd>
+
+            <dt>Chrome, Edge, Brave<small>versión 121 o posterior</small></dt>
+            <dd>
+              <p><span class="pronto">Pronto en las tiendas.</span> Mientras tanto, desde el código:</p>
+              <ol class="lista">
+                <li>Descarga <code>frisson-…-chromium.zip</code> de la <a href="https://github.com/Jorc0/frisson/releases/latest">última versión</a> y descomprímelo.</li>
+                <li>Abre <code>chrome://extensions</code> y activa el <b>Modo de desarrollador</b>.</li>
+                <li>Elige <b>Cargar descomprimida</b> y selecciona la carpeta descomprimida.</li>
+              </ol>
+            </dd>
+          </dl>
+        </div>
+      </section>
+
+      <section class="seccion" id="privacidad">
+        <h2>Privacidad</h2>
+        <div class="prosa">
+          <p>Frisson no recoge nada ni envía nada a ningún sitio. Todo el sonido se procesa en tu navegador con la Web Audio API, y los ajustes se guardan en el almacenamiento del propio navegador. Esta página tampoco te sigue.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pie">
+      <canvas class="vello" aria-hidden="true"></canvas>
+      <div class="pie-fila">
+        <span class="marca">Frisson</span>
+        <ul>
+          <li><a href="https://github.com/Jorc0/frisson">GitHub</a></li>
+          <li><a href="https://github.com/Jorc0/frisson/blob/master/LICENSE">GPL-3.0</a></li>
+          <li>Fuente: <a href="fuentes/OFL.txt">Instrument Serif (OFL)</a></li>
+          <li>Sin relación con YouTube ni Google</li>
+        </ul>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Los vellos de la página: tumbados con el efecto; Q (o el botón) abre el sonido y se ponen de punta, en ola.
+    (() => {
+      const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+      if (quieto.matches) for (const a of document.querySelectorAll('.filtros animate')) a.remove();
+      const GRIS = [74, 79, 87];
+      const ORO = [255, 207, 64];
+      const suave = f => 1 - (1 - f) ** 3;
+      let abierto = false;
+      let animando = 0;
+
+      const hileras = [...document.querySelectorAll('canvas.vello')].map((lienzo, n) =>
+        ({ lienzo, pincel: lienzo.getContext('2d'), semilla: 7 + n * 31, pelos: [], ancho: 0, alto: 0, visible: true }));
+
+      function medir(h) {
+        const dpr = devicePixelRatio || 1;
+        h.ancho = h.lienzo.clientWidth;
+        h.alto = h.lienzo.clientHeight;
+        h.lienzo.width = Math.round(h.ancho * dpr);
+        h.lienzo.height = Math.round(h.alto * dpr);
+        h.pincel.setTransform(dpr, 0, 0, dpr, 0, 0);
+        // Siempre los mismos pelos (azar con semilla).
+        let s = h.semilla;
+        const azar = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+        const v = abierto ? 1 : 0;
+        h.pelos = [];
+        for (let x = 3; x < h.ancho - 3; x += 4.5 + azar() * 3) {
+          h.pelos.push({ x, largo: h.alto * (0.45 + azar() * 0.5), curva: (azar() - 0.5) * 0.5, fase: azar() * 6.28, v, v0: v, inicio: 0, dur: 0 });
+        }
+      }
+
+      // Devuelve si algún pelo sigue moviéndose.
+      function pintar(h, ahora) {
+        const { pincel, ancho, alto } = h;
+        const objetivo = abierto ? 1 : 0;
+        const base = alto - 1.5;
+        let moviendose = false;
+        pincel.clearRect(0, 0, ancho, alto);
+        pincel.lineCap = 'round';
+        for (const p of h.pelos) {
+          const f = p.dur ? Math.min(1, Math.max(0, (ahora - p.inicio) / p.dur)) : 1;
+          if (f < 1) moviendose = true;
+          p.v = p.v0 + (objetivo - p.v0) * suave(f);
+          // Tumbado: 72°; de punta: casi recto. En reposo se mecen un poco, como con aire.
+          const brisa = quieto.matches ? 0 : Math.sin(ahora / 900 + p.fase) * (0.05 - 0.03 * p.v);
+          const angulo = (1 - p.v) * 1.26 + p.curva * 0.15 + brisa;
+          const largo = p.largo * (0.8 + 0.2 * p.v);
+          const punta = [p.x + Math.sin(angulo) * largo, base - Math.cos(angulo) * largo];
+          const medio = [p.x + Math.sin(angulo * 0.6) * largo * 0.5 + p.curva * 3, base - Math.cos(angulo * 0.6) * largo * 0.5];
+          const c = GRIS.map((x, i) => Math.round(x + (ORO[i] - x) * p.v));
+          pincel.strokeStyle = `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${0.55 + 0.45 * p.v})`;
+          pincel.lineWidth = 1 + 0.25 * p.v;
+          pincel.beginPath();
+          pincel.moveTo(p.x, base);
+          pincel.quadraticCurveTo(medio[0], medio[1], punta[0], punta[1]);
+          pincel.stroke();
+        }
+        pincel.fillStyle = '#2b2824';
+        pincel.fillRect(0, base, ancho, 1);
+        return moviendose;
+      }
+
+      function dibujar(ahora) {
+        animando = 0;
+        let sigue = false;
+        for (const h of hileras) if (h.visible && pintar(h, ahora)) sigue = true;
+        if (sigue || (!quieto.matches && hileras.some(h => h.visible))) animando = requestAnimationFrame(dibujar);
+      }
+      const despertar = () => { if (!animando) animando = requestAnimationFrame(dibujar); };
+
+      for (const h of hileras) medir(h);
+      new ResizeObserver(() => { for (const h of hileras) medir(h); ajustar(); despertar(); }).observe(document.body);
+      new IntersectionObserver(entradas => {
+        for (const e of entradas) hileras.find(h => h.lienzo === e.target).visible = e.isIntersecting;
+        despertar();
+      }).observe(...hileras.map(h => h.lienzo));
+
+      // El nombre de la muestra: el efecto elegido abajo, u «Original» con el sonido abierto.
+      const estado = document.querySelector('.muestra .estado');
+      const capaSucia = estado.querySelector('.sucio');
+      const leido = estado.querySelector('.sr');
+      const original = estado.querySelector('.limpio').textContent;
+      const boton = document.querySelector('.cambiar');
+      for (const radio of document.querySelectorAll('input[name=efecto]')) {
+        radio.addEventListener('change', () => {
+          capaSucia.className = `sucio fx-${radio.value}`;
+          capaSucia.textContent = radio.parentElement.querySelector('.limpio').textContent;
+          if (!abierto) leido.textContent = capaSucia.textContent;
+          ajustar();
+        });
+      }
+      // El nombre va en una línea: si no cabe, más pequeño (como en el panel).
+      function ajustar() {
+        estado.style.fontSize = '';
+        const nombre = estado.firstElementChild;
+        for (let px = parseFloat(getComputedStyle(estado).fontSize); px > 20 && nombre.getBoundingClientRect().width > estado.clientWidth; px -= 2) {
+          estado.style.fontSize = `${px - 2}px`;
+        }
+      }
+      ajustar();
+      document.fonts.ready.then(ajustar);
+
+      // 'origen': la altura en pantalla de lo que lo abrió (el botón, el vídeo; arriba del todo con la Q).
+      function cambiar(origen = 0) {
+        abierto = !abierto;
+        // La ola sale de ahí: lo que está más lejos se eriza un poco después.
+        const retraso = el => (abierto ? Math.min(1.2, Math.abs(el.getBoundingClientRect().top - origen) / innerHeight) * 0.7 : 0);
+        for (const el of document.querySelectorAll('.sonido, .efecto, .lista > li, .nombre')) el.style.setProperty('--d', `${retraso(el)}s`);
+        const dur = abierto ? 1.5 : 0.6;
+        const ahora = performance.now();
+        for (const h of hileras) {
+          const antes = retraso(h.lienzo) * 1000;
+          for (const p of h.pelos) {
+            p.v0 = p.v;
+            p.inicio = ahora + (quieto.matches ? 0 : antes + (p.x / h.ancho) * dur * 450);
+            p.dur = quieto.matches ? 0 : dur * 550 * (0.8 + 0.4 * Math.sin(p.fase));
+          }
+        }
+        document.body.classList.toggle('abierto', abierto);
+        boton.setAttribute('aria-pressed', String(abierto));
+        leido.textContent = abierto ? original : capaSucia.textContent;
+        despertar();
+      }
+      boton.addEventListener('click', () => cambiar(boton.getBoundingClientRect().top));
+      // Q en cualquier sitio de la página, menos mientras se escribe.
+      addEventListener('keydown', e => {
+        if (e.key.toLowerCase() !== 'q' || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+        const el = e.target;
+        if (el.isContentEditable || /^(TEXTAREA|SELECT)$/.test(el.tagName)) return;
+        if (el.tagName === 'INPUT' && !['radio', 'checkbox', 'button', 'submit', 'range'].includes(el.type)) return;
+        e.preventDefault();
+        cambiar();
+      });
+      // Mientras suena la demostración, los vellos de la página siguen su Q (a los 3,85 s y a los 10,2 s).
+      const demo = document.querySelector('.demo video');
+      demo.addEventListener('timeupdate', () => {
+        const t = demo.currentTime;
+        if (!demo.paused && (t >= 3.85 && t < 10.2) !== abierto) cambiar(demo.getBoundingClientRect().top);
+      });
+    })();
+  </script>
+</body>
+</html>

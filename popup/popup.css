@@ -25,6 +25,7 @@ body {
   background: var(--fondo);
 }
 body.incrustado { width: auto; }
+html { scrollbar-width: thin; scrollbar-color: var(--linea) transparent; }
 .filtros { position: absolute; width: 0; height: 0; overflow: hidden; }
 button { font: inherit; color: inherit; cursor: pointer; }
 :focus-visible { outline: 1px solid var(--oro); outline-offset: 3px; }

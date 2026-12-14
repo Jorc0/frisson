@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "__MSG_n_nombre__",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "__MSG_n_desc__",
   "default_locale": "en",
   "homepage_url": "https://github.com/Jorc0/frisson",
@@ -21,7 +21,7 @@
       "data_collection_permissions": { "required": ["none"] }
     }
   },
-  "background": { "scripts": ["src/fondo.js"] },
+  "background": { "service_worker": "src/fondo.js", "scripts": ["src/fondo.js"] },
   "action": {
     "default_title": "__MSG_n_nombre__",
     "default_popup": "popup/popup.html",
@@ -40,7 +40,7 @@
     },
     {
       "matches": ["https://www.youtube.com/*", "https://music.youtube.com/*", "https://m.youtube.com/*"],
-      "js": ["src/logica.js", "src/ajustes.js", "src/puente.js"],
+      "js": ["src//logica.js", "src/ajustes.js", "src/puente.js"],
       "run_at": "document_start"
     }
   ],

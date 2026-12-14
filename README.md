@@ -1,14 +1,30 @@
+<div align="center">
+
+<img src="iconos/128.png" width="96" height="96" alt="">
+
 # Frisson
 
-*[Leer en español](README.es.md)*
+**Hear the song from the room next door. Press Q. Then hear it whole.**
+
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-ffcf40?labelColor=0e0d0c)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/Jorc0/frisson?color=ffcf40&labelColor=0e0d0c)](https://github.com/Jorc0/frisson/releases/latest)
+[![Firefox 128+](https://img.shields.io/badge/Firefox-128%2B-ece5d8?labelColor=0e0d0c)](#install)
+[![Chrome and Edge](https://img.shields.io/badge/Chrome%20%C2%B7%20Edge-from%20source-ece5d8?labelColor=0e0d0c)](#install)
+[![11 languages](https://img.shields.io/badge/languages-11-8fa3b8?labelColor=0e0d0c)](_locales)
+
+[Website](https://jorc0.github.io/frisson/) · [Download](https://github.com/Jorc0/frisson/releases/latest) · [Tell us how it went](https://github.com/Jorc0/frisson/issues/new?template=feedback.yml) · [Leer en español](README.es.md)
+
+<img src="docs/images/demo.gif" width="800" alt="Frisson on a video: the panel says 'The room next door' in blurred grey letters and the visualizer is grey; Q is pressed, the name turns into a gold 'Original', the drawn hairs stand up and the visualizer fills with colour">
+
+*The GIF has no sound, and the sound is the point: **[watch it with sound](https://jorc0.github.io/frisson/images/demo.mp4)** (13 s).*
+
+</div>
+
+## What it is
 
 A browser extension for YouTube built around one moment: the music has been muffled, far away or broken the whole time, and then suddenly it is whole. You choose when. Press **Q** and the sound opens up to full quality, with no cut and no restart.
 
-That jump is a classic way to get *frisson*, the chills some music gives you. Films do it when a song leaves the room next door and fills the screen; DJs do it with a filter sweep before the drop. Frisson lets you do it to any YouTube video, by hand, at the exact second you want.
-
-![The panel: the effect, its controls and the hair that stands up when the sound opens](docs/images/panel.png)
-
-> Version 0.6 for Firefox and Firefox-based browsers ([what changed](CHANGELOG.md)). **Tried it? [Tell us how it went](https://github.com/Jorc0/frisson/issues/new?template=feedback.yml)**, even in two lines. Bugs go to [issues](https://github.com/Jorc0/frisson/issues/new?template=bug.yml), questions and ideas to [discussions](https://github.com/Jorc0/frisson/discussions).
+That jump is a classic way to get *[frisson](https://en.wikipedia.org/wiki/Frisson)*, the chills some music gives you. Films do it when a song leaves the room next door and fills the screen; DJs do it with a filter sweep before the drop. Frisson lets you do it to any YouTube video, by hand, at the exact second you want.
 
 ## How to use it
 
@@ -16,7 +32,9 @@ That jump is a classic way to get *frisson*, the chills some music gives you. Fi
 2. Pick an effect in the panel (the toolbar button, or the round button Frisson adds to the page). From then on the video plays through it.
 3. Press **Q** when the song is about to hit. Press it again to go back.
 
-The degraded sound is on purpose: it is the "before" that makes the "after" hit.
+The degraded sound is on purpose: it is the "before" that makes the "after" hit. It works best with a song you know well, just before the chorus or the drop.
+
+![The panel: the effect, its controls and the hair that stands up when the sound opens](docs/images/panel.png)
 
 ## Effects
 
@@ -43,37 +61,76 @@ Available in English, Español, Português (Brasil), Français, Deutsch, Italian
 
 ## Install
 
-From the store: *coming soon on addons.mozilla.org*.
+**Firefox** (and Zen, LibreWolf, Floorp…): *coming soon on addons.mozilla.org*. Until then, from source:
 
-From source (Firefox 128 or later, Zen, LibreWolf, Floorp…):
-
-1. Download or clone this repository.
+1. Download `frisson-<version>-firefox.zip` from the [latest release](https://github.com/Jorc0/frisson/releases/latest), or clone this repository.
 2. Open `about:debugging#/runtime/this-firefox` and choose **Load Temporary Add-on…**.
-3. Select `manifest.json`.
+3. Select the zip (or `manifest.json` in the cloned folder). Firefox forgets temporary add-ons when it closes; the store version stays.
+
+**Chrome, Edge, Brave** (version 121 or later): *coming soon on the stores*. Until then, from source:
+
+1. Download `frisson-<version>-chromium.zip` from the [latest release](https://github.com/Jorc0/frisson/releases/latest) and unzip it.
+2. Open `chrome://extensions` (`edge://extensions` in Edge), turn on **Developer mode**.
+3. Choose **Load unpacked** and select the folder that holds `manifest.json`.
 
 The first time, the panel asks for permission to work on YouTube; without it the extension does nothing.
 
-A Chromium build (Chrome, Edge, Brave) is planned but not tested yet.
+## How it works
 
-## Things to know
+Everything happens in your browser with the [Web Audio API](https://developer.mozilla.org/docs/Web/API/Web_Audio_API). The video's sound is split in two: one path stays untouched, the other goes through the effect. Q moves between them, either at once, with a crossfade, or by slowly opening the effect's filters until they reach the untouched sound and then handing over to it.
 
-- Only YouTube's own pages are processed (`www`, `m` and `music.youtube.com`). Videos embedded in other sites are not.
-- Other extensions that also process YouTube audio (equalizers, volume boosters) can clash with Frisson. If the sound goes silent or doubles, turn one of them off for YouTube.
-- Q does nothing while you type in a text box.
+```mermaid
+flowchart LR
+  V[YouTube video] --> D[Untouched sound]
+  V --> E[Effect: filters, body, distortion,<br>room, echo, noise, wobble]
+  D --> M((Q))
+  E --> M
+  M --> S[Speakers]
+  M --> A[Visualizer]
+```
+
+Nothing is downloaded, re-encoded or uploaded: the video itself is not changed, only what reaches your ears.
+
+## Questions
+
+**Does it work outside YouTube?** Only YouTube's own pages (`www`, `m` and `music.youtube.com`). Videos embedded in other sites are not processed.
+
+**The sound went silent or doubled.** Another extension that also processes YouTube audio (an equalizer, a volume booster) is probably clashing with Frisson. Turn one of them off for YouTube.
+
+**Q does nothing.** Q is ignored while you type in a text box, and with Shift, Ctrl, Alt or Cmd held. With the Frisson panel in front, Q works too.
+
+**Is the "original quality" better than YouTube's?** No: it is exactly what YouTube sends. It only sounds bigger after the effect, which is the whole trick.
+
+**Does it collect anything?** No. See [Privacy](#privacy).
+
+## Ideas
+
+Not promises, just where it could go. Vote or add yours in [discussions](https://github.com/Jorc0/frisson/discussions).
+
+- Store versions for Firefox, Edge and Chrome.
+- Remember the exact second to open each song, so it happens by itself next time.
+- More effects. Proposals with a real-life reference ("a stadium PA heard from the parking lot") are the most useful.
 
 ## Privacy
 
-Frisson collects nothing and sends nothing anywhere. All audio processing happens in your browser with the Web Audio API; your settings are kept in the browser's own storage. Details in [PRIVACY.md](PRIVACY.md).
+Frisson collects nothing and sends nothing anywhere. All audio processing happens in your browser; your settings are kept in the browser's own storage. Details in [PRIVACY.md](PRIVACY.md).
+
+## Help out
+
+- **Tried it?** [Tell us how it went](https://github.com/Jorc0/frisson/issues/new?template=feedback.yml), even in two lines: which song, which effect, whether you got the chills.
+- **Found a bug?** [Open an issue](https://github.com/Jorc0/frisson/issues/new?template=bug.yml).
+- **Speak one of the 11 languages natively?** Corrections to `_locales/<language>/messages.json` are very welcome. English (`_locales/en`) is the reference and carries notes for translators.
+- Code contributions: read [CONTRIBUTING.md](CONTRIBUTING.md) first.
 
 ## Development
 
-No build step: the folder is the extension. Tests for the pure logic (effect parameters, translations) run with [Bun](https://bun.sh):
+No build step: the folder is the extension, the same for Firefox and Chromium. Tests for the pure logic (effect parameters, translations) run with [Bun](https://bun.sh):
 
 ```sh
 bun test
 ```
 
-Translations live in `_locales/<language>/messages.json`. English (`_locales/en`) is the reference and carries notes for translators; a test checks every language has the same keys and placeholders. Corrections from native speakers are very welcome.
+A test checks every language has the same keys and placeholders as English. `node herramientas/empaquetar.mjs` builds the two store packages (Firefox and Chromium) into `web-ext-artifacts/`.
 
 ## License
 

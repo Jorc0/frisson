@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.1
+
+- Works in Chrome, Edge and Brave (version 121 or later) as well as Firefox: the same package for all of them.
+- Q also switches while the Frisson panel is in front.
+- Thinner scrollbar in the panel.
+
 ## 0.6.0
 
 - New name: **Frisson**.
