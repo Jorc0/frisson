@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 Jorc0
-// Hace los dos paquetes en web-ext-artifacts/: frisson-<versión>-firefox.zip (el manifiesto tal cual) y
-// frisson-<versión>-chromium.zip (Chrome, Edge, Brave), sin lo que Chromium marca como error: background.scripts
-// (Firefox lo necesita; Chromium usa service_worker) y browser_specific_settings (solo de Firefox).
+// Hace los dos paquetes en web-ext-artifacts/, cada uno con el manifiesto limpio de lo que su navegador no usa
+// (y que las tiendas marcan como aviso o error):
+//   frisson-<versión>-firefox.zip: sin background.service_worker (Firefox usa background.scripts).
+//   frisson-<versión>-chromium.zip (Chrome, Edge, Brave): sin background.scripts ni browser_specific_settings.
 // Uso: node herramientas/empaquetar.mjs
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -19,14 +20,17 @@ const construir = (carpeta, nombre) => execFileSync(
   { cwd: carpeta, stdio: 'inherit', shell: process.platform === 'win32' },
 );
 
-construir(RAIZ, `frisson-${v}-firefox.zip`);
-
-const copia = path.join(SAL, 'chromium');
-fs.rmSync(copia, { recursive: true, force: true });
 const fuera = new Set(['.git', 'node_modules', 'web-ext-artifacts', 'lanzamiento']);
-for (const e of fs.readdirSync(RAIZ)) if (!fuera.has(e)) fs.cpSync(path.join(RAIZ, e), path.join(copia, e), { recursive: true });
-delete manifiesto.background.scripts;
-delete manifiesto.browser_specific_settings;
-fs.writeFileSync(path.join(copia, 'manifest.json'), `${JSON.stringify(manifiesto, null, 2)}\n`);
-construir(copia, `frisson-${v}-chromium.zip`);
-fs.rmSync(copia, { recursive: true, force: true });
+const paquete = (sufijo, limpiar) => {
+  const copia = path.join(SAL, sufijo);
+  fs.rmSync(copia, { recursive: true, force: true });
+  for (const e of fs.readdirSync(RAIZ)) if (!fuera.has(e)) fs.cpSync(path.join(RAIZ, e), path.join(copia, e), { recursive: true });
+  const m = structuredClone(manifiesto);
+  limpiar(m);
+  fs.writeFileSync(path.join(copia, 'manifest.json'), `${JSON.stringify(m, null, 2)}\n`);
+  construir(copia, `frisson-${v}-${sufijo}.zip`);
+  fs.rmSync(copia, { recursive: true, force: true });
+};
+
+paquete('firefox', m => { delete m.background.service_worker; });
+paquete('chromium', m => { delete m.background.scripts; delete m.browser_specific_settings; });
