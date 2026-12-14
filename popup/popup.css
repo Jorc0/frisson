@@ -26,11 +26,6 @@ button {
 }
 button:hover:not(:disabled) { background: #2e2e38; }
 button:disabled { opacity: 0.45; cursor: default; }
-#marca button { padding: 1px 8px; margin-left: 4px; }
-#marca .afinar { display: flex; gap: 4px; margin-top: 6px; }
-#marca .afinar button { margin-left: 0; padding: 2px 7px; font-variant-numeric: tabular-nums; }
-.destacado { border: 1px solid #5a4a20; background: #221d10; border-radius: 6px; padding: 2px 10px 8px; margin: 6px 0; }
-.beta { font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; color: #16161c; background: #ffcf40; border-radius: 3px; padding: 0 4px; }
 #controles { border: 1px solid #2c2c36; border-radius: 6px; padding: 6px 10px 8px; margin: 6px 0 2px; }
 #controles:empty { display: none; }
 .control { padding: 3px 0; }
@@ -49,9 +44,6 @@ input[type="range"] { flex: 1; }
 output { width: 40px; text-align: right; color: #b8b8c2; }
 fieldset { border: 1px solid #2c2c36; border-radius: 6px; margin: 6px 0; padding: 4px 10px 6px; }
 legend { color: #b8b8c2; padding: 0 4px; }
-table { margin-top: 12px; border-collapse: collapse; width: 100%; color: #b8b8c2; }
-td { padding: 2px 0; vertical-align: top; }
-td:first-child { width: 90px; }
 kbd {
   font: 11px ui-monospace, monospace;
   padding: 1px 5px;

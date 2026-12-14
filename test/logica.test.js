@@ -1,36 +1,6 @@
 const { test, expect } = require('bun:test');
 const L = require('../src/logica.js');
 
-test('sin «antes», todo lo que va antes de la subida suena en baja', () => {
-  expect(L.estadoEn(90, 0, 0)).toBe('baja');
-  expect(L.estadoEn(90, 0, 89.99)).toBe('baja');
-  expect(L.estadoEn(90, 0, 90)).toBe('alta');
-  expect(L.estadoEn(90, 0, 200)).toBe('alta');
-});
-
-test('con «antes», solo baja ese tramo previo a la subida', () => {
-  expect(L.estadoEn(90, 15, 10)).toBe('alta');
-  expect(L.estadoEn(90, 15, 75)).toBe('baja');
-  expect(L.estadoEn(90, 15, 90)).toBe('alta');
-});
-
-test('sin marca no hay nada que decidir', () => {
-  expect(L.estadoEn(undefined, 0, 10)).toBeNull();
-  expect(L.siguienteFrontera(null, 0, 10)).toBeNull();
-});
-
-test('la próxima frontera depende de dónde está la reproducción', () => {
-  expect(L.siguienteFrontera(90, 15, 10)).toEqual({ t: 75, hacia: 'baja' });
-  expect(L.siguienteFrontera(90, 15, 80)).toEqual({ t: 90, hacia: 'alta' });
-  expect(L.siguienteFrontera(90, 15, 95)).toBeNull();
-  expect(L.siguienteFrontera(90, 0, 0)).toEqual({ t: 90, hacia: 'alta' });
-});
-
-test('si «antes» es más largo que lo que hay hasta la marca, baja desde el principio', () => {
-  expect(L.estadoEn(5, 30, 0)).toBe('baja');
-  expect(L.siguienteFrontera(5, 30, 0)).toEqual({ t: 5, hacia: 'alta' });
-});
-
 test('las rampas siguen la forma de Web Audio', () => {
   const lin = { t0: 10, t1: 12, v0: 0, v1: 1, exp: false };
   expect(L.valorEn(lin, 9)).toBe(0);
@@ -80,8 +50,15 @@ test('todas las calidades dan una cadena que se puede montar en cualquier posici
       if (c.oleaje) expect(c.oleaje, donde).toBeLessThan(c.ola * 0.7);
       expect(c.directo, donde).toBeGreaterThan(0);
       expect(c.eco >= 0 && c.eco <= 1 && c.ruido >= 0 && c.ruido <= 1, donde).toBe(true);
+      expect(c.crujido >= 0 && c.crujido <= 1, donde).toBe(true);
       if (c.eco) expect(c.sala, donde).toBeGreaterThan(0.1);
       expect(Math.abs(c.ganancia), donde).toBeLessThan(15);
+      // El temblor cabe en el retardo de 50 ms y no desafina más de un cuarto de tono.
+      expect(c.wow + c.flutter, donde).toBeLessThan(0.005);
+      expect(c.wow * 2 * Math.PI * 0.55 + c.flutter * 2 * Math.PI * 7.5, donde).toBeLessThan(0.03);
+      // La repetición cabe en su retardo y se apaga sola.
+      if (c.repNivel) expect(c.rep > 0.02 && c.rep < 2 && c.repVuelta < 0.8, donde).toBe(true);
+      if (c.cuerpo) expect(c.cuerpo > 20 && c.cuerpoDb <= 15, donde).toBe(true);
       for (const k of L.CALIDADES[clave].controles) expect(typeof k.texto(v[k.clave])).toBe('string');
     }
   }
@@ -112,16 +89,54 @@ test('lo guardado fuera de rango se recorta y lo que falta va de serie', () => {
   expect(L.valoresDe('nada', null)).toEqual({ kbps: 64 });
 });
 
-test('el volumen en baja se suma a la compensación de la calidad', () => {
-  expect(L.calidad('pared', {}, -6).ganancia).toBeCloseTo(L.calidad('pared', {}).ganancia - 6);
-});
-
 test('los ajustes viejos pasan a «Vídeo comprimido» con sus kbps, sin pisar lo ya movido', () => {
   expect(L.migrar({ calidad: '32k' })).toEqual({ calidad: 'comprimido', controles: { comprimido: { kbps: 32 } } });
   expect(L.migrar({ calidad: '128k', controles: { comprimido: { kbps: 96 } } }).controles.comprimido.kbps).toBe(96);
   expect(L.migrar({ calidad: 'pared', controles: { pared: { grosor: 9 } } }))
     .toEqual({ calidad: 'pared', controles: { pared: { grosor: 9 } } });
   expect(L.migrar({ calidad: 'inventada' }).calidad).toBe(L.CALIDAD_BASE);
+});
+
+test('lo de las subidas marcadas y el automático se tira al migrar', () => {
+  const a = L.migrar({ calidad: 'pared', antes: 10, tension: 8, automatico: true, avisos: false });
+  expect(a).toEqual({ calidad: 'pared', controles: {}, avisos: false });
+});
+
+test('cada efecto está en un grupo del menú', () => {
+  for (const [clave, c] of Object.entries(L.CALIDADES)) expect(L.GRUPOS[c.grupo], clave).toBeString();
+});
+
+test('el vinilo: más desgaste, más crujidos; más viejo, banda más estrecha; ondulado, tiembla', () => {
+  expect(L.calidad('vinilo', { desgaste: 100 }).crujido).toBeGreaterThan(L.calidad('vinilo', { desgaste: 0 }).crujido);
+  const viejo = L.calidad('vinilo', { epoca: 1930 });
+  const nuevo = L.calidad('vinilo', { epoca: 1980 });
+  expect(viejo.lp / viejo.hp).toBeLessThan(nuevo.lp / nuevo.hp / 4);
+  expect(L.calidad('vinilo', { alabeo: 0 }).wow).toBe(0);
+  expect(L.calidad('vinilo', { alabeo: 100 }).wow).toBeGreaterThan(0.002);
+});
+
+test('sin temblor ni repetición, esos caminos quedan a cero', () => {
+  const c = L.calidad('comprimido');
+  expect([c.wow, c.flutter, c.crujido, c.rep, c.repVuelta, c.repNivel, c.cuerpo, c.cuerpoDb]).toEqual([0, 0, 0, 0, 0, 0, 0, 0]);
+});
+
+test('el coche: más bajo, más resonancia abajo; ventanillas bajadas, más agudos', () => {
+  expect(L.calidad('coche', { bajo: 100 }).cuerpoDb).toBeGreaterThan(L.calidad('coche', { bajo: 0 }).cuerpoDb);
+  expect(L.calidad('coche').cuerpo).toBeLessThan(80);
+  expect(L.calidad('coche', { ventanillas: 100 }).lp).toBeGreaterThan(L.calidad('coche', { ventanillas: 0 }).lp * 5);
+});
+
+test('las barras del visualizador cubren de los graves a los agudos sin huecos ni solapes', () => {
+  const anchoBanda = 48000 / 4096;
+  const b = L.bandasVisor(72, anchoBanda, 2048);
+  expect(b).toHaveLength(72);
+  for (let i = 0; i < b.length; i++) {
+    expect(b[i][1]).toBeGreaterThan(b[i][0]);
+    if (i) expect(b[i][0]).toBeGreaterThanOrEqual(b[i - 1][0]);
+  }
+  expect(b[0][0] * anchoBanda).toBeLessThan(40);
+  expect(b[71][1] * anchoBanda).toBeGreaterThan(15000);
+  expect(b[71][1]).toBeLessThanOrEqual(2048);
 });
 
 test('una calidad desconocida cae en la de serie', () => {
@@ -142,100 +157,3 @@ test('saca el id de cada tipo de dirección de YouTube', () => {
   expect(L.idDeUrl('https://www.youtube.com/watch')).toBeNull();
 });
 
-test('escribe los tiempos como en el reproductor, con décimas', () => {
-  expect(L.formatoTiempo(83.42)).toBe('1:23.4');
-  expect(L.formatoTiempo(5)).toBe('0:05.0');
-  expect(L.formatoTiempo(59.96)).toBe('1:00.0');
-  expect(L.formatoTiempo(3723.4)).toBe('1:02:03.4');
-});
-
-test('las rampas seguidas dan su valor en cada trozo y se quedan quietas entre medias', () => {
-  const tramos = [
-    { t0: 0, t1: 0, v0: 5, v1: 5 },
-    { t0: 1, t1: 2, v0: 5, v1: 1 },
-    { t0: 3, t1: 4, v0: 1, v1: 3 },
-  ];
-  expect(L.valorEnTramos(tramos, 0.5)).toBe(5);
-  expect(L.valorEnTramos(tramos, 1.5)).toBeCloseTo(3);
-  expect(L.valorEnTramos(tramos, 2.5)).toBe(1);
-  expect(L.valorEnTramos(tramos, 9)).toBe(3);
-});
-
-test('lo programado antes de un cambio nuevo se conserva recortado; lo de después se descarta', () => {
-  // La tensión va de 10 a 20 s; un cambio a los 20 la respeta entera desde el instante actual.
-  const tension = { t0: 10, t1: 20, v0: 8000, v1: 2000, exp: true };
-  const quedan = L.tramosAntes([tension], 15, 20);
-  expect(quedan).toHaveLength(1);
-  expect(quedan[0].t0).toBe(15);
-  expect(quedan[0].v0).toBeCloseTo(4000);
-  expect(quedan[0].v1).toBe(2000);
-  // Un cambio a los 18 la corta ahí, en el valor que lleva a los 18.
-  const cortada = L.tramosAntes([tension], 15, 18);
-  expect(cortada[0].t1).toBe(18);
-  expect(cortada[0].v1).toBeCloseTo(L.valorEn(tension, 18));
-  // Un cambio ya mismo lo descarta todo.
-  expect(L.tramosAntes([tension], 15, 15)).toEqual([]);
-  expect(L.tramosAntes([{ t0: 1, t1: 2, v0: 0, v1: 1 }], 5, 9)).toEqual([]);
-});
-
-test('la tensión no dura más que el tramo en baja', () => {
-  expect(L.tensionDe(8, 0)).toBe(8);
-  expect(L.tensionDe(8, 5)).toBe(5);
-  expect(L.tensionDe(0, 30)).toBe(0);
-});
-
-test('los niveles separan los graves del resto', () => {
-  const espectro = new Float32Array(512).fill(-Infinity);
-  espectro[0] = 0; // la continua no cuenta
-  espectro[2] = -10; // 94 Hz con bandas de 47 Hz
-  espectro[100] = -10;
-  const n = L.niveles(espectro, 46.875);
-  expect(n.graves).toBeCloseTo(-10);
-  expect(n.total).toBeCloseTo(-10 + 10 * Math.log10(2));
-  expect(L.niveles(new Float32Array(512).fill(-Infinity), 46.875).total).toBe(-Infinity);
-});
-
-// Una canción de mentira a 50 análisis por segundo: tramos de [hasta, graves, total] en dB.
-function escuchar(tramos, detector = L.crearDetector()) {
-  const eventos = [];
-  for (let t = 0; t < tramos[tramos.length - 1][0]; t += 0.02) {
-    const [, graves, total] = tramos.find(([hasta]) => t < hasta);
-    const ev = detector.paso(t, graves, total);
-    if (ev) eventos.push({ ...ev, alAvisar: t });
-  }
-  return eventos;
-}
-
-test('una intro sin bajo es calma y el primer drop se encuentra en su sitio', () => {
-  const ev = escuchar([[6, -45, -20], [16, -12, -10], [24, -38, -18], [32, -12, -10]]);
-  expect(ev.map(e => e.tipo)).toEqual(['calma', 'drop', 'calma', 'drop']);
-  expect(ev[0].t).toBeCloseTo(0, 1);
-  expect(ev[0].alAvisar).toBeGreaterThanOrEqual(2.5);
-  expect(ev[1].t).toBeCloseTo(6, 1);
-  expect(ev[1].alAvisar - ev[1].t).toBeLessThan(0.07); // se sabe enseguida: cabe en el retraso del audio
-  expect(ev[2].t).toBeCloseTo(16, 1);
-  expect(ev[3].t).toBeCloseTo(24, 1);
-});
-
-test('una canción con bajo todo el rato no hace nada', () => {
-  const ev = escuchar([[10, -12, -10], [20, -14, -11], [30, -11, -9], [40, -13, -10]]);
-  expect(ev).toEqual([]);
-});
-
-test('un hueco corto en los graves no es una calma', () => {
-  expect(escuchar([[10, -12, -10], [11.5, -40, -18], [20, -12, -10]])).toEqual([]);
-});
-
-test('el silencio no cuenta como calma', () => {
-  expect(escuchar([[10, -12, -10], [20, -200, -200], [30, -12, -10]])).toEqual([]);
-});
-
-test('tras pausar o saltar se olvida la historia pero sigue en calma', () => {
-  const d = L.crearDetector();
-  escuchar([[6, -45, -20]], d);
-  expect(d.fase).toBe('calma');
-  d.reiniciar();
-  expect(d.fase).toBe('calma');
-  d.reiniciar(true);
-  expect(d.fase).toBe('alto');
-});

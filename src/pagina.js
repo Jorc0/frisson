@@ -1,7 +1,7 @@
 // Corre en el mundo de la página (YouTube): mete el audio del <video> en Web Audio con dos caminos,
-// el original ("seco") y el degradado ("mojado"), y pasa de uno a otro con rampas en el reloj del audio,
-// sin cortar la reproducción. Los ajustes y las marcas llegan del puente (src/puente.js) como texto JSON.
-// En modo automático escucha la música y encuentra sola los drops.
+// el original ("seco") y el del efecto ("mojado"), y pasa de uno a otro con rampas en el reloj del audio,
+// sin cortar la reproducción. Lo que suena se dibuja encima del vídeo (visualizador).
+// Los ajustes llegan del puente (src/puente.js) como texto JSON.
 (function () {
   'use strict';
   if (window.__yfr) return;
@@ -9,23 +9,10 @@
 
   const L = window.YFR_logica;
   const ESTABLE = { alta: { seco: 1, mojado: 0 }, baja: { seco: 0, mojado: 1 } };
-  const ANTELACION = 1.5; // s: los cambios de una marca se programan en el reloj del audio con este margen
   const CORTE = 0.01; // s: hasta el corte seco lleva una rampa mínima para que no chasquee
-  const AJUSTE = { modo: 'fundido', dur: 0.08 }; // poner en su sitio tras un salto en el vídeo
-  const EVENTOS = ['play', 'playing', 'pause', 'waiting', 'seeking', 'seeked', 'timeupdate', 'ratechange', 'emptied', 'durationchange', 'volumechange'];
-
-  // Automático: el análisis va 'RETRASO' s por delante de lo que se oye (el audio sale con ese retraso),
-  // así la apertura del drop cae en el golpe aunque se detecte unos milisegundos después de que empiece.
-  const RETRASO = 0.09;
-  const FFT = 1024; // ventana de análisis: ~21 ms a 48 kHz
-  const CADA = 20; // ms entre análisis
-  const CIERRE = 2.5; // s que tarda en cerrarse el sonido cuando la música se calma
-  const CRECE = 12; // s en los que la calma se sigue apagando poco a poco
-  const ABRE_DROP = 0.35; // s de la apertura en un drop encontrado
-  const CATEGORIA_MUSICA = /^(music|música|musica|musique|musik|muziek|muzyka)$/i;
+  const EVENTOS = ['play', 'playing', 'pause', 'waiting', 'seeked', 'emptied', 'volumechange'];
 
   let ajustes = null; // llega del puente; hasta entonces no se hace nada
-  let marcas = {};
   let calidadAplicada = null; // la cadena puesta en el grafo, como texto, para no rehacerla si no cambia
 
   let ctx = null;
@@ -38,26 +25,14 @@
   let video = null;
   let idVideo;
   let estado = 'alta'; // lo que suena, o hacia lo que va
-  let programada = null; // cambio de una marca ya puesto en el reloj del audio: { tCtx, hacia }
-  let forzado = false; // cambio a mano: la marca no lo corrige hasta el próximo salto o frontera
   let inicioPendiente = false; // «empezar en baja» en cuanto se pueda
-  let tensa = null; // tensión de la marca puesta en el reloj del audio: { tFin }
-
-  const detector = L.crearDetector();
-  let bucle = 0; // intervalo del análisis automático
-  let espectro = null;
-  let musica = { id: undefined, si: false };
 
   document.addEventListener('yfr:datos', e => {
     let d;
     try { d = JSON.parse(e.detail); } catch { return; }
     if (!d || !d.ajustes) return;
     ajustes = L.migrar(d.ajustes);
-    marcas = d.marcas || {};
-    if (grafo) {
-      if (calidadAplicada !== JSON.stringify(calidadActual())) aplicarCalidad(grafo);
-      aplicarRetraso(grafo);
-    }
+    if (grafo && calidadAplicada !== JSON.stringify(calidadActual())) aplicarCalidad(grafo);
     planificar();
   });
   document.dispatchEvent(new CustomEvent('yfr:pedir'));
@@ -66,9 +41,6 @@
     let o;
     try { o = JSON.parse(e.detail); } catch { return; }
     if (o.tipo === 'cambiar') await alternar();
-    else if (o.tipo === 'marcar') await marcar();
-    else if (o.tipo === 'probar') await probar();
-    else if (o.tipo === 'mover') ajustarMarca(o.d);
     responder(o.n);
   });
 
@@ -87,21 +59,16 @@
     if (v === video) return;
     if (video) {
       for (const ev of EVENTOS) video.removeEventListener(ev, alEvento);
-      cancelarProgramada();
-      escuchar(false);
-      tensa = null;
       if (grafo && estado === 'baja') cambiar('alta', { modo: 'corte' });
     }
     video = v;
     grafo = grafos.get(v) || null;
     estado = 'alta';
-    forzado = false;
     for (const ev of EVENTOS) v.addEventListener(ev, alEvento);
     planificar();
   }
 
-  function alEvento(e) {
-    if (e.type === 'seeking') forzado = false;
+  function alEvento() {
     if (grafo) ajustarRuido(grafo);
     planificar();
   }
@@ -114,20 +81,6 @@
     const src = v.currentSrc;
     if (!src || src.startsWith('blob:')) return false;
     try { return new URL(src, location.href).origin !== location.origin; } catch { return true; }
-  }
-
-  // El modo automático solo escucha música: en una charla o un vlog, las voces sin graves parecerían
-  // una calma eterna. En YouTube Music todo es música; en YouTube se mira la categoría del vídeo.
-  function esMusica() {
-    if (location.hostname === 'music.youtube.com') return true;
-    if (musica.id === idVideo && musica.si) return true;
-    let r = null;
-    try { r = document.getElementById('movie_player')?.getPlayerResponse?.(); } catch {}
-    // Tras cambiar de vídeo, la respuesta del reproductor puede ser aún la del anterior.
-    const si = !!r && r.videoDetails?.videoId === idVideo
-      && CATEGORIA_MUSICA.test(r.microformat?.playerMicroformatRenderer?.category || '');
-    musica = { id: idVideo, si };
-    return si;
   }
 
   // ── Web Audio ───────────────────────────────────────────────────────────────────────────────────
@@ -180,12 +133,13 @@
     window.addEventListener('keydown', listo, true);
   }
 
-  // fuente → analizador (el automático escucha aquí, antes del retraso)
-  // fuente → retraso → seco → altavoces
-  //                  → mojado: graves → agudos (dos filtros = corte más brusco) → mono
-  //                            → escalones/saturación → compensación → directo ─────┬→ mojado → altavoces
-  //                                                                   → sala → eco ─┘
-  // La estática entra antes de los filtros (suena por la misma «radio») y el oleaje mueve los agudos.
+  // fuente → seco ───────────────────────────────────────────────────────────────────────┐
+  // fuente → temblor (retardo que se mece: el tono de una cinta) → graves → agudos (dos filtros = corte
+  //   más brusco) → ola → resonancia → mono → escalones/saturación → compensación                      │
+  //      → directo ───────────────┬→ mojado ──────────────────────────────────────────────────────────┴→ mezcla → altavoces
+  //      → sala → eco ────────────┤                                                                       → visor
+  //      → repetición ⟲ → nivel ──┘
+  // La estática y los crujidos entran antes de los filtros (suenan por el mismo aparato).
   function construir(fuente) {
     const filtro = (tipo, q) => {
       const f = ctx.createBiquadFilter();
@@ -193,57 +147,78 @@
       f.Q.value = q;
       return f;
     };
+    const ganancia = (v = 1) => {
+      const n = ctx.createGain();
+      n.gain.value = v;
+      return n;
+    };
+    const oscilador = hz => {
+      const o = ctx.createOscillator();
+      o.frequency.value = hz;
+      o.start();
+      return o;
+    };
+    const bucle = buffer => {
+      const s = ctx.createBufferSource();
+      s.buffer = buffer;
+      s.loop = true;
+      s.start();
+      return s;
+    };
     const g = {
-      analizador: ctx.createAnalyser(),
-      retardo: ctx.createDelay(1),
+      temblor: ctx.createDelay(0.05),
       hp: filtro('highpass', Math.SQRT1_2),
       lp1: filtro('lowpass', 0.541), // Butterworth de 4.º orden en dos etapas
       lp2: filtro('lowpass', 1.307),
-      ola: filtro('lowpass', Math.SQRT1_2), // el del oleaje (agua); abierto en las demás
+      ola: filtro('lowpass', Math.SQRT1_2), // el del oleaje (agua); abierto en los demás
+      cuerpo: filtro('peaking', 1),
       mono: ctx.createGain(),
       forma: ctx.createWaveShaper(),
-      compensa: ctx.createGain(),
-      directo: ctx.createGain(),
+      compensa: ganancia(),
+      directo: ganancia(),
       sala: ctx.createConvolver(),
-      eco: ctx.createGain(),
-      ruido: ctx.createBufferSource(),
-      ruidoNivel: ctx.createGain(),
-      oleaje: ctx.createOscillator(),
-      oleajeHz: ctx.createGain(),
-      seco: ctx.createGain(),
-      mojado: ctx.createGain(),
+      eco: ganancia(0),
+      rep: ctx.createDelay(2),
+      repVuelta: ganancia(0),
+      repNivel: ganancia(0),
+      ruidoNivel: ganancia(0),
+      crujidoNivel: ganancia(0),
+      wow: ganancia(0),
+      flutter: ganancia(0),
+      oleajeHz: ganancia(0),
+      seco: ganancia(),
+      mojado: ganancia(),
+      mezcla: ganancia(),
+      visor: ctx.createAnalyser(),
       rampas: new Map(),
       salaSeg: 0,
       curva: null,
     };
     g.params = { seco: g.seco.gain, mojado: g.mojado.gain, lp1: g.lp1.frequency, lp2: g.lp2.frequency, hp: g.hp.frequency };
-    g.analizador.fftSize = FFT;
-    g.analizador.smoothingTimeConstant = 0;
-    g.retardo.delayTime.value = retrasoQuerido();
     g.mono.channelInterpretation = 'speakers';
-    g.eco.gain.value = 0;
-    g.ruidoNivel.gain.value = 0;
-    g.oleajeHz.gain.value = 0;
-    fuente.connect(g.analizador);
-    fuente.connect(g.retardo);
-    g.retardo.connect(g.seco).connect(ctx.destination);
-    g.retardo.connect(g.hp).connect(g.lp1).connect(g.lp2).connect(g.ola).connect(g.mono).connect(g.forma).connect(g.compensa);
+    g.cuerpo.gain.value = 0;
+    g.temblor.delayTime.value = 0;
+    g.visor.fftSize = 4096;
+    g.visor.smoothingTimeConstant = 0.72;
+    g.visor.minDecibels = -85;
+    g.visor.maxDecibels = -20;
+
+    fuente.connect(g.seco).connect(g.mezcla);
+    fuente.connect(g.temblor).connect(g.hp).connect(g.lp1).connect(g.lp2).connect(g.ola).connect(g.cuerpo)
+      .connect(g.mono).connect(g.forma).connect(g.compensa);
     g.compensa.connect(g.directo).connect(g.mojado);
     g.compensa.connect(g.sala).connect(g.eco).connect(g.mojado);
-    g.mojado.connect(ctx.destination);
+    g.compensa.connect(g.rep).connect(g.repNivel).connect(g.mojado);
+    g.rep.connect(g.repVuelta).connect(g.rep);
+    g.mojado.connect(g.mezcla);
+    g.mezcla.connect(ctx.destination);
+    g.mezcla.connect(g.visor);
 
-    const n = ctx.sampleRate * 2;
-    const blanco = ctx.createBuffer(1, n, ctx.sampleRate);
-    const datos = blanco.getChannelData(0);
-    for (let i = 0; i < n; i++) datos[i] = Math.random() * 2 - 1;
-    g.ruido.buffer = blanco;
-    g.ruido.loop = true;
-    g.ruido.connect(g.ruidoNivel).connect(g.hp);
-    g.ruido.start();
-    g.oleaje.frequency.value = 0.35;
-    g.oleaje.connect(g.oleajeHz);
-    g.oleajeHz.connect(g.ola.frequency);
-    g.oleaje.start();
+    bucle(ruidoBlanco()).connect(g.ruidoNivel).connect(g.hp);
+    bucle(crujidos()).connect(g.crujidoNivel).connect(g.hp);
+    oscilador(0.55).connect(g.wow).connect(g.temblor.delayTime);
+    oscilador(7.5).connect(g.flutter).connect(g.temblor.delayTime);
+    oscilador(0.35).connect(g.oleajeHz).connect(g.ola.frequency);
 
     const t = ctx.currentTime;
     mover(g, 'seco', 1, t, 0);
@@ -252,7 +227,33 @@
     return g;
   }
 
-  // La calidad baja elegida con sus controles y el volumen en baja.
+  function ruidoBlanco() {
+    const n = ctx.sampleRate * 2;
+    const b = ctx.createBuffer(1, n, ctx.sampleRate);
+    const d = b.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+    return b;
+  }
+
+  // Crujidos de disco: chasquidos sueltos (unos 12 por segundo) y de vez en cuando uno gordo.
+  function crujidos() {
+    const sr = ctx.sampleRate;
+    const n = sr * 6;
+    const b = ctx.createBuffer(1, n, sr);
+    const d = b.getChannelData(0);
+    const chasquido = (i, amp, largo) => {
+      const signo = Math.random() < 0.5 ? -1 : 1;
+      for (let k = 0; k < largo && i + k < n; k++) d[i + k] += signo * amp * Math.exp((-4 * k) / largo) * (k % 2 ? -0.6 : 1);
+    };
+    for (let i = 0; i < n; i++) {
+      const r = Math.random() * sr;
+      if (r < 12) chasquido(i, 0.15 + 0.35 * Math.random(), 8);
+      else if (r < 12.6) chasquido(i, 0.6 + 0.4 * Math.random(), 40);
+    }
+    return b;
+  }
+
+  // El efecto elegido con sus controles y el volumen en baja.
   const calidadActual = () => L.calidad(ajustes.calidad, ajustes.controles && ajustes.controles[ajustes.calidad], ajustes.volumenBaja || 0);
 
   // Eco de una sala: ruido que se apaga en 'seg' s (60 dB), distinto en cada oído.
@@ -272,9 +273,18 @@
   function aplicarCalidad(g) {
     const c = calidadActual();
     const t = ctx.currentTime;
-    mover(g, 'lp1', c.lp || L.abiertoLp(ctx.sampleRate), t, 0.05, { exp: true });
-    mover(g, 'lp2', c.lp || L.abiertoLp(ctx.sampleRate), t, 0.05, { exp: true });
-    mover(g, 'hp', c.hp || L.ABIERTO_HP, t, 0.05, { exp: true });
+    const abierto = L.abiertoLp(ctx.sampleRate);
+    // En calidad original los filtros están abiertos (los cierra la apertura): solo se mueven sonando el efecto.
+    if (estado === 'baja') {
+      mover(g, 'lp1', c.lp || abierto, t, 0.05, { exp: true });
+      mover(g, 'lp2', c.lp || abierto, t, 0.05, { exp: true });
+      mover(g, 'hp', c.hp || L.ABIERTO_HP, t, 0.05, { exp: true });
+    }
+    suave(g.ola.frequency, c.ola || abierto);
+    suave(g.oleajeHz.gain, c.oleaje);
+    g.cuerpo.frequency.value = c.cuerpo || 1000;
+    g.cuerpo.Q.value = c.cuerpoQ;
+    suave(g.cuerpo.gain, c.cuerpoDb);
     g.mono.channelCount = c.mono ? 1 : 2;
     g.mono.channelCountMode = c.mono ? 'explicit' : 'max';
     const curva = `${c.bits}:${c.drive}`;
@@ -290,53 +300,37 @@
       g.salaSeg = seg;
     }
     suave(g.eco.gain, c.eco > 0 && g.salaSeg > 0 ? c.eco : 0);
-    suave(g.ola.frequency, c.ola || L.abiertoLp(ctx.sampleRate));
-    suave(g.oleajeHz.gain, c.oleaje);
+    if (c.repNivel) suave(g.rep.delayTime, c.rep);
+    suave(g.repVuelta.gain, c.repVuelta);
+    suave(g.repNivel.gain, c.repNivel);
+    // El retardo que se mece necesita margen para no bajar de 0; sin temblor, nada de retardo.
+    const temblor = c.wow + c.flutter;
+    suave(g.temblor.delayTime, temblor ? temblor + 0.001 : 0);
+    suave(g.wow.gain, c.wow);
+    suave(g.flutter.gain, c.flutter);
     calidadAplicada = JSON.stringify(c);
     ajustarRuido(g, c);
   }
 
-  // La estática solo suena con el vídeo en marcha, y baja con el volumen de YouTube como la música.
+  // La estática y los crujidos solo suenan con el vídeo en marcha y en el efecto, y bajan con el volumen
+  // de YouTube como la música.
   function ajustarRuido(g, c = calidadActual()) {
-    const suena = video && !video.paused && !video.muted && video.readyState >= 3;
-    suave(g.ruidoNivel.gain, suena ? 0.12 * c.ruido * video.volume : 0);
+    const f = video && !video.paused && !video.muted && video.readyState >= 3 ? video.volume : 0;
+    suave(g.ruidoNivel.gain, 0.12 * c.ruido * f);
+    suave(g.crujidoNivel.gain, 0.5 * c.crujido * f);
   }
 
-  const retrasoQuerido = () => (ajustes && ajustes.automatico ? RETRASO : 0);
-  // Lo que va retrasado el audio que se oye respecto al vídeo: los cambios se programan con ese desfase.
-  const retraso = () => (grafo ? grafo.retardo.delayTime.value : 0);
-
-  function aplicarRetraso(g) {
-    const p = g.retardo.delayTime;
-    const v = retrasoQuerido();
-    if (Math.abs(p.value - v) < 1e-4) return;
-    const t = ctx.currentTime;
-    p.cancelScheduledValues(t);
-    p.setValueAtTime(p.value, t);
-    p.linearRampToValueAtTime(v, t + 0.5);
-  }
-
-  // Lleva un parámetro a 'hacia' entre t0 y t0+dur. Lo que ya estaba programado antes de t0 se respeta
-  // (p. ej. la tensión que llega hasta la marca) y lo de después se sustituye. Se apuntan las rampas para
-  // saber el valor en cualquier instante (Firefox no tiene cancelAndHoldAtTime): así un cambio a mitad de
-  // otro sale de donde iba, sin saltos. 'desde' fuerza el valor de salida en t0; 'hacia' null = quedarse
-  // desde t0 en el valor que tenga entonces (quitar lo programado después).
+  // Lleva un parámetro a 'hacia' entre t0 y t0+dur, saliendo del valor que tenga ahora (o de 'desde').
+  // Se apunta la rampa para saber el valor en cualquier instante (Firefox no tiene cancelAndHoldAtTime):
+  // así un cambio a mitad de otro sale de donde iba, sin saltos.
   function mover(g, nombre, hacia, t0, dur, { exp = false, desde } = {}) {
     const p = g.params[nombre];
     const ahora = ctx.currentTime;
-    const previas = g.rampas.get(nombre);
-    const actual = previas ? L.valorEnTramos(previas, ahora) : p.value;
-    const quedan = previas ? L.tramosAntes(previas, ahora, t0) : [];
-    const v0 = desde ?? (quedan.length ? quedan[quedan.length - 1].v1 : actual);
-    hacia ??= v0;
+    const previa = g.rampas.get(nombre);
+    const actual = previa ? L.valorEn(previa, ahora) : p.value;
+    const v0 = desde ?? actual;
     p.cancelScheduledValues(ahora);
     p.setValueAtTime(actual, ahora);
-    for (const r of quedan) {
-      p.setValueAtTime(r.v0, r.t0);
-      if (r.t1 === r.t0) continue;
-      if (r.exp) p.exponentialRampToValueAtTime(r.v1, r.t1);
-      else p.linearRampToValueAtTime(r.v1, r.t1);
-    }
     p.setValueAtTime(v0, t0);
     if (dur > 0) {
       if (exp) p.exponentialRampToValueAtTime(hacia, t0 + dur);
@@ -344,31 +338,32 @@
     } else {
       p.setValueAtTime(hacia, t0);
     }
-    g.rampas.set(nombre, [{ t0: ahora, t1: ahora, v0: actual, v1: actual }, ...quedan, { t0, t1: t0 + dur, v0, v1: hacia, exp }]);
+    g.rampas.set(nombre, { t0, t1: t0 + dur, v0, v1: hacia, exp });
   }
 
-  // Pasa a 'hacia' ('alta' o 'baja') en el instante 'cuando' del reloj del audio (por defecto, ya).
+  // Pasa a 'hacia' ('alta' o 'baja').
   //   corte: de golpe. fundido: un camino baja mientras el otro sube.
   //   apertura: los filtros se abren (o se cierran) poco a poco y al final se cambia de camino.
-  function cambiar(hacia, { cuando = 0, modo = ajustes.transicion, dur = ajustes.duracion } = {}) {
+  function cambiar(hacia, { modo = ajustes.transicion, dur = ajustes.duracion } = {}) {
     const g = grafo;
     if (!g) return;
     const c = calidadActual();
     const abierto = L.abiertoLp(ctx.sampleRate);
     const lp = c.lp || abierto;
     const hp = c.hp || L.ABIERTO_HP;
-    const t0 = Math.max(cuando, ctx.currentTime);
+    const t0 = ctx.currentTime;
     const e = ESTABLE[hacia];
     if (!(dur > 0)) modo = 'corte';
 
     if (modo === 'apertura' && hacia === 'alta') {
       for (const n of ['lp1', 'lp2']) mover(g, n, abierto, t0, dur, { exp: true });
       mover(g, 'hp', L.ABIERTO_HP, t0, dur, { exp: true });
+      // El cruce de caminos va en el último 40 %: hasta entonces se oye el efecto abriéndose.
       mover(g, 'seco', 1, t0 + dur * 0.6, dur * 0.4);
       mover(g, 'mojado', 0, t0 + dur * 0.6, dur * 0.4);
     } else if (modo === 'apertura') {
-      // Si el camino degradado no se oye, sus filtros pueden saltar a abiertos sin que se note y cerrarse desde ahí.
-      const callado = L.valorEnTramos(g.rampas.get('mojado'), ctx.currentTime) < 0.01;
+      // Si el camino del efecto no se oye, sus filtros pueden saltar a abiertos sin que se note y cerrarse desde ahí.
+      const callado = L.valorEn(g.rampas.get('mojado'), t0) < 0.01;
       for (const n of ['lp1', 'lp2']) mover(g, n, lp, t0, dur, { exp: true, desde: callado ? abierto : undefined });
       mover(g, 'hp', hp, t0, dur, { exp: true, desde: callado ? L.ABIERTO_HP : undefined });
       mover(g, 'seco', 0, t0, dur * 0.4);
@@ -380,43 +375,8 @@
       mover(g, 'seco', e.seco, t0, d);
       mover(g, 'mojado', e.mojado, t0, d);
     }
+    if (hacia === 'alta' && estado === 'baja') destello = performance.now() + (modo === 'apertura' ? dur * 600 : 0);
     estado = hacia;
-  }
-
-  // Apaga aún más el sonido bajo entre t0 y t0+dur (tensión). 'f0' > 0 = se empieza ya a esa fracción.
-  function oscurecer(t0, dur, f0 = 0) {
-    const g = grafo;
-    const c = calidadActual();
-    const lp = c.lp || L.abiertoLp(ctx.sampleRate);
-    const T = L.TENSION;
-    for (const n of ['lp1', 'lp2']) mover(g, n, lp * T.lp, t0, dur, { exp: true, desde: f0 > 0 ? lp * T.lp ** f0 : undefined });
-    mover(g, 'mojado', T.nivel, t0, dur, { desde: f0 > 0 ? 1 - (1 - T.nivel) * f0 : undefined });
-  }
-
-  // Devuelve el sonido bajo a su calidad sin tensión.
-  function aclarar() {
-    const g = grafo;
-    const c = calidadActual();
-    const t = ctx.currentTime;
-    for (const n of ['lp1', 'lp2']) mover(g, n, c.lp || L.abiertoLp(ctx.sampleRate), t, 0.08, { exp: true });
-    mover(g, 'mojado', 1, t, 0.08);
-  }
-
-  function programar(hacia, tCtx) {
-    const previo = estado;
-    cambiar(hacia, { cuando: tCtx });
-    estado = previo;
-    programada = { tCtx, hacia };
-  }
-
-  // Quita el cambio programado si aún no ha empezado (lo de antes, como la tensión, sigue); si ya empezó,
-  // se deja terminar.
-  function cancelarProgramada() {
-    if (!programada) return;
-    const p = programada;
-    programada = null;
-    if (ctx.currentTime >= p.tCtx) estado = p.hacia;
-    else for (const n of Object.keys(grafo.params)) mover(grafo, n, null, p.tCtx, 0);
   }
 
   // ── Qué toca en cada momento ────────────────────────────────────────────────────────────────────
@@ -428,150 +388,28 @@
       idVideo = id;
       nuevoVideo();
     }
-    pintarEstrella();
     if (!video) return;
-    if (programada && ctx.currentTime >= programada.tCtx) {
-      estado = programada.hacia;
-      programada = null;
-      forzado = false;
-    }
     if (!ajustes.activado) {
-      escuchar(false);
-      cancelarProgramada();
-      tensa = null;
-      if (estado === 'baja') cambiar('alta', { modo: 'fundido', dur: 0.3 });
+      inicioPendiente = false;
+      if (grafo && estado === 'baja') cambiar('alta', { modo: 'fundido', dur: 0.3 });
+      pintarVisor();
       return;
     }
-
-    const marca = id ? marcas[id] : undefined;
-    const auto = !!ajustes.automatico && esMusica();
-    if (marca == null && !inicioPendiente && estado === 'alta' && !auto) {
-      escuchar(false);
-      return;
-    }
-    if (!grafo) {
+    // Para empezar en baja o para dibujar, el audio tiene que pasar ya por Frisson.
+    if (!grafo && (inicioPendiente || (visorPedido() && !video.paused))) {
       enganchar().then(ok => { if (ok) planificar(); });
       return;
     }
-    if (inicioPendiente) {
+    if (inicioPendiente && grafo) {
       inicioPendiente = false;
-      if (marca == null) {
-        cambiar('baja', { modo: 'corte' });
-        forzado = true;
-        escuchar(false);
-        return;
-      }
+      if (estado !== 'baja') cambiar('baja', { modo: 'corte' });
     }
-    const t = video.currentTime;
-    const quieto = video.paused || video.seeking || video.readyState < 3;
-    if (marca == null) {
-      // Sin marca (o se quitó): vuelve a la calidad original, salvo que la bajara el usuario o el automático.
-      cancelarProgramada();
-      tensa = null;
-      if (!auto && !forzado && estado === 'baja') cambiar('alta', { modo: 'fundido', dur: 0.3 });
-      escuchar(auto && !quieto && !forzado);
-      return;
-    }
-
-    // Pasada la marca, si el automático escucha, manda él (las calmas y drops que vengan luego).
-    const mandaAuto = auto && t > marca + 0.5;
-    if (quieto) cancelarProgramada();
-    if (!programada && !forzado && !mandaAuto) {
-      const debido = L.estadoEn(marca, ajustes.antes, t);
-      if (debido !== estado) cambiar(debido, AJUSTE);
-    }
-    tensar(marca, t, quieto);
-    escuchar(mandaAuto && !quieto && !forzado);
-    if (quieto) return;
-
-    const sig = L.siguienteFrontera(marca, ajustes.antes, t);
-    const dt = sig ? (sig.t - t) / (video.playbackRate || 1) : Infinity;
-    if (dt > ANTELACION) {
-      cancelarProgramada();
-      return;
-    }
-    const tCtx = ctx.currentTime + dt + retraso();
-    if (programada) {
-      // Ya empieza (o casi): no se toca. Si el reloj del vídeo se ha movido algo, se vuelve a encajar.
-      if (programada.tCtx <= ctx.currentTime + 0.05 || Math.abs(programada.tCtx - tCtx) < 0.02) return;
-      cancelarProgramada();
-      tensar(marca, t, quieto);
-    }
-    programar(sig.hacia, tCtx);
-  }
-
-  // En los últimos segundos antes de la marca el sonido bajo se va apagando más, hasta la subida.
-  // Con la subida ya puesta en el reloj no se toca: rehacer la tensión borraría lo programado después.
-  function tensar(marca, t, quieto) {
-    if (programada) return;
-    const T = L.tensionDe(ajustes.tension, ajustes.antes);
-    const ini = marca - T;
-    const dentro = T > 0 && !forzado && !quieto && estado === 'baja' && t < marca && t >= ini - ANTELACION;
-    if (!dentro) {
-      if (tensa && estado === 'baja' && !programada) aclarar();
-      tensa = null;
-      return;
-    }
-    const r = video.playbackRate || 1;
-    const tIni = ctx.currentTime + Math.max(0, ini - t) / r + retraso();
-    const tFin = ctx.currentTime + (marca - t) / r + retraso();
-    if (tensa && Math.abs(tensa.tFin - tFin) < 0.03) return;
-    oscurecer(tIni, tFin - tIni, Math.max(0, (t - ini) / T));
-    tensa = { tFin };
+    pintarVisor();
   }
 
   function nuevoVideo() {
-    cancelarProgramada();
-    escuchar(false);
-    detector.reiniciar(true);
-    forzado = false;
-    inicioPendiente = false;
-    tensa = null;
-    const marca = idVideo ? marcas[idVideo] : undefined;
-    if (marca == null && idVideo && ajustes.activado && ajustes.empezarEnBaja) inicioPendiente = true;
-    else if (marca == null && grafo && estado === 'baja') cambiar('alta', { modo: 'corte' });
-  }
-
-  // ── Automático ──────────────────────────────────────────────────────────────────────────────────
-
-  function escuchar(debe) {
-    if (debe && !bucle) {
-      espectro ||= new Float32Array(FFT / 2);
-      bucle = setInterval(oir, CADA);
-    } else if (!debe && bucle) {
-      clearInterval(bucle);
-      bucle = 0;
-      detector.reiniciar();
-    }
-  }
-
-  function oir() {
-    const g = grafo;
-    if (!g || forzado) return;
-    g.analizador.getFloatFrequencyData(espectro);
-    const n = L.niveles(espectro, ctx.sampleRate / FFT);
-    // Lo analizado es la última ventana: su centro quedó media ventana atrás.
-    const ev = detector.paso(ctx.currentTime - FFT / ctx.sampleRate / 2, n.graves, n.total);
-    if (ev) reaccionar(ev);
-  }
-
-  function reaccionar(ev) {
-    if (ev.tipo === 'calma') {
-      if (estado !== 'alta' || programada) return;
-      const t0 = ctx.currentTime;
-      cambiar('baja', { modo: 'apertura', dur: CIERRE });
-      oscurecer(t0 + CIERRE, CRECE);
-      return;
-    }
-    if (estado !== 'baja') return;
-    cambiar('alta', { cuando: ev.t + retraso(), modo: 'apertura', dur: ABRE_DROP });
-    const tVideo = video.currentTime - (ctx.currentTime - ev.t) * (video.playbackRate || 1);
-    if (idVideo && marcas[idVideo] == null && tVideo > 0) {
-      guardarMarca(idVideo, tVideo);
-      avisar(`★ Drop encontrado en ${L.formatoTiempo(tVideo)}: queda marcado`);
-    } else {
-      avisar('⚡ Drop');
-    }
+    inicioPendiente = !!idVideo && ajustes.activado && ajustes.empezarEnBaja;
+    if (!inicioPendiente && grafo && estado === 'baja') cambiar('alta', { modo: 'corte' });
   }
 
   // ── Acciones ────────────────────────────────────────────────────────────────────────────────────
@@ -585,113 +423,176 @@
       else if (!rechazados.has(video)) avisar('Haz clic en el vídeo y vuelve a pulsar Q');
       return;
     }
-    cancelarProgramada();
+    inicioPendiente = false;
     const hacia = estado === 'baja' ? 'alta' : 'baja';
-    forzado = true;
     cambiar(hacia);
     avisar(hacia === 'baja' ? `▼ ${calidadActual().nombre}` : '▲ Calidad original');
-  }
-
-  function guardarMarca(id, t) {
-    marcas = { ...marcas, [id]: t };
-    document.dispatchEvent(new CustomEvent('yfr:marca', { detail: JSON.stringify({ id, t }) }));
-  }
-
-  async function marcar() {
-    if (!ajustes || !ajustes.activado) return;
-    elegirSiFalta();
-    const id = idActual();
-    if (!video || !id) return avisar('Abre un vídeo para marcar su subida');
-    const t = video.currentTime;
-    guardarMarca(id, t);
-    avisar(`★ Subida marcada en ${L.formatoTiempo(t)}`);
-    if (!(await enganchar(true))) return;
-    cancelarProgramada();
-    forzado = false;
-    if (estado !== 'alta') cambiar('alta');
-  }
-
-  // Salta a unos segundos antes de la subida (con margen para la tensión) y reproduce.
-  async function probar() {
-    if (!ajustes || !ajustes.activado) return;
-    elegirSiFalta();
-    const id = idActual();
-    const marca = id ? marcas[id] : undefined;
-    if (!video || marca == null) return avisar('Este vídeo no tiene subida marcada');
-    forzado = false;
-    video.currentTime = Math.max(0, marca - Math.max(L.tensionDe(ajustes.tension, ajustes.antes), 3) - 2);
-    if (video.paused) video.play().catch(() => {});
-    avisar('▶ Probando la subida');
-    if (await enganchar(true)) planificar();
-  }
-
-  // Corre la subida 'd' segundos (negativo = antes).
-  function ajustarMarca(d) {
-    const id = idActual();
-    const marca = id ? marcas[id] : undefined;
-    if (marca == null || !Number.isFinite(d)) return;
-    guardarMarca(id, Math.max(0, marca + d));
-    avisar(`★ Subida en ${L.formatoTiempo(marcas[id])}`);
-    planificar();
+    pintarVisor();
   }
 
   function responder(n) {
-    const id = idActual();
     document.dispatchEvent(new CustomEvent('yfr:respuesta', {
       detail: JSON.stringify({
         n,
         video: !!video,
-        id,
-        estado: programada ? programada.hacia : estado,
-        marca: id && marcas[id] != null ? marcas[id] : null,
-        t: video ? video.currentTime : null,
+        estado,
         rechazado: !!video && rechazados.has(video),
-        musica: !!video && esMusica(),
-        escuchando: !!bucle,
       }),
     }));
   }
 
   window.addEventListener('keydown', e => {
-    if (e.code !== 'KeyQ' || e.ctrlKey || e.altKey || e.metaKey || e.repeat) return;
+    if (e.code !== 'KeyQ' || e.shiftKey || e.ctrlKey || e.altKey || e.metaKey || e.repeat) return;
     if (!ajustes || !ajustes.activado) return;
     const el = e.composedPath()[0];
     if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
     e.preventDefault();
     e.stopImmediatePropagation();
-    if (e.shiftKey) marcar();
-    else alternar();
+    alternar();
   }, true);
 
-  // ── En pantalla ─────────────────────────────────────────────────────────────────────────────────
+  // ── Visualizador ────────────────────────────────────────────────────────────────────────────────
+  // Dibuja lo que suena de verdad (después del efecto) encima del vídeo, por debajo de los controles de
+  // YouTube. En calidad baja va gris y sin agudos; al volver a la original se abre en color, con un destello.
 
-  // Estrella sobre la barra de progreso de YouTube donde está la subida.
-  let estrella = null;
+  const BARRAS = 72;
+  let lienzo = null;
+  let pincel = null;
+  let dibujo = 0;
+  let bytes = null;
+  let bandas = null;
+  let pausadoDesde = 0;
+  let destello = -Infinity;
 
-  function pintarEstrella() {
-    const marca = idVideo ? marcas[idVideo] : undefined;
-    const jugador = document.getElementById('movie_player');
-    const barra = jugador && jugador.querySelector('.ytp-progress-bar');
-    const dur = video ? video.duration : NaN;
-    const ver = ajustes.activado && marca != null && barra && dur > 0 && Number.isFinite(dur)
-      && !jugador.classList.contains('ad-showing');
-    if (!ver) {
-      if (estrella) estrella.remove();
-      return;
-    }
-    if (!estrella) {
-      estrella = document.createElement('div');
-      estrella.className = 'yfr-estrella';
-      estrella.textContent = '★';
-      estrella.title = 'Subida (Frisson)';
-      Object.assign(estrella.style, {
-        position: 'absolute', bottom: '7px', transform: 'translateX(-50%)', zIndex: '60', pointerEvents: 'none',
-        color: '#ffcf40', font: '700 15px/1 system-ui, sans-serif', textShadow: '0 0 3px #000, 0 0 6px #000',
-      });
-    }
-    estrella.style.left = `${Math.min(100, (marca / dur) * 100)}%`;
-    if (estrella.parentNode !== barra) barra.appendChild(estrella);
+  const visorPedido = () => !!ajustes && ajustes.activado && !!ajustes.visual && ajustes.visual !== 'no';
+
+  function pintarVisor() {
+    if (visorPedido() && grafo && video && !video.paused && !dibujo) dibujo = requestAnimationFrame(cuadro);
+    if (!visorPedido()) apagarVisor();
   }
+
+  function apagarVisor() {
+    if (dibujo) cancelAnimationFrame(dibujo);
+    dibujo = 0;
+    if (lienzo) lienzo.remove();
+  }
+
+  function colocarLienzo() {
+    const sitio = video.closest('#movie_player, ytmusic-player') || video.parentElement;
+    if (!lienzo) {
+      lienzo = document.createElement('canvas');
+      lienzo.id = 'yfr-visor';
+      Object.assign(lienzo.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', zIndex: '12', pointerEvents: 'none' });
+      pincel = lienzo.getContext('2d');
+    }
+    if (lienzo.parentNode !== sitio) sitio.appendChild(lienzo);
+    const r = window.devicePixelRatio || 1;
+    const w = Math.round(sitio.clientWidth * r);
+    const h = Math.round(sitio.clientHeight * r);
+    if (lienzo.width !== w || lienzo.height !== h) {
+      lienzo.width = w;
+      lienzo.height = h;
+    }
+    return { w, h, r };
+  }
+
+  function cuadro() {
+    dibujo = 0;
+    if (!visorPedido() || !grafo || !video || !video.isConnected) return apagarVisor();
+    const an = grafo.visor;
+    if (!bytes || bytes.length !== an.frequencyBinCount) {
+      bytes = new Uint8Array(an.frequencyBinCount);
+      bandas = L.bandasVisor(BARRAS, ctx.sampleRate / an.fftSize, bytes.length);
+    }
+    an.getByteFrequencyData(bytes);
+    const alturas = bandas.map(([a, b]) => {
+      let m = 0;
+      for (let i = a; i < b; i++) if (bytes[i] > m) m = bytes[i];
+      return (m / 255) ** 1.5;
+    });
+    // En pausa se deja caer y, ya en silencio, se para.
+    const ahora = performance.now();
+    if (video.paused) {
+      pausadoDesde ||= ahora;
+      if (ahora - pausadoDesde > 1500 && alturas.every(a => a < 0.01)) {
+        pincel.clearRect(0, 0, lienzo.width, lienzo.height);
+        return;
+      }
+    } else {
+      pausadoDesde = 0;
+    }
+    const { w, h, r } = colocarLienzo();
+    pincel.clearRect(0, 0, w, h);
+    // 0 = efecto, 1 = original: lo que va del cruce de caminos.
+    const abierto = Math.min(1, Math.max(0, L.valorEn(grafo.rampas.get('seco'), ctx.currentTime)));
+    const brillo = ahora < destello ? 0 : Math.max(0, 1 - (ahora - destello) / 900);
+    const color = (i, alfa = 1) => {
+      const tono = (45 - 85 * (i / BARRAS) + 360) % 360;
+      return `hsla(${tono}, ${12 + 78 * abierto}%, ${58 + 18 * brillo}%, ${(0.38 + 0.4 * abierto + 0.2 * brillo) * alfa})`;
+    };
+    pincel.shadowBlur = 24 * brillo * r;
+    pincel.shadowColor = 'rgba(255, 207, 64, 0.9)';
+    const estilo = ajustes.visual;
+    if (estilo === 'circulo') dibujarCirculo(alturas, w, h, r, color);
+    else if (estilo === 'montana') dibujarMontana(alturas, w, h, color);
+    else dibujarBarras(alturas, w, h, color);
+    dibujo = requestAnimationFrame(cuadro);
+  }
+
+  function dibujarBarras(alturas, w, h, color) {
+    const alto = h * 0.32;
+    const ancho = w / BARRAS;
+    const hueco = ancho * 0.22;
+    for (let i = 0; i < BARRAS; i++) {
+      const a = Math.max(1, alturas[i] * alto);
+      pincel.fillStyle = color(i);
+      pincel.fillRect(i * ancho + hueco / 2, h - a, ancho - hueco, a);
+    }
+  }
+
+  function dibujarMontana(alturas, w, h, color) {
+    const alto = h * 0.34;
+    const paso = w / (BARRAS - 1);
+    const y = i => h - alturas[i] * alto;
+    pincel.beginPath();
+    pincel.moveTo(0, h);
+    pincel.lineTo(0, y(0));
+    for (let i = 1; i < BARRAS; i++) {
+      const xm = (i - 0.5) * paso;
+      pincel.quadraticCurveTo((i - 1) * paso, y(i - 1), xm, (y(i - 1) + y(i)) / 2);
+    }
+    pincel.lineTo(w, y(BARRAS - 1));
+    pincel.lineTo(w, h);
+    pincel.closePath();
+    const grad = pincel.createLinearGradient(0, 0, w, 0);
+    for (const f of [0, 0.5, 1]) grad.addColorStop(f, color(f * (BARRAS - 1), 0.85));
+    pincel.fillStyle = grad;
+    pincel.fill();
+  }
+
+  function dibujarCirculo(alturas, w, h, r, color) {
+    const lado = Math.min(w, h);
+    const graves = (alturas[0] + alturas[1] + alturas[2] + alturas[3] + alturas[4] + alturas[5]) / 6;
+    const r0 = lado * 0.15 * (1 + 0.12 * graves);
+    const largo = lado * 0.22;
+    pincel.lineWidth = Math.max(2, (Math.PI * r0) / BARRAS) * 0.75;
+    pincel.lineCap = 'round';
+    for (let i = 0; i < BARRAS; i++) {
+      const l = Math.max(1.5 * r, alturas[i] * largo);
+      pincel.strokeStyle = color(i);
+      for (const lado2 of [-1, 1]) {
+        const ang = -Math.PI / 2 + lado2 * ((i + 0.5) / BARRAS) * Math.PI;
+        const cx = Math.cos(ang);
+        const cy = Math.sin(ang);
+        pincel.beginPath();
+        pincel.moveTo(w / 2 + cx * r0, h / 2 + cy * r0);
+        pincel.lineTo(w / 2 + cx * (r0 + l), h / 2 + cy * (r0 + l));
+        pincel.stroke();
+      }
+    }
+  }
+
+  // ── Avisos ──────────────────────────────────────────────────────────────────────────────────────
 
   let cartel = null;
   let temporizador = 0;

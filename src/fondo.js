@@ -4,3 +4,6 @@ chrome.permissions.onAdded.addListener(async ({ origins = [] }) => {
   if (!origins.length) return;
   for (const t of await chrome.tabs.query({ url: origins })) chrome.tabs.reload(t.id);
 });
+
+// Hasta la 0.4 se guardaban las subidas marcadas de cada vídeo; ya no existen.
+chrome.runtime.onInstalled.addListener(() => chrome.storage.local.remove('marcas'));

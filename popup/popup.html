@@ -19,26 +19,19 @@
     <p id="estado">Abre un vídeo de YouTube.</p>
     <div class="botones">
       <button id="cambiar" disabled>Cambiar calidad <kbd>Q</kbd></button>
-      <button id="marcar" disabled>Marcar la subida aquí <kbd>Mayús</kbd>+<kbd>Q</kbd></button>
     </div>
-    <div id="marca" class="nota"></div>
   </section>
 
   <form id="ajustes">
     <label><input type="checkbox" name="activado"> Activada</label>
 
-    <div class="destacado">
-      <label><input type="checkbox" name="automatico"> Automático: encuentra los drops solo <span class="beta">beta</span></label>
-      <p class="nota">En vídeos de música escucha la canción: cuando se calma, la apaga poco a poco, y en el drop la abre de golpe. El primer drop que encuentra se queda marcado. El sonido va 0,09 s por detrás de la imagen mientras está activado.</p>
-    </div>
-
-    <label class="fila">Calidad baja
+    <label class="fila">Efecto
       <select name="calidad" id="calidad"></select>
     </label>
     <p id="desc" class="nota"></p>
     <div id="controles"></div>
-    <p class="nota">Pulsa <kbd>Q</kbd> en el vídeo para oír la calidad baja mientras mueves los deslizadores.</p>
-    <label class="fila">Volumen en baja
+    <p class="nota">Pulsa <kbd>Q</kbd> en el vídeo para oír el efecto mientras mueves los deslizadores.</p>
+    <label class="fila">Volumen del efecto
       <input type="range" name="volumenBaja" min="-12" max="6" step="1">
       <output id="volumen-txt"></output>
     </label>
@@ -54,34 +47,20 @@
       </label>
     </fieldset>
 
-    <label class="fila">Con subida marcada, calidad baja
-      <select name="antes">
-        <option value="0">desde el principio</option>
-        <option value="5">5 s antes</option>
-        <option value="10">10 s antes</option>
-        <option value="15">15 s antes</option>
-        <option value="30">30 s antes</option>
-        <option value="60">1 min antes</option>
+    <label class="fila">Visualizador sobre el vídeo
+      <select name="visual">
+        <option value="no">apagado</option>
+        <option value="barras">barras</option>
+        <option value="montana">montaña</option>
+        <option value="circulo">círculo</option>
       </select>
     </label>
-    <label class="fila">Tensión antes de la subida
-      <select name="tension">
-        <option value="0">ninguna</option>
-        <option value="4">4 s</option>
-        <option value="8">8 s</option>
-        <option value="15">15 s</option>
-      </select>
-    </label>
-    <p class="nota">En esos últimos segundos el sonido se apaga aún más, para que la subida choque más.</p>
-    <label><input type="checkbox" name="empezarEnBaja"> Empezar cada vídeo sin marca en calidad baja</label>
+    <p class="nota">Gris y apagado con el efecto; al volver a la calidad original se abre en color. Encendido, Frisson toma el audio de cada vídeo y el Audio Defender de Previews no puede usarlo.</p>
+    <label><input type="checkbox" name="empezarEnBaja"> Empezar cada vídeo con el efecto</label>
     <label><input type="checkbox" name="avisos"> Avisos sobre el vídeo</label>
     <label><input type="checkbox" name="boton"> Botón redondo en la página de YouTube (abre este panel)</label>
   </form>
 
-  <table>
-    <tr><td><kbd>Q</kbd></td><td>Pasar a baja / a alta</td></tr>
-    <tr><td><kbd>Mayús</kbd>+<kbd>Q</kbd></td><td>Marcar la subida en este segundo: al volver a ver el vídeo, irá en baja hasta aquí y subirá sola. Sale una ★ en la barra.</td></tr>
-  </table>
   <script src="../src/logica.js"></script>
   <script src="../src/ajustes.js"></script>
   <script src="popup.js"></script>
