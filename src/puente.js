@@ -70,11 +70,25 @@
     button:not(:hover):not([aria-expanded="true"]) path.vello { transform: rotate(50deg) scaleY(0.8); }
     button:hover, button[aria-expanded="true"] { opacity: 1; border-color: #ffcf40; }
     button:focus-visible { outline: 2px solid #ece5d8; outline-offset: 2px; }
-    @media (prefers-reduced-motion: reduce) { button path { transition: none; } }
+    /* Al recoger el panel, el botón se lo traga: un pellizco hacia dentro y vuelta. */
+    button.traga { animation: tragar 0.32s cubic-bezier(0.3, 0.7, 0.4, 1.4); }
+    @keyframes tragar { 40% { transform: scale(0.86); } }
     iframe {
       position: fixed; left: 20px; bottom: 76px; z-index: 2147483000;
       width: 372px; height: min(640px, calc(100vh - 108px)); border: 0; border-radius: 14px;
       background: transparent; color-scheme: normal; box-shadow: 0 10px 34px rgba(0, 0, 0, 0.65);
+      /* Sale del botón redondo y vuelve a él: el centro del botón queda 34 px por debajo del marco. */
+      transform-origin: 22px calc(100% + 34px);
+      transition: transform 0.36s cubic-bezier(0.2, 0.9, 0.25, 1.08), opacity 0.2s ease-out, border-radius 0.36s ease-out;
+    }
+    iframe.dentro { transform: translateY(6px) scale(0.06); opacity: 0; border-radius: 50%; }
+    iframe.dentro.saliendo {
+      transition: transform 0.24s cubic-bezier(0.5, 0, 0.75, 0.2), opacity 0.16s ease-in 0.08s, border-radius 0.2s ease-in;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      button path, iframe, iframe.dentro.saliendo { transition: opacity 0.15s; }
+      button.traga { animation: none; }
+      iframe.dentro { transform: none; border-radius: 14px; }
     }`;
   let anfitrion = null;
   let boton = null;
@@ -133,25 +147,52 @@
   }
 
   // El panel se crea al abrirlo y se quita al cerrarlo: cerrado no pregunta nada a la página.
+  // Sale del botón redondo creciendo (en cuanto ha cargado, para no crecer vacío) y, al cerrarlo,
+  // se encoge de vuelta a él antes de quitarse.
   function abrirPanel() {
     if (marco || !anfitrion) return;
-    marco = document.createElement('iframe');
-    marco.src = chrome.runtime.getURL('popup/popup.html?incrustado');
-    marco.title = L.t('n_nombre');
-    anfitrion.shadowRoot.append(marco);
+    const m = (marco = document.createElement('iframe'));
+    m.src = chrome.runtime.getURL('popup/popup.html?incrustado');
+    m.title = L.t('n_nombre');
+    m.className = 'dentro';
+    let salido = false;
+    const salir = () => {
+      if (salido || marco !== m) return;
+      salido = true;
+      requestAnimationFrame(() => requestAnimationFrame(() => { if (marco === m) m.classList.remove('dentro'); }));
+    };
+    m.addEventListener('load', salir, { once: true });
+    setTimeout(salir, 500); // si tarda en cargar, que salga igual
+    anfitrion.shadowRoot.append(m);
     boton.setAttribute('aria-expanded', 'true');
   }
 
   function cerrarPanel() {
     if (!marco) return;
-    marco.remove();
+    const m = marco;
+    const b = boton;
     marco = null;
-    boton.setAttribute('aria-expanded', 'false');
+    b.setAttribute('aria-expanded', 'false');
+    if (anfitrion.hidden) return m.remove(); // a pantalla completa no se ve: fuera sin más
+    m.classList.add('dentro', 'saliendo');
+    let quitado = false;
+    const quitar = () => {
+      if (quitado) return;
+      quitado = true;
+      m.remove();
+      b.classList.remove('traga');
+      b.getBoundingClientRect();
+      b.classList.add('traga');
+    };
+    m.addEventListener('transitionend', e => { if (e.propertyName === 'opacity') quitar(); });
+    setTimeout(quitar, 400); // por si no llega el final de la transición
   }
 
   // Se cierra con Esc, con un clic fuera (los de dentro del marco no llegan aquí) o con la × del panel.
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && marco) cerrarPanel(); }, true);
-  document.addEventListener('pointerdown', e => { if (marco && !e.composedPath().includes(anfitrion)) cerrarPanel(); }, true);
+  // Con la chincheta clavada, solo con la × o con el botón redondo.
+  const fijo = () => !!(datos && datos.ajustes.panelFijo);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && marco && !fijo()) cerrarPanel(); }, true);
+  document.addEventListener('pointerdown', e => { if (marco && !fijo() && !e.composedPath().includes(anfitrion)) cerrarPanel(); }, true);
   // Del marco del panel solo se escucha a él (la página no puede hacerse pasar por su ventana).
   const ORIGEN = new URL(chrome.runtime.getURL('')).origin;
   window.addEventListener('message', async e => {

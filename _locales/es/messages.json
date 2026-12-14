@@ -455,6 +455,9 @@
   "p_cerrar": {
     "message": "Cerrar"
   },
+  "p_fijar": {
+    "message": "Mantener abierto"
+  },
   "p_original": {
     "message": "Original"
   },
@@ -487,6 +490,57 @@
   },
   "p_tema_nogal": {
     "message": "Nogal"
+  },
+  "p_diseno": {
+    "message": "Diseño"
+  },
+  "p_d_mezcla": {
+    "message": "Aparato"
+  },
+  "p_d_original": {
+    "message": "Clásico"
+  },
+  "p_d_curva": {
+    "message": "Curva"
+  },
+  "p_d_pedal": {
+    "message": "Pedal"
+  },
+  "p_volver": {
+    "message": "Volver"
+  },
+  "p_elegir": {
+    "message": "Cambiar de efecto"
+  },
+  "p_r_mono": {
+    "message": "Mono"
+  },
+  "p_r_saturado": {
+    "message": "Saturado"
+  },
+  "p_r_estatica": {
+    "message": "Estática"
+  },
+  "p_r_crujidos": {
+    "message": "Crujidos"
+  },
+  "p_r_tiembla": {
+    "message": "Tiembla"
+  },
+  "p_r_eco": {
+    "message": "Eco"
+  },
+  "p_r_ondula": {
+    "message": "Ondula"
+  },
+  "p_ahora": {
+    "message": "Ahora suena"
+  },
+  "p_mas": {
+    "message": "Más ajustes"
+  },
+  "p_pista": {
+    "message": "Pulsa Q en el vídeo y ve ajustándolo mientras suena."
   },
   "p_sinYoutube": {
     "message": "Abre un vídeo de YouTube"

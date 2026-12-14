@@ -46,7 +46,7 @@
   ],
   "web_accessible_resources": [
     {
-      "resources": ["popup/popup.html"],
+      "resources": ["popup/popup.html", "popup/original.html", "popup/curva.html", "popup/pedal.html"],
       "matches": ["https://www.youtube.com/*", "https://music.youtube.com/*", "https://m.youtube.com/*"]
     }
   ]

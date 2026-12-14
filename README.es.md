@@ -55,8 +55,8 @@ Cada efecto tiene sus deslizadores, con el nombre de lo que cambiarías en la vi
 - **Visualizador sobre el vídeo:** barras, montaña o círculo. Sale con el efecto, en gris; se llena de color cuando se abre el sonido y se va unos segundos después. Si quieres, también sin el efecto (siempre a la vista) y solo en YouTube Music.
 - **Empezar cada vídeo con el efecto**, para que la siguiente canción ya sea «antes».
 - **Seguir con el efecto cuando YouTube pasa solo al siguiente vídeo** (desactivado de serie). Solo cuenta cuando el vídeo se acaba solo; si eliges otro a mano, empieza en calidad original.
-- El volumen del efecto, los avisos sobre el vídeo y el botón redondo de la página se pueden ajustar o quitar.
-- **Tema:** el panel viene en aluminio, grafito o nogal.
+- El volumen del efecto, los avisos sobre el vídeo y el botón redondo de la página se pueden ajustar o quitar. El panel que abre ese botón se cierra al pulsar fuera, salvo que lo claves con la chincheta.
+- **Diseño:** cuatro paneles para elegir: *Aparato* (teclas y perillas, en aluminio, grafito o nogal), *Clásico* (cada efecto escrito como suena), *Curva* (una gráfica de lo que el efecto le quita al sonido) y *Pedal* (un pedal de guitarra con su pulsador).
 
 En English, Español, Português (Brasil), Français, Deutsch, Italiano, Русский, हिन्दी, 日本語, 한국어 y 简体中文. El panel sale en el idioma del navegador.
 
@@ -68,7 +68,9 @@ En English, Español, Português (Brasil), Français, Deutsch, Italiano, Рус�
 2. Abre `about:debugging#/runtime/this-firefox` y elige **Cargar complemento temporal…**.
 3. Selecciona el zip (o `manifest.json` en la carpeta clonada). Firefox olvida los complementos temporales al cerrarse; el de la tienda se queda.
 
-**Chrome, Brave, Edge** (versión 121 o posterior): **[instálala desde la Chrome Web Store](https://chromewebstore.google.com/detail/frisson/pgjnffjmejdnnkjgbpmlblbfhjnigajd)**. En Edge, acepta «Permitir extensiones de otras tiendas» cuando lo pregunte.
+**Chrome, Brave, Edge** (versión 121 o posterior). En Edge, acepta «Permitir extensiones de otras tiendas» cuando lo pregunte.
+
+<a href="https://chromewebstore.google.com/detail/frisson/pgjnffjmejdnnkjgbpmlblbfhjnigajd"><img src="docs/images/chrome-web-store.png" width="206" height="58" alt="Disponible en la Chrome Web Store"></a>
 
 O desde el código: descarga `frisson-<versión>-chromium.zip` de la [última versión](https://github.com/Jorc0/frisson/releases/latest) y descomprímelo, abre `chrome://extensions` (`edge://extensions` en Edge), activa el **Modo de desarrollador**, elige **Cargar descomprimida** y selecciona la carpeta donde está `manifest.json`.
 
@@ -136,6 +138,6 @@ Una prueba comprueba que todos los idiomas tengan las mismas claves y huecos que
 
 Frisson es software libre con licencia [GNU General Public License v3.0](LICENSE). Las contribuciones son bienvenidas con las condiciones de [CONTRIBUTING.md](CONTRIBUTING.md). El nombre y el icono se tratan en [TRADEMARKS.md](TRADEMARKS.md): se puede hacer un fork, con otro nombre.
 
-El panel usa [Archivo](https://github.com/Omnibus-Type/Archivo) e [Instrument Serif](https://github.com/Instrument/instrument-serif), con licencia SIL Open Font License (`popup/fuentes/OFL.txt`), y dibujos de [Lucide](https://lucide.dev), con licencia ISC (`popup/iconos.js`).
+El panel usa [Archivo](https://github.com/Omnibus-Type/Archivo), [Instrument Serif](https://github.com/Instrument/instrument-serif) y [Schibsted Grotesk](https://github.com/schibsted/schibsted-grotesk), con licencia SIL Open Font License (`popup/fuentes/OFL.txt`), y dibujos de [Lucide](https://lucide.dev), con licencia ISC (`popup/iconos.js`).
 
-Frisson es un proyecto independiente, sin relación con YouTube, Google ni Mozilla, que no lo patrocinan ni lo respaldan. YouTube es una marca de Google LLC.
+Frisson es un proyecto independiente, sin relación con YouTube, Google ni Mozilla, que no lo patrocinan ni lo respaldan. YouTube y Chrome son marcas de Google LLC; su uso está sujeto a los permisos de Google. Firefox es una marca de la Mozilla Foundation en EE. UU. y otros países.

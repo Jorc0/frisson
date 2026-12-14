@@ -455,6 +455,9 @@
   "p_cerrar": {
     "message": "关闭"
   },
+  "p_fijar": {
+    "message": "保持打开"
+  },
   "p_original": {
     "message": "原声"
   },
@@ -487,6 +490,57 @@
   },
   "p_tema_nogal": {
     "message": "胡桃木"
+  },
+  "p_diseno": {
+    "message": "外观"
+  },
+  "p_d_mezcla": {
+    "message": "设备"
+  },
+  "p_d_original": {
+    "message": "经典"
+  },
+  "p_d_curva": {
+    "message": "曲线"
+  },
+  "p_d_pedal": {
+    "message": "踏板"
+  },
+  "p_volver": {
+    "message": "返回"
+  },
+  "p_elegir": {
+    "message": "更换效果"
+  },
+  "p_r_mono": {
+    "message": "单声道"
+  },
+  "p_r_saturado": {
+    "message": "失真"
+  },
+  "p_r_estatica": {
+    "message": "静电噪声"
+  },
+  "p_r_crujidos": {
+    "message": "噼啪声"
+  },
+  "p_r_tiembla": {
+    "message": "抖动"
+  },
+  "p_r_eco": {
+    "message": "回声"
+  },
+  "p_r_ondula": {
+    "message": "起伏"
+  },
+  "p_ahora": {
+    "message": "正在播放"
+  },
+  "p_mas": {
+    "message": "更多设置"
+  },
+  "p_pista": {
+    "message": "在视频上按 Q，边听边调。"
   },
   "p_sinYoutube": {
     "message": "打开一个 YouTube 视频"

@@ -455,6 +455,9 @@
   "p_cerrar": {
     "message": "बंद करें"
   },
+  "p_fijar": {
+    "message": "खुला रखें"
+  },
   "p_original": {
     "message": "ओरिजिनल"
   },
@@ -487,6 +490,57 @@
   },
   "p_tema_nogal": {
     "message": "अखरोट"
+  },
+  "p_diseno": {
+    "message": "डिज़ाइन"
+  },
+  "p_d_mezcla": {
+    "message": "उपकरण"
+  },
+  "p_d_original": {
+    "message": "क्लासिक"
+  },
+  "p_d_curva": {
+    "message": "कर्व"
+  },
+  "p_d_pedal": {
+    "message": "पेडल"
+  },
+  "p_volver": {
+    "message": "वापस"
+  },
+  "p_elegir": {
+    "message": "इफ़ेक्ट बदलें"
+  },
+  "p_r_mono": {
+    "message": "मोनो"
+  },
+  "p_r_saturado": {
+    "message": "ओवरड्राइव"
+  },
+  "p_r_estatica": {
+    "message": "स्टैटिक"
+  },
+  "p_r_crujidos": {
+    "message": "चटक"
+  },
+  "p_r_tiembla": {
+    "message": "डगमगाता है"
+  },
+  "p_r_eco": {
+    "message": "गूंज"
+  },
+  "p_r_ondula": {
+    "message": "लहराता है"
+  },
+  "p_ahora": {
+    "message": "अभी बज रहा है"
+  },
+  "p_mas": {
+    "message": "और सेटिंग्स"
+  },
+  "p_pista": {
+    "message": "वीडियो पर Q दबाएँ और चलते-चलते इसे सेट करें।"
   },
   "p_sinYoutube": {
     "message": "YouTube का कोई वीडियो खोलें"

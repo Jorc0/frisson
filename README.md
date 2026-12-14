@@ -55,8 +55,8 @@ Every effect has its own sliders, named after what you would change in real life
 - **Visualizer over the video:** bars, mountain or circle. It appears with the effect, grey, bursts into colour when the sound opens and fades out a few seconds later. Optionally, also without the effect (always on), and only on YouTube Music.
 - **Start every video with the effect**, so the next song is already "before".
 - **Keep the effect when YouTube autoplays the next video** (off by default). Only applies when a video ends on its own; picking another video by hand always starts in full quality.
-- Effect volume, short notices over the video, and the round on-page button can be adjusted or turned off.
-- **Theme:** the panel comes in aluminum, graphite or walnut.
+- Effect volume, short notices over the video, and the round on-page button can be adjusted or turned off. The panel opened from that button closes when you click outside it, unless you pin it open.
+- **Design:** four panels to choose from: *Device* (keys and knobs, in aluminum, graphite or walnut), *Classic* (each effect written the way it sounds), *Curve* (a graph of what the effect takes away from the sound) and *Pedal* (a guitar pedal with its footswitch).
 
 Available in English, Español, Português (Brasil), Français, Deutsch, Italiano, Русский, हिन्दी, 日本語, 한국어 and 简体中文. The panel follows the browser language.
 
@@ -68,7 +68,9 @@ Available in English, Español, Português (Brasil), Français, Deutsch, Italian
 2. Open `about:debugging#/runtime/this-firefox` and choose **Load Temporary Add-on…**.
 3. Select the zip (or `manifest.json` in the cloned folder). Firefox forgets temporary add-ons when it closes; the store version stays.
 
-**Chrome, Brave, Edge** (version 121 or later): **[install from the Chrome Web Store](https://chromewebstore.google.com/detail/frisson/pgjnffjmejdnnkjgbpmlblbfhjnigajd)**. In Edge, accept "Allow extensions from other stores" when it asks.
+**Chrome, Brave, Edge** (version 121 or later). In Edge, accept "Allow extensions from other stores" when it asks.
+
+<a href="https://chromewebstore.google.com/detail/frisson/pgjnffjmejdnnkjgbpmlblbfhjnigajd"><img src="docs/images/chrome-web-store.png" width="206" height="58" alt="Available in the Chrome Web Store"></a>
 
 Or from source: download `frisson-<version>-chromium.zip` from the [latest release](https://github.com/Jorc0/frisson/releases/latest) and unzip it, open `chrome://extensions` (`edge://extensions` in Edge), turn on **Developer mode**, choose **Load unpacked** and select the folder that holds `manifest.json`.
 
@@ -136,6 +138,6 @@ A test checks every language has the same keys and placeholders as English. `nod
 
 Frisson is free software under the [GNU General Public License v3.0](LICENSE). Contributions are welcome under the terms in [CONTRIBUTING.md](CONTRIBUTING.md). The name and icon are covered in [TRADEMARKS.md](TRADEMARKS.md): forks are welcome, under a different name.
 
-The panel uses [Archivo](https://github.com/Omnibus-Type/Archivo) and [Instrument Serif](https://github.com/Instrument/instrument-serif) under the SIL Open Font License (`popup/fuentes/OFL.txt`), and icons from [Lucide](https://lucide.dev) under the ISC License (`popup/iconos.js`).
+The panel uses [Archivo](https://github.com/Omnibus-Type/Archivo), [Instrument Serif](https://github.com/Instrument/instrument-serif) and [Schibsted Grotesk](https://github.com/schibsted/schibsted-grotesk) under the SIL Open Font License (`popup/fuentes/OFL.txt`), and icons from [Lucide](https://lucide.dev) under the ISC License (`popup/iconos.js`).
 
-Frisson is an independent project. It is not affiliated with, endorsed or sponsored by YouTube, Google or Mozilla. YouTube is a trademark of Google LLC.
+Frisson is an independent project. It is not affiliated with, endorsed or sponsored by YouTube, Google or Mozilla. YouTube and Chrome are trademarks of Google LLC; use of these trademarks is subject to Google Permissions. Firefox is a trademark of the Mozilla Foundation in the U.S. and other countries.

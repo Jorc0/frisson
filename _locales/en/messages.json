@@ -581,6 +581,9 @@
   "p_cerrar": {
     "message": "Close"
   },
+  "p_fijar": {
+    "message": "Keep open"
+  },
   "p_original": {
     "message": "Original",
     "description": "The video's own, untouched sound. One word if possible."
@@ -614,6 +617,58 @@
   },
   "p_tema_nogal": {
     "message": "Walnut"
+  },
+  "p_diseno": {
+    "message": "Design"
+  },
+  "p_d_mezcla": {
+    "message": "Device"
+  },
+  "p_d_original": {
+    "message": "Classic"
+  },
+  "p_d_curva": {
+    "message": "Curve"
+  },
+  "p_d_pedal": {
+    "message": "Pedal"
+  },
+  "p_volver": {
+    "message": "Back"
+  },
+  "p_elegir": {
+    "message": "Change effect"
+  },
+  "p_r_mono": {
+    "message": "Mono"
+  },
+  "p_r_saturado": {
+    "message": "Saturated"
+  },
+  "p_r_estatica": {
+    "message": "Static"
+  },
+  "p_r_crujidos": {
+    "message": "Crackle"
+  },
+  "p_r_tiembla": {
+    "message": "Wobbles"
+  },
+  "p_r_eco": {
+    "message": "Echo"
+  },
+  "p_r_ondula": {
+    "message": "Swells"
+  },
+  "p_ahora": {
+    "message": "Now playing",
+    "description": "Small label above the name of what is sounding now."
+  },
+  "p_mas": {
+    "message": "More settings"
+  },
+  "p_pista": {
+    "message": "Press Q on the video and tweak it while it plays."
   },
   "p_sinYoutube": {
     "message": "Open a YouTube video"

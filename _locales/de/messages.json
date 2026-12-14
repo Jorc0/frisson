@@ -455,6 +455,9 @@
   "p_cerrar": {
     "message": "Schließen"
   },
+  "p_fijar": {
+    "message": "Geöffnet lassen"
+  },
   "p_original": {
     "message": "Original"
   },
@@ -487,6 +490,57 @@
   },
   "p_tema_nogal": {
     "message": "Nussbaum"
+  },
+  "p_diseno": {
+    "message": "Design"
+  },
+  "p_d_mezcla": {
+    "message": "Gerät"
+  },
+  "p_d_original": {
+    "message": "Klassisch"
+  },
+  "p_d_curva": {
+    "message": "Kurve"
+  },
+  "p_d_pedal": {
+    "message": "Pedal"
+  },
+  "p_volver": {
+    "message": "Zurück"
+  },
+  "p_elegir": {
+    "message": "Effekt wechseln"
+  },
+  "p_r_mono": {
+    "message": "Mono"
+  },
+  "p_r_saturado": {
+    "message": "Übersteuert"
+  },
+  "p_r_estatica": {
+    "message": "Rauschen"
+  },
+  "p_r_crujidos": {
+    "message": "Knistern"
+  },
+  "p_r_tiembla": {
+    "message": "Leiert"
+  },
+  "p_r_eco": {
+    "message": "Echo"
+  },
+  "p_r_ondula": {
+    "message": "Wogt"
+  },
+  "p_ahora": {
+    "message": "Läuft gerade"
+  },
+  "p_mas": {
+    "message": "Mehr Einstellungen"
+  },
+  "p_pista": {
+    "message": "Drück Q im Video und stell den Effekt ein, während er läuft."
   },
   "p_sinYoutube": {
     "message": "Öffne ein YouTube-Video"

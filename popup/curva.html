@@ -1,0 +1,117 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-only
+     Copyright (C) 2026 Jorc0 -->
+<html lang="en" data-diseno="curva">
+<head>
+  <meta charset="utf-8">
+  <script src="arranque.js"></script>
+  <link rel="stylesheet" href="curva.css">
+</head>
+<body>
+  <div class="vista" id="principal">
+    <header>
+      <span class="marca" data-i18n="n_nombre">Frisson</span>
+      <button id="abrir-ajustes" type="button" class="icono" data-i18n-label="p_ajustes"></button>
+      <button id="fijar" type="button" class="icono" hidden aria-pressed="false" data-i18n-label="p_fijar"></button>
+      <button id="cerrar" type="button" class="icono" hidden data-i18n-label="p_cerrar"></button>
+    </header>
+
+    <section id="permiso" hidden>
+      <p data-i18n="p_permiso"></p>
+      <button id="permitir" type="button" data-i18n="p_permitir"></button>
+    </section>
+
+    <div class="interruptor">
+      <div class="segmentos" role="group">
+        <button type="button" id="s-efecto" data-i18n="p_con"></button>
+        <button type="button" id="s-original" data-i18n="p_original"></button>
+      </div>
+      <kbd title="Q">Q</kbd>
+    </div>
+    <p id="aviso" aria-live="polite" hidden></p>
+
+    <figure class="grafica">
+      <svg id="curva" viewBox="0 0 340 132" preserveAspectRatio="none" aria-hidden="true">
+        <g class="rejilla"></g>
+        <path class="llano" d=""></path>
+        <path class="relleno" d=""></path>
+        <path class="trazo" d=""></path>
+      </svg>
+      <div class="bandas" aria-hidden="true"><span data-i18n="p_graves"></span><span data-i18n="p_medios"></span><span data-i18n="p_agudos"></span></div>
+      <p class="rasgos" id="rasgos"></p>
+    </figure>
+
+    <div class="elegido">
+      <p id="elegido"></p>
+      <button type="button" id="abrir-lista" data-i18n="p_elegir"></button>
+      <p id="desc"></p>
+    </div>
+  </div>
+
+  <form id="ajustes">
+    <div id="detalle" hidden>
+      <div id="controles"></div>
+    </div>
+    <div class="control volumen">
+      <div class="cab"><span data-i18n="p_volumen"></span><output id="volumen-txt"></output></div>
+      <input type="range" name="volumenBaja" min="-12" max="6" step="1" data-i18n-label="p_volumen">
+    </div>
+
+    <!-- La lista de efectos y los ajustes se abren encima, como pantallas. -->
+    <div class="capa" id="lista" hidden>
+      <header><button type="button" class="volver" data-i18n="p_volver"></button><span data-i18n="p_efecto"></span></header>
+      <div id="efectos" role="radiogroup" data-i18n-label="p_efecto"></div>
+    </div>
+
+    <div class="capa" id="mas" hidden>
+      <header><button type="button" class="volver" data-i18n="p_volver"></button><span data-i18n="p_ajustes"></span></header>
+      <label class="casilla"><input type="checkbox" name="activado"><span data-i18n="p_activada"></span></label>
+      <fieldset>
+        <legend data-i18n="p_diseno"></legend>
+        <div class="opciones">
+          <label><input type="radio" name="diseno" value="mezcla"><span data-i18n="p_d_mezcla"></span></label>
+          <label><input type="radio" name="diseno" value="original"><span data-i18n="p_d_original"></span></label>
+          <label><input type="radio" name="diseno" value="curva"><span data-i18n="p_d_curva"></span></label>
+          <label><input type="radio" name="diseno" value="pedal"><span data-i18n="p_d_pedal"></span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend data-i18n="p_transicion"></legend>
+        <div class="opciones">
+          <label><input type="radio" name="transicion" value="apertura"><span data-i18n="p_t_apertura"></span></label>
+          <label><input type="radio" name="transicion" value="fundido"><span data-i18n="p_t_fundido"></span></label>
+          <label><input type="radio" name="transicion" value="corte"><span data-i18n="p_t_corte"></span></label>
+        </div>
+        <div class="control">
+          <div class="cab"><span data-i18n="p_duracion"></span><output id="duracion-txt"></output></div>
+          <input type="range" name="duracion" min="0.2" max="4" step="0.1" data-i18n-label="p_duracion">
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend data-i18n="p_visual"></legend>
+        <div class="opciones">
+          <label><input type="radio" name="visual" value="no"><span data-i18n="p_v_no"></span></label>
+          <label><input type="radio" name="visual" value="barras"><span data-i18n="p_v_barras"></span></label>
+          <label><input type="radio" name="visual" value="montana"><span data-i18n="p_v_montana"></span></label>
+          <label><input type="radio" name="visual" value="circulo"><span data-i18n="p_v_circulo"></span></label>
+        </div>
+        <label class="casilla"><input type="checkbox" name="visualSiempre"><span data-i18n="p_visual_siempre"></span></label>
+        <label class="casilla"><input type="checkbox" name="visualSoloMusica"><span data-i18n="p_visual_musica"></span></label>
+        <p class="nota" data-i18n="p_visual_nota"></p>
+      </fieldset>
+      <fieldset>
+        <label class="casilla"><input type="checkbox" name="empezarEnBaja"><span data-i18n="p_empezar"></span></label>
+        <label class="casilla"><input type="checkbox" name="seguirEnAutoplay"><span data-i18n="p_seguir"></span></label>
+        <label class="casilla"><input type="checkbox" name="avisos"><span data-i18n="p_avisos"></span></label>
+        <label class="casilla"><input type="checkbox" name="boton"><span data-i18n="p_boton"></span></label>
+      </fieldset>
+    </div>
+  </form>
+
+  <script src="../src/logica.js"></script>
+  <script src="../src/ajustes.js"></script>
+  <script src="nucleo.js"></script>
+  <script src="respuesta.js"></script>
+  <script src="curva.js"></script>
+</body>
+</html>

@@ -1,14 +1,15 @@
 <!doctype html>
 <!-- SPDX-License-Identifier: GPL-3.0-only
      Copyright (C) 2026 Jorc0 -->
-<html lang="en" data-tema="aluminio">
+<html lang="en" data-diseno="mezcla" data-tema="aluminio">
 <head>
   <meta charset="utf-8">
-  <script src="tema.js"></script>
-  <link rel="stylesheet" href="popup.css">
+  <script src="arranque.js"></script>
+  <link rel="stylesheet" href="mezcla.css">
+  <link rel="stylesheet" href="nombres.css">
 </head>
 <body>
-  <!-- Los filtros que dan a cada nombre el sonido de su efecto (ver popup.css, .fx-*). -->
+  <!-- Los filtros que dan a cada nombre el sonido de su efecto (ver nombres.css). -->
   <svg class="filtros" aria-hidden="true" focusable="false" width="0" height="0">
     <filter id="f-bloques2" x="0" y="0" width="1" height="1">
       <feFlood x="0.5" y="0.5" width="1" height="1"/><feComposite width="2" height="2"/><feTile result="rejilla"/>
@@ -41,6 +42,7 @@
       <button type="button" role="tab" id="p-efectos" aria-selected="true" aria-controls="t-efectos" data-i18n="p_efectos"></button>
       <button type="button" role="tab" id="p-ajustes" aria-selected="false" aria-controls="t-ajustes" tabindex="-1" data-i18n="p_ajustes"></button>
     </div>
+    <button id="fijar" type="button" class="icono" hidden aria-pressed="false" data-i18n-label="p_fijar"></button>
     <button id="cerrar" type="button" class="icono" hidden data-i18n-label="p_cerrar"></button>
   </header>
 
@@ -82,6 +84,15 @@
 
     <section id="t-ajustes" role="tabpanel" aria-labelledby="p-ajustes" hidden>
       <label class="casilla"><input type="checkbox" name="activado"><span data-i18n="p_activada"></span></label>
+      <fieldset>
+        <legend data-i18n="p_diseno"></legend>
+        <div class="opciones disenos">
+          <label><input type="radio" name="diseno" value="mezcla"><span data-i18n="p_d_mezcla"></span></label>
+          <label><input type="radio" name="diseno" value="original"><span data-i18n="p_d_original"></span></label>
+          <label><input type="radio" name="diseno" value="curva"><span data-i18n="p_d_curva"></span></label>
+          <label><input type="radio" name="diseno" value="pedal"><span data-i18n="p_d_pedal"></span></label>
+        </div>
+      </fieldset>
       <fieldset>
         <legend data-i18n="p_tema"></legend>
         <div class="opciones temas">
@@ -126,6 +137,8 @@
   <script src="../src/logica.js"></script>
   <script src="../src/ajustes.js"></script>
   <script src="iconos.js"></script>
-  <script src="popup.js"></script>
+  <script src="nucleo.js"></script>
+  <script src="respuesta.js"></script>
+  <script src="mezcla.js"></script>
 </body>
 </html>

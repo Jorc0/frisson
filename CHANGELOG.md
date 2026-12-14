@@ -4,7 +4,10 @@
 
 - New panel, like a small device: a key with a drawing for each effect, knobs for its controls, and a screen that is itself the switch button. On the screen, a line shows which part of the sound the effect lets through (bass to treble), and the hair stands up when the original comes back.
 - Clear «With effect | Original» switch, and the settings in their own tab.
-- Three themes: aluminum, graphite and walnut (Settings).
+- Three colour themes for it: aluminum, graphite and walnut (Settings).
+- Settings → Design: keep the new panel, go back to the classic one (each effect written the way it sounds), or try *Curve* (a graph of what the effect takes away) or *Pedal* (a guitar pedal).
+- The panel on the YouTube page grows out of the round button and shrinks back into it when closed. A pin keeps it open when you click outside.
+- «Keep the effect when YouTube autoplays the next video» no longer carries the effect into a video you pick by hand right after one ends.
 
 ## 0.6.2
 

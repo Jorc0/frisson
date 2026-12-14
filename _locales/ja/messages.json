@@ -455,6 +455,9 @@
   "p_cerrar": {
     "message": "閉じる"
   },
+  "p_fijar": {
+    "message": "開いたままにする"
+  },
   "p_original": {
     "message": "原音"
   },
@@ -487,6 +490,57 @@
   },
   "p_tema_nogal": {
     "message": "ウォルナット"
+  },
+  "p_diseno": {
+    "message": "デザイン"
+  },
+  "p_d_mezcla": {
+    "message": "機材"
+  },
+  "p_d_original": {
+    "message": "クラシック"
+  },
+  "p_d_curva": {
+    "message": "カーブ"
+  },
+  "p_d_pedal": {
+    "message": "ペダル"
+  },
+  "p_volver": {
+    "message": "戻る"
+  },
+  "p_elegir": {
+    "message": "エフェクトを変更"
+  },
+  "p_r_mono": {
+    "message": "モノラル"
+  },
+  "p_r_saturado": {
+    "message": "歪み"
+  },
+  "p_r_estatica": {
+    "message": "ノイズ"
+  },
+  "p_r_crujidos": {
+    "message": "パチパチ"
+  },
+  "p_r_tiembla": {
+    "message": "揺れ"
+  },
+  "p_r_eco": {
+    "message": "エコー"
+  },
+  "p_r_ondula": {
+    "message": "うねり"
+  },
+  "p_ahora": {
+    "message": "再生中"
+  },
+  "p_mas": {
+    "message": "詳細設定"
+  },
+  "p_pista": {
+    "message": "動画の上でQを押して、聴きながら調整してみて。"
   },
   "p_sinYoutube": {
     "message": "YouTubeの動画を開いてください"

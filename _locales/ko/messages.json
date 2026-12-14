@@ -455,6 +455,9 @@
   "p_cerrar": {
     "message": "닫기"
   },
+  "p_fijar": {
+    "message": "열어 두기"
+  },
   "p_original": {
     "message": "원음"
   },
@@ -487,6 +490,57 @@
   },
   "p_tema_nogal": {
     "message": "월넛"
+  },
+  "p_diseno": {
+    "message": "디자인"
+  },
+  "p_d_mezcla": {
+    "message": "기기"
+  },
+  "p_d_original": {
+    "message": "클래식"
+  },
+  "p_d_curva": {
+    "message": "곡선"
+  },
+  "p_d_pedal": {
+    "message": "페달"
+  },
+  "p_volver": {
+    "message": "뒤로"
+  },
+  "p_elegir": {
+    "message": "효과 변경"
+  },
+  "p_r_mono": {
+    "message": "모노"
+  },
+  "p_r_saturado": {
+    "message": "포화"
+  },
+  "p_r_estatica": {
+    "message": "잡음"
+  },
+  "p_r_crujidos": {
+    "message": "지글거림"
+  },
+  "p_r_tiembla": {
+    "message": "흔들림"
+  },
+  "p_r_eco": {
+    "message": "에코"
+  },
+  "p_r_ondula": {
+    "message": "일렁임"
+  },
+  "p_ahora": {
+    "message": "지금 재생 중"
+  },
+  "p_mas": {
+    "message": "설정 더 보기"
+  },
+  "p_pista": {
+    "message": "영상에서 Q를 누르고, 들으면서 조절해 보세요."
   },
   "p_sinYoutube": {
     "message": "YouTube 영상을 열어 주세요"

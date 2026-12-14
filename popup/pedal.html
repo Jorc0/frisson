@@ -1,0 +1,96 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-only
+     Copyright (C) 2026 Jorc0 -->
+<html lang="en" data-diseno="pedal">
+<head>
+  <meta charset="utf-8">
+  <script src="arranque.js"></script>
+  <link rel="stylesheet" href="pedal.css">
+</head>
+<body>
+  <header>
+    <span class="marca" data-i18n="n_nombre">Frisson</span>
+    <button id="trasera" type="button" class="icono" aria-expanded="false" data-i18n-label="p_ajustes"></button>
+    <button id="fijar" type="button" class="icono" hidden aria-pressed="false" data-i18n-label="p_fijar"></button>
+    <button id="cerrar" type="button" class="icono" hidden data-i18n-label="p_cerrar"></button>
+  </header>
+
+  <section id="permiso" hidden>
+    <p data-i18n="p_permiso"></p>
+    <button id="permitir" type="button" data-i18n="p_permitir"></button>
+  </section>
+
+  <form id="ajustes">
+    <div class="frente">
+      <div id="efectos" role="radiogroup" data-i18n-label="p_efecto"></div>
+
+      <div id="detalle" hidden>
+        <p id="elegido"></p>
+        <p id="desc"></p>
+        <div class="perillas">
+          <div id="controles"></div>
+          <div class="control volumen">
+            <div class="cab"><span data-i18n="p_volumen"></span><output id="volumen-txt"></output></div>
+            <input type="range" name="volumenBaja" min="-12" max="6" step="1" data-i18n-label="p_volumen">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="trasera" hidden>
+      <label class="casilla"><input type="checkbox" name="activado"><span data-i18n="p_activada"></span></label>
+      <fieldset>
+        <legend data-i18n="p_diseno"></legend>
+        <div class="opciones">
+          <label><input type="radio" name="diseno" value="mezcla"><span data-i18n="p_d_mezcla"></span></label>
+          <label><input type="radio" name="diseno" value="original"><span data-i18n="p_d_original"></span></label>
+          <label><input type="radio" name="diseno" value="curva"><span data-i18n="p_d_curva"></span></label>
+          <label><input type="radio" name="diseno" value="pedal"><span data-i18n="p_d_pedal"></span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend data-i18n="p_transicion"></legend>
+        <div class="opciones">
+          <label><input type="radio" name="transicion" value="apertura"><span data-i18n="p_t_apertura"></span></label>
+          <label><input type="radio" name="transicion" value="fundido"><span data-i18n="p_t_fundido"></span></label>
+          <label><input type="radio" name="transicion" value="corte"><span data-i18n="p_t_corte"></span></label>
+        </div>
+        <div class="control fila">
+          <div class="cab"><span data-i18n="p_duracion"></span><output id="duracion-txt"></output></div>
+          <input type="range" name="duracion" min="0.2" max="4" step="0.1" data-i18n-label="p_duracion">
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend data-i18n="p_visual"></legend>
+        <div class="opciones">
+          <label><input type="radio" name="visual" value="no"><span data-i18n="p_v_no"></span></label>
+          <label><input type="radio" name="visual" value="barras"><span data-i18n="p_v_barras"></span></label>
+          <label><input type="radio" name="visual" value="montana"><span data-i18n="p_v_montana"></span></label>
+          <label><input type="radio" name="visual" value="circulo"><span data-i18n="p_v_circulo"></span></label>
+        </div>
+        <label class="casilla"><input type="checkbox" name="visualSiempre"><span data-i18n="p_visual_siempre"></span></label>
+        <label class="casilla"><input type="checkbox" name="visualSoloMusica"><span data-i18n="p_visual_musica"></span></label>
+        <p class="nota" data-i18n="p_visual_nota"></p>
+      </fieldset>
+      <fieldset>
+        <label class="casilla"><input type="checkbox" name="empezarEnBaja"><span data-i18n="p_empezar"></span></label>
+        <label class="casilla"><input type="checkbox" name="seguirEnAutoplay"><span data-i18n="p_seguir"></span></label>
+        <label class="casilla"><input type="checkbox" name="avisos"><span data-i18n="p_avisos"></span></label>
+        <label class="casilla"><input type="checkbox" name="boton"><span data-i18n="p_boton"></span></label>
+      </fieldset>
+    </div>
+  </form>
+
+  <!-- El pulsador: como en un pedal, el LED encendido es que el efecto está puesto. -->
+  <footer>
+    <div class="suena"><span class="led" aria-hidden="true"></span><span id="estado" aria-live="polite"></span></div>
+    <button id="pulsador" type="button" data-i18n-label="p_cambiar"><span>Q</span></button>
+  </footer>
+
+  <script src="../src/logica.js"></script>
+  <script src="../src/ajustes.js"></script>
+  <script src="iconos.js"></script>
+  <script src="nucleo.js"></script>
+  <script src="pedal.js"></script>
+</body>
+</html>

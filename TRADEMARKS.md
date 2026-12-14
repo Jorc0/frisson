@@ -8,4 +8,4 @@ The name **Frisson**, as the name of this extension, and its icon (a line of ski
 - **Unmodified copies** may keep the name, as long as it is clear where they come from.
 - **Writing about Frisson** (reviews, tutorials, videos, posts) needs no permission.
 
-Frisson is not affiliated with YouTube, Google or Mozilla. "YouTube" is a trademark of Google LLC and is used here only to say which site the extension works on.
+Frisson is not affiliated with YouTube, Google or Mozilla. "YouTube" and "Chrome" are trademarks of Google LLC, used here only to say which site the extension works on and where to get it; use of these trademarks is subject to Google Permissions. "Firefox" is a trademark of the Mozilla Foundation in the U.S. and other countries. The "Available in the Chrome Web Store" and "Get the add-on for Firefox" badges belong to Google and Mozilla and are used unmodified, as their guidelines allow ([Chrome Web Store](https://developer.chrome.com/docs/webstore/branding), [Firefox add-ons](https://extensionworkshop.com/documentation/publish/promoting-your-extension/)).

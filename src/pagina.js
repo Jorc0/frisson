@@ -54,8 +54,12 @@
   document.addEventListener('yt-navigate-finish', () => planificar());
   // Al acabarse un vídeo, YouTube puede pasar solo al siguiente (reproducción automática, listas).
   document.addEventListener('ended', e => { if (e.target === video) fin = { t: Date.now(), estado }; }, true);
+  // Un clic o una tecla (menos la Q) después de acabarse es elegir a mano: el siguiente empieza en original.
+  const aMano = e => { if (fin && e.code !== 'KeyQ') fin = null; };
+  window.addEventListener('pointerdown', aMano, true);
+  window.addEventListener('keydown', aMano, true);
   // El cambio de vídeo lo ha hecho YouTube solo si el anterior se acabó hace poco (su cuenta atrás
-  // dura unos segundos) y así se ha pedido seguir con el efecto.
+  // dura unos segundos), nadie ha elegido otro desde entonces y así se ha pedido seguir con el efecto.
   const seguirConEfecto = () =>
     !!fin && ajustes.activado && ajustes.seguirEnAutoplay && fin.estado === 'baja' && Date.now() - fin.t < 30000;
 
@@ -425,6 +429,7 @@
   function nuevoVideo() {
     visorHasta = 0;
     inicioPendiente = !!idVideo && ajustes.activado && (ajustes.empezarEnBaja || seguirConEfecto());
+    fin = null; // sirve para un solo cambio de vídeo
     if (!inicioPendiente && grafo && estado === 'baja') cambiar('alta', { modo: 'corte' });
   }
 

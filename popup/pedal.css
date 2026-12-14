@@ -1,0 +1,144 @@
+/* SPDX-License-Identifier: GPL-3.0-only
+   Copyright (C) 2026 Jorc0 */
+/* Pedal: un pedal de efectos de guitarra. Chapa de aluminio, serigrafía, un LED naranja y el pulsador. */
+@font-face { font-family: 'Archivo'; src: url('fuentes/Archivo.woff2') format('woff2'); font-weight: 400 700; }
+
+:root {
+  --chapa: #d6d5cf;
+  --chapa-alta: #e3e2dd;
+  --linea: #b4b3ad;
+  --tinta: #1c1c1a;
+  --tinta-2: #5b5a55;
+  --led: #ff5a1f;
+  --led-off: #8c5a48;
+  --tecla: #ecebe6;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scrollbar-width: thin; scrollbar-color: var(--linea) transparent; }
+body {
+  width: 340px; min-height: 100vh; margin: 0; display: flex; flex-direction: column;
+  font: 400 13px/1.45 'Archivo', system-ui, sans-serif; color: var(--tinta);
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.12) 0 1px, transparent 1px 3px), var(--chapa);
+}
+body.incrustado { width: auto; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--tinta); outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+header { display: flex; align-items: center; gap: 4px; padding: 10px 12px 0 16px; }
+.marca { flex: 1; font-weight: 700; font-stretch: 125%; font-size: 16px; letter-spacing: 0.01em; }
+.icono { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--tinta-2); }
+.icono:hover, .icono[aria-expanded='true'] { color: var(--tinta); background: rgba(0, 0, 0, 0.06); }
+/* La chincheta: tumbada, el panel se cierra al pulsar fuera; clavada, se queda abierto. */
+#fijar svg { transform: rotate(45deg); transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.5); }
+#fijar[aria-pressed='true'] { color: var(--led); }
+#fijar[aria-pressed='true'] svg { transform: none; }
+#fijar[aria-pressed='true'] path { fill: currentColor; fill-opacity: 0.3; }
+
+#permiso { margin: 8px 16px; padding: 10px 12px; border: 1px solid var(--tinta); border-radius: 8px; }
+#permiso p { margin: 0 0 8px; }
+
+form { flex: 1; padding: 0 16px; }
+
+/* ── Las teclas: una fila por grupo ── */
+.grupo { margin: 10px 0 6px; font-size: 11px; font-weight: 500; font-stretch: 112%; color: var(--tinta-2); }
+.teclas { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.tecla {
+  position: relative; display: grid; place-items: center; aspect-ratio: 1; cursor: pointer;
+  border-radius: 8px; color: var(--tinta-2);
+  background: linear-gradient(var(--chapa-alta), var(--tecla));
+  box-shadow: 0 2px 0 #a3a29c, 0 3px 4px rgba(0, 0, 0, 0.12), inset 0 1px 0 #fff;
+  transition: transform 0.08s, box-shadow 0.08s, color 0.15s;
+}
+.tecla input { position: absolute; opacity: 0; pointer-events: none; }
+.tecla:hover { color: var(--tinta); }
+.tecla:has(:checked) { color: var(--tinta); transform: translateY(2px); box-shadow: 0 0 0 #a3a29c, inset 0 1px 3px rgba(0, 0, 0, 0.18); background: #dddcd6; }
+.tecla:has(:focus-visible) { outline: 2px solid var(--tinta); outline-offset: 2px; }
+.led-tecla { position: absolute; top: 5px; right: 5px; width: 5px; height: 5px; border-radius: 50%; background: #b9b2a8; }
+.tecla:has(:checked) .led-tecla { background: var(--led); box-shadow: 0 0 4px var(--led); }
+
+/* ── El elegido y sus perillas ── */
+#detalle { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--linea); }
+#elegido { margin: 0; font-size: 19px; font-weight: 600; font-stretch: 110%; line-height: 1.2; }
+#elegido.vista { color: var(--tinta-2); }
+#desc { margin: 4px 0 0; color: var(--tinta-2); }
+.perillas { display: flex; flex-wrap: wrap; gap: 4px 0; margin-top: 10px; }
+#controles { display: contents; }
+.serie { order: 9; flex-basis: 100%; margin: 4px 0 0; padding: 0; border: 0; background: none; color: var(--tinta-2); font-size: 12px; text-align: left; text-decoration: underline 1px; text-underline-offset: 3px; }
+.serie:disabled { display: none; }
+.control.con-perilla {
+  position: relative; display: grid; justify-items: center; align-content: start; width: 25%; text-align: center;
+}
+.control.con-perilla .cab { display: contents; }
+.control.con-perilla .cab span { order: 3; font-size: 11.5px; font-weight: 500; line-height: 1.2; }
+.control.con-perilla output { order: 2; margin-top: 4px; font-size: 11.5px; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.control.con-perilla input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.control.con-perilla .extremos { display: none; }
+.volumen.con-perilla { margin-left: auto; padding-left: 6px; border-left: 1px solid var(--linea); }
+.perilla {
+  order: 1; position: relative; width: 52px; height: 52px; border-radius: 50%; cursor: ns-resize; touch-action: none;
+  background: radial-gradient(circle at 50% 38%, #3a3a37, #161615 70%);
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+/* La escala serigrafiada alrededor. */
+.perilla::before {
+  content: ''; position: absolute; inset: -6px; border-radius: 50%; z-index: -1;
+  background: conic-gradient(from -135deg, var(--tinta-2) 0 270deg, transparent 270deg);
+  -webkit-mask: radial-gradient(circle, transparent 30px, #000 30.5px 31.5px, transparent 32px);
+  mask: radial-gradient(circle, transparent 30px, #000 30.5px 31.5px, transparent 32px);
+}
+.perilla i { position: absolute; inset: 0; transform: rotate(var(--g)); }
+.perilla i::after { content: ''; position: absolute; left: 50%; top: 5px; width: 2px; height: 14px; margin-left: -1px; border-radius: 1px; background: #f2f1ec; }
+.control.con-perilla:has(input:focus-visible) .perilla { outline: 2px solid var(--tinta); outline-offset: 7px; }
+.control.con-perilla:has(input:disabled) { opacity: 0.4; }
+
+/* ── El pulsador ── */
+footer {
+  position: sticky; bottom: 0; display: flex; align-items: center; gap: 12px; margin-top: 8px; padding: 12px 20px 14px 16px;
+  background: linear-gradient(transparent, var(--chapa) 14px); border-top: 1px solid var(--linea);
+}
+.suena { flex: 1; display: flex; align-items: center; gap: 10px; min-width: 0; font-weight: 500; font-size: 14px; }
+#estado { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.led { flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--led-off); box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4); transition: background 0.15s, box-shadow 0.15s; }
+body[data-suena='efecto'] .led { background: var(--led); box-shadow: 0 0 8px var(--led), inset 0 -1px 2px rgba(0, 0, 0, 0.2); }
+body[data-suena='nada'] #estado { color: var(--tinta-2); font-weight: 400; }
+#pulsador {
+  flex: none; display: grid; place-items: center; width: 64px; height: 64px; padding: 0; border: 0; border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, #f4f4f1, #a9a9a4 62%, #7c7c78);
+  box-shadow: 0 0 0 5px #b9b8b2, 0 0 0 6px #8f8e89, 0 4px 8px rgba(0, 0, 0, 0.3);
+  transition: transform 0.06s;
+}
+#pulsador span { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; font-weight: 600; font-stretch: 120%; color: #3a3a37;
+  background: radial-gradient(circle at 50% 45%, #e9e9e5, #b8b8b3); box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25); }
+#pulsador:active:not(:disabled) { transform: scale(0.96); }
+#pulsador:disabled { opacity: 0.5; cursor: default; }
+
+/* ── La trasera: los ajustes ── */
+.trasera { padding-top: 4px; }
+fieldset { margin: 14px 0 0; padding: 0 0 12px; border: 0; border-bottom: 1px solid var(--linea); }
+legend { padding: 0; margin-bottom: 6px; font-weight: 500; }
+.opciones { display: flex; gap: 6px; }
+.opciones label { flex: 1; position: relative; cursor: pointer; }
+.opciones input { position: absolute; opacity: 0; pointer-events: none; }
+.opciones span { display: block; padding: 6px 4px; text-align: center; font-size: 12px; border-radius: 6px; background: var(--tecla); box-shadow: 0 2px 0 #a3a29c; }
+.opciones input:checked + span { transform: translateY(2px); box-shadow: none; background: #cfcec8; font-weight: 600; }
+.opciones input:focus-visible + span { outline: 2px solid var(--tinta); outline-offset: 2px; }
+.control.fila { margin-top: 10px; }
+.control.fila .cab { display: flex; justify-content: space-between; }
+.control.fila output { font-variant-numeric: tabular-nums; }
+.control.fila input[type='range'] { width: 100%; accent-color: var(--tinta); }
+.casilla { position: relative; display: flex; align-items: flex-start; gap: 10px; padding: 6px 0; cursor: pointer; }
+.casilla input { position: absolute; opacity: 0; pointer-events: none; }
+/* Un conmutador deslizante, como el de la pila. */
+.casilla span { position: relative; padding-left: 38px; }
+.casilla span::before {
+  content: ''; position: absolute; left: 0; top: 3px; width: 28px; height: 14px; border-radius: 3px;
+  background: linear-gradient(90deg, #f2f1ec 0 12px, #8f8e89 12px); box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+.casilla input:checked + span::before { background: linear-gradient(90deg, #8f8e89 0 16px, var(--tinta) 16px); }
+.casilla input:focus-visible + span { outline: 2px solid var(--tinta); outline-offset: 2px; }
+.casilla:has(:disabled) { opacity: 0.45; cursor: default; }
+.nota { margin: 6px 0 0; color: var(--tinta-2); font-size: 11.5px; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

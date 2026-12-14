@@ -455,6 +455,9 @@
   "p_cerrar": {
     "message": "Закрыть"
   },
+  "p_fijar": {
+    "message": "Не закрывать"
+  },
   "p_original": {
     "message": "Оригинал"
   },
@@ -487,6 +490,57 @@
   },
   "p_tema_nogal": {
     "message": "Орех"
+  },
+  "p_diseno": {
+    "message": "Дизайн"
+  },
+  "p_d_mezcla": {
+    "message": "Прибор"
+  },
+  "p_d_original": {
+    "message": "Классика"
+  },
+  "p_d_curva": {
+    "message": "Кривая"
+  },
+  "p_d_pedal": {
+    "message": "Педаль"
+  },
+  "p_volver": {
+    "message": "Назад"
+  },
+  "p_elegir": {
+    "message": "Сменить эффект"
+  },
+  "p_r_mono": {
+    "message": "Моно"
+  },
+  "p_r_saturado": {
+    "message": "Перегруз"
+  },
+  "p_r_estatica": {
+    "message": "Помехи"
+  },
+  "p_r_crujidos": {
+    "message": "Треск"
+  },
+  "p_r_tiembla": {
+    "message": "Плавает"
+  },
+  "p_r_eco": {
+    "message": "Эхо"
+  },
+  "p_r_ondula": {
+    "message": "Волны"
+  },
+  "p_ahora": {
+    "message": "Сейчас звучит"
+  },
+  "p_mas": {
+    "message": "Ещё настройки"
+  },
+  "p_pista": {
+    "message": "Нажми Q на видео и подстраивай прямо на ходу."
   },
   "p_sinYoutube": {
     "message": "Открой видео на YouTube"

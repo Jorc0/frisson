@@ -455,6 +455,9 @@
   "p_cerrar": {
     "message": "Chiudi"
   },
+  "p_fijar": {
+    "message": "Tieni aperto"
+  },
   "p_original": {
     "message": "Originale"
   },
@@ -487,6 +490,57 @@
   },
   "p_tema_nogal": {
     "message": "Noce"
+  },
+  "p_diseno": {
+    "message": "Design"
+  },
+  "p_d_mezcla": {
+    "message": "Apparecchio"
+  },
+  "p_d_original": {
+    "message": "Classico"
+  },
+  "p_d_curva": {
+    "message": "Curva"
+  },
+  "p_d_pedal": {
+    "message": "Pedale"
+  },
+  "p_volver": {
+    "message": "Indietro"
+  },
+  "p_elegir": {
+    "message": "Cambia effetto"
+  },
+  "p_r_mono": {
+    "message": "Mono"
+  },
+  "p_r_saturado": {
+    "message": "Saturato"
+  },
+  "p_r_estatica": {
+    "message": "Fruscio"
+  },
+  "p_r_crujidos": {
+    "message": "Crepitii"
+  },
+  "p_r_tiembla": {
+    "message": "Oscilla"
+  },
+  "p_r_eco": {
+    "message": "Eco"
+  },
+  "p_r_ondula": {
+    "message": "Ondeggia"
+  },
+  "p_ahora": {
+    "message": "In riproduzione"
+  },
+  "p_mas": {
+    "message": "Altre impostazioni"
+  },
+  "p_pista": {
+    "message": "Premi Q sul video e regola mentre suona."
   },
   "p_sinYoutube": {
     "message": "Apri un video di YouTube"

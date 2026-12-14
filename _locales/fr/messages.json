@@ -455,6 +455,9 @@
   "p_cerrar": {
     "message": "Fermer"
   },
+  "p_fijar": {
+    "message": "Garder ouvert"
+  },
   "p_original": {
     "message": "Original"
   },
@@ -487,6 +490,57 @@
   },
   "p_tema_nogal": {
     "message": "Noyer"
+  },
+  "p_diseno": {
+    "message": "Apparence"
+  },
+  "p_d_mezcla": {
+    "message": "Appareil"
+  },
+  "p_d_original": {
+    "message": "Classique"
+  },
+  "p_d_curva": {
+    "message": "Courbe"
+  },
+  "p_d_pedal": {
+    "message": "Pédale"
+  },
+  "p_volver": {
+    "message": "Retour"
+  },
+  "p_elegir": {
+    "message": "Changer d’effet"
+  },
+  "p_r_mono": {
+    "message": "Mono"
+  },
+  "p_r_saturado": {
+    "message": "Saturé"
+  },
+  "p_r_estatica": {
+    "message": "Parasites"
+  },
+  "p_r_crujidos": {
+    "message": "Craquements"
+  },
+  "p_r_tiembla": {
+    "message": "Chevrote"
+  },
+  "p_r_eco": {
+    "message": "Écho"
+  },
+  "p_r_ondula": {
+    "message": "Ondule"
+  },
+  "p_ahora": {
+    "message": "En ce moment"
+  },
+  "p_mas": {
+    "message": "Plus de réglages"
+  },
+  "p_pista": {
+    "message": "Appuyez sur Q sur la vidéo et ajustez pendant la lecture."
   },
   "p_sinYoutube": {
     "message": "Ouvrez une vidéo YouTube"

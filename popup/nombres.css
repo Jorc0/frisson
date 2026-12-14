@@ -1,0 +1,38 @@
+/* SPDX-License-Identifier: GPL-3.0-only
+   Copyright (C) 2026 Jorc0 */
+/* Un nombre que suena: la capa sucia lleva el filtro de su efecto; la limpia aparece al elegirlo.
+   Lo usan los diseños que escriben los efectos como suenan; los filtros #f-* van en su HTML. */
+.nombre { display: inline-grid; }
+.nombre > span { grid-area: 1 / 1; transition: opacity 0.6s ease; }
+.nombre .limpio { opacity: 0; }
+.sucio { color: var(--sucio); transform-origin: left center; }
+
+.fx-comprimido { filter: url(#f-bloques2) blur(0.4px); }
+.fx-movil { transform: scale(0.84, 0.76) translateY(-3px); letter-spacing: 0.06em; opacity: 0.85; }
+.fx-telefono { transform: scaleX(0.7); filter: url(#f-grano); }
+.fx-walkie { transform: scaleX(0.74); filter: url(#f-roto) url(#f-grano); }
+.fx-radio { filter: url(#f-grano) blur(0.45px); }
+.fx-megafonia {
+  transform: scaleX(0.9);
+  text-shadow: 0.32em 0 0 rgba(143, 163, 184, 0.32), 0.64em 0 0 rgba(143, 163, 184, 0.14);
+}
+.fx-pared { filter: blur(1.3px); opacity: 0.8; }
+.fx-auriculares { color: transparent; -webkit-text-stroke: 0.6px var(--sucio); transform: scale(0.82); letter-spacing: 0.08em; }
+.fx-coche { filter: blur(1px); transform: scaleY(1.1); animation: bombo 0.48s ease-out infinite; }
+.fx-estadio { filter: blur(1.1px); text-shadow: 0.9em 0 3px rgba(143, 163, 184, 0.3); opacity: 0.85; }
+.fx-cueva {
+  filter: blur(0.4px);
+  text-shadow: 0.12em 0 1px rgba(143, 163, 184, 0.5), 0.3em 0 2px rgba(143, 163, 184, 0.32),
+    0.55em 0 3px rgba(143, 163, 184, 0.2), 0.9em 0 4px rgba(143, 163, 184, 0.1);
+}
+.fx-agua { filter: url(#f-agua) blur(0.5px); color: #7fa6c4; }
+.fx-vinilo { filter: url(#f-grano) blur(0.3px); color: #b9a483; }
+.fx-casete { filter: blur(0.5px); animation: cinta 2.6s ease-in-out infinite; }
+.fx-8bits { font: bold 0.78em/1.65 ui-monospace, Consolas, monospace; letter-spacing: 0.02em; filter: url(#f-bloques2); }
+@keyframes bombo { 0% { translate: 0 1.5px; } 30%, 100% { translate: 0 0; } }
+@keyframes cinta {
+  0%, 100% { translate: 0 0; skew: 0deg; }
+  30% { translate: 0.6px 0.4px; skew: -1.5deg; }
+  55% { translate: -0.5px -0.3px; skew: 1deg; }
+  80% { translate: 0.3px 0; skew: -0.5deg; }
+}
