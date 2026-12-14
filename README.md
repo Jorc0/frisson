@@ -9,7 +9,7 @@
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-ffcf40?labelColor=0e0d0c)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/Jorc0/frisson?color=ffcf40&labelColor=0e0d0c)](https://github.com/Jorc0/frisson/releases/latest)
 [![Firefox 128+](https://img.shields.io/badge/Firefox-128%2B-ece5d8?labelColor=0e0d0c)](#install)
-[![Chrome and Edge](https://img.shields.io/badge/Chrome%20%C2%B7%20Edge-from%20source-ece5d8?labelColor=0e0d0c)](#install)
+[![Chrome Web Store](https://img.shields.io/chrome-web-store/v/pgjnffjmejdnnkjgbpmlblbfhjnigajd?label=Chrome%20Web%20Store&color=ece5d8&labelColor=0e0d0c)](https://chromewebstore.google.com/detail/frisson/pgjnffjmejdnnkjgbpmlblbfhjnigajd)
 [![11 languages](https://img.shields.io/badge/languages-11-8fa3b8?labelColor=0e0d0c)](_locales)
 
 [Website](https://jorc0.github.io/frisson/) · [Download](https://github.com/Jorc0/frisson/releases/latest) · [Tell us how it went](https://github.com/Jorc0/frisson/issues/new?template=feedback.yml) · [Leer en español](README.es.md)
@@ -68,11 +68,9 @@ Available in English, Español, Português (Brasil), Français, Deutsch, Italian
 2. Open `about:debugging#/runtime/this-firefox` and choose **Load Temporary Add-on…**.
 3. Select the zip (or `manifest.json` in the cloned folder). Firefox forgets temporary add-ons when it closes; the store version stays.
 
-**Chrome, Edge, Brave** (version 121 or later): *coming soon on the stores*. Until then, from source:
+**Chrome, Brave, Edge** (version 121 or later): **[install from the Chrome Web Store](https://chromewebstore.google.com/detail/frisson/pgjnffjmejdnnkjgbpmlblbfhjnigajd)**. In Edge, accept "Allow extensions from other stores" when it asks.
 
-1. Download `frisson-<version>-chromium.zip` from the [latest release](https://github.com/Jorc0/frisson/releases/latest) and unzip it.
-2. Open `chrome://extensions` (`edge://extensions` in Edge), turn on **Developer mode**.
-3. Choose **Load unpacked** and select the folder that holds `manifest.json`.
+Or from source: download `frisson-<version>-chromium.zip` from the [latest release](https://github.com/Jorc0/frisson/releases/latest) and unzip it, open `chrome://extensions` (`edge://extensions` in Edge), turn on **Developer mode**, choose **Load unpacked** and select the folder that holds `manifest.json`.
 
 The first time, the panel asks for permission to work on YouTube; without it the extension does nothing.
 
@@ -108,7 +106,7 @@ Nothing is downloaded, re-encoded or uploaded: the video itself is not changed, 
 
 Not promises, just where it could go. Vote or add yours in [discussions](https://github.com/Jorc0/frisson/discussions).
 
-- Store versions for Firefox, Edge and Chrome.
+- Store versions for Firefox and Edge (Chrome is already out).
 - Remember the exact second to open each song, so it happens by itself next time.
 - More effects. Proposals with a real-life reference ("a stadium PA heard from the parking lot") are the most useful.
 
