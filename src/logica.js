@@ -1,39 +1,166 @@
-// Decisiones de Frisson para YouTube que no tocan la página: las calidades bajas, qué toca (baja o alta)
-// en cada segundo según la subida marcada, el valor de una rampa en cada instante y la curva de distorsión.
+// Decisiones de Frisson para YouTube que no tocan la página: las calidades bajas y sus controles, qué toca
+// (baja o alta) en cada segundo según la subida marcada, el valor de una rampa en cada instante, la curva de
+// distorsión y el detector de drops.
 (function (raiz) {
   'use strict';
 
-  // Cada calidad baja es una cadena de filtros sobre el audio original:
+  // Cada calidad baja es una cadena de efectos sobre el audio original. Sus controles (los deslizadores del
+  // panel) dan, con 'params', los valores de la cadena:
   //   hp: corta los graves por debajo de esa frecuencia (Hz); lp: corta los agudos por encima;
   //   mono: junta los dos canales; bits: escalones del sonido (menos = más áspero);
-  //   drive: saturación (radio vieja); ganancia: dB para compensar lo que se pierde de volumen.
+  //   drive: saturación; ganancia: dB para compensar lo que se pierde de volumen;
+  //   ruido: estática de 0 a 1; directo: cuánto llega del sonido directo (0-1); eco: cuánto de la sala (0-1);
+  //   sala: lo que tarda en apagarse el eco (s); ola: un filtro de agudos más, aparte (Hz; 0 = no hay),
+  //   que no toca la tensión; oleaje: su vaivén (Hz arriba y abajo, siempre menos que 'ola').
+  // Escala de a a b siguiendo 'f' de 0 a 1 en proporción (para frecuencias: cada paso suena igual de grande).
+  const geo = (a, b, f) => a * (b / a) ** f;
+  const fr = (v, min, max) => (v - min) / (max - min);
+  const pct = v => `${Math.round(v)} %`;
+  const KBPS_LP = [[16, 2500], [24, 3500], [32, 4500], [48, 6500], [64, 8500], [96, 12000], [128, 15000], [192, 19000]];
+  function lpDeKbps(k) {
+    for (let i = 1; i < KBPS_LP.length; i++) {
+      const [k0, f0] = KBPS_LP[i - 1];
+      const [k1, f1] = KBPS_LP[i];
+      if (k <= k1) return geo(f0, f1, Math.max(0, fr(k, k0, k1)));
+    }
+    return KBPS_LP[KBPS_LP.length - 1][1];
+  }
+
   const CALIDADES = {
-    '128k': { nombre: '128 kbps', desc: 'Casi igual: solo pierde el brillo de arriba.', lp: 15000 },
-    '64k': { nombre: '64 kbps', desc: 'Como un vídeo resubido: apagado y sin aire.', lp: 8500 },
-    '32k': { nombre: '32 kbps', desc: 'Muy apagado y en mono.', hp: 80, lp: 4500, mono: true },
-    movil: { nombre: 'Altavoz de móvil', desc: 'Sin graves y chillón.', hp: 700, lp: 9000, mono: true, drive: 2, ganancia: -3 },
-    radio: { nombre: 'Radio AM', desc: 'Estrecho y algo saturado.', hp: 250, lp: 3500, mono: true, drive: 3, ganancia: -2 },
-    telefono: { nombre: 'Llamada de teléfono', desc: 'Voz de teléfono, con grano.', hp: 400, lp: 3200, mono: true, bits: 7 },
-    pared: { nombre: 'En la habitación de al lado', desc: 'Solo llegan los graves, a través de la pared.', lp: 350, mono: true, ganancia: 5 },
-    '8bits': { nombre: 'Consola de 8 bits', desc: 'Áspero, con escalones.', lp: 7000, mono: true, bits: 5 },
+    comprimido: {
+      nombre: 'Vídeo comprimido',
+      desc: 'Como un vídeo resubido: apagado y sin aire. Por debajo de 40 kbps, en mono.',
+      controles: [
+        { clave: 'kbps', nombre: 'Calidad', min: 16, max: 192, paso: 8, defecto: 64, izq: 'peor', der: 'mejor', texto: v => `${v} kbps` },
+      ],
+      params: v => ({ lp: lpDeKbps(v.kbps), mono: v.kbps <= 40, hp: v.kbps <= 32 ? 80 : 0 }),
+    },
+    movil: {
+      nombre: 'Altavoz de móvil',
+      desc: 'Sin graves y chillón.',
+      controles: [
+        { clave: 'tamano', nombre: 'Tamaño del altavoz', min: 8, max: 40, paso: 1, defecto: 16, izq: 'diminuto', der: 'grande', texto: v => `${v} mm` },
+        { clave: 'volumen', nombre: 'Volumen del móvil', min: 20, max: 100, paso: 5, defecto: 60, izq: 'bajo', der: 'a tope', texto: pct },
+      ],
+      params: v => {
+        const drive = 0.5 + 5.5 * fr(v.volumen, 20, 100) ** 1.5;
+        return { hp: geo(1200, 300, fr(v.tamano, 8, 40)), lp: 9000, mono: true, drive, ganancia: -0.6 * drive };
+      },
+    },
+    radio: {
+      nombre: 'Radio AM',
+      desc: 'Estrecho, con estática y algo saturado.',
+      controles: [
+        { clave: 'emisora', nombre: 'Calidad de la emisora', min: 0, max: 100, paso: 5, defecto: 45, izq: 'lejana', der: 'nítida', texto: pct },
+        { clave: 'estatica', nombre: 'Estática', min: 0, max: 100, paso: 5, defecto: 20, izq: 'nada', der: 'mucha', texto: pct },
+        { clave: 'saturacion', nombre: 'Saturación', min: 0, max: 100, paso: 5, defecto: 45, izq: 'limpia', der: 'rota', texto: pct },
+      ],
+      params: v => {
+        const q = v.emisora / 100;
+        const drive = 0.3 + 5.7 * (v.saturacion / 100);
+        return { hp: 350 - 200 * q, lp: geo(2000, 5500, q), mono: true, drive, ganancia: -0.5 * drive, ruido: v.estatica / 100 };
+      },
+    },
+    telefono: {
+      nombre: 'Llamada de teléfono',
+      desc: 'Voz de teléfono, con grano.',
+      controles: [
+        { clave: 'cobertura', nombre: 'Cobertura', min: 1, max: 5, paso: 1, defecto: 3, izq: 'una raya', der: 'llena', texto: v => '▮'.repeat(v) + '▯'.repeat(5 - v) },
+        { clave: 'linea', nombre: 'Ruido de línea', min: 0, max: 100, paso: 5, defecto: 10, izq: 'nada', der: 'mucho', texto: pct },
+      ],
+      params: v => ({ hp: 400, lp: 3200, mono: true, bits: Math.round(4 + (v.cobertura - 1) * 1.5), ruido: v.linea / 100 }),
+    },
+    pared: {
+      nombre: 'En la habitación de al lado',
+      desc: 'Solo llegan los graves, a través de la pared.',
+      controles: [
+        { clave: 'grosor', nombre: 'Grosor de la pared', min: 5, max: 60, paso: 1, defecto: 30, izq: 'fina', der: 'muro', texto: v => `${v} cm` },
+        { clave: 'distancia', nombre: 'Distancia', min: 1, max: 20, paso: 0.5, defecto: 4, izq: 'pegado', der: 'lejos', texto: v => `${String(v).replace('.', ',')} m` },
+        { clave: 'sala', nombre: 'Tamaño de la sala', min: 10, max: 400, paso: 10, defecto: 40, izq: 'cuarto', der: 'nave', texto: v => `${v} m²` },
+      ],
+      params: v => {
+        const g = fr(v.grosor, 5, 60);
+        const d = fr(v.distancia, 1, 20);
+        return {
+          lp: geo(900, 150, g), mono: true, ganancia: 2 + 6 * g + 4 * d,
+          directo: 1 / (1 + (v.distancia - 1) / 5), eco: 0.15 + 0.6 * d,
+          sala: 0.3 + 2.2 * Math.log(v.sala / 10) / Math.log(40),
+        };
+      },
+    },
+    agua: {
+      nombre: 'Bajo el agua',
+      desc: 'Como al meter la cabeza en la piscina.',
+      controles: [
+        { clave: 'profundidad', nombre: 'Profundidad', min: 0.5, max: 10, paso: 0.5, defecto: 2, izq: 'a ras', der: 'al fondo', texto: v => `${String(v).replace('.', ',')} m` },
+        { clave: 'oleaje', nombre: 'Oleaje', min: 0, max: 100, paso: 5, defecto: 40, izq: 'quieta', der: 'movida', texto: pct },
+      ],
+      // El agua apaga en 'base'; ese corte lo hace el filtro de la ola, para que el oleaje lo pueda mover
+      // mucho (de 0,4 a 1,6 veces) sin chocar con la tensión, que baja los otros dos.
+      params: v => {
+        const base = geo(1200, 250, fr(v.profundidad, 0.5, 10));
+        return { lp: base * 1.8, ola: base, mono: true, ganancia: 5, directo: 1, eco: 0.25, sala: 0.6, oleaje: 0.6 * base * (v.oleaje / 100) };
+      },
+    },
+    '8bits': {
+      nombre: 'Consola de 8 bits',
+      desc: 'Áspero, con escalones.',
+      controles: [
+        { clave: 'bits', nombre: 'Bits', min: 3, max: 8, paso: 1, defecto: 5, izq: 'roto', der: 'fino', texto: v => `${v} bits` },
+        { clave: 'brillo', nombre: 'Brillo', min: 0, max: 100, paso: 5, defecto: 50, izq: 'apagado', der: 'chillón', texto: pct },
+      ],
+      params: v => ({ lp: geo(3000, 12000, v.brillo / 100), mono: true, bits: v.bits }),
+    },
   };
-  const CALIDAD_BASE = '64k';
+  const CALIDAD_BASE = 'comprimido';
 
   // Frecuencias de los filtros cuando no deben cortar nada.
   const ABIERTO_HP = 10;
   const abiertoLp = muestreo => Math.min(20000, muestreo / 2);
 
-  function calidad(clave) {
+  // Los controles de una calidad con lo guardado encima de sus valores de serie (lo que no encaja, fuera).
+  function valoresDe(clave, guardados) {
     const c = CALIDADES[clave] || CALIDADES[CALIDAD_BASE];
+    const v = {};
+    for (const k of c.controles) {
+      const g = guardados && guardados[k.clave];
+      v[k.clave] = Number.isFinite(g) ? Math.min(k.max, Math.max(k.min, g)) : k.defecto;
+    }
+    return v;
+  }
+
+  // La cadena de una calidad con sus controles ('guardados': { clave: valor }) y el volumen en baja (dB).
+  function calidad(clave, guardados, volumen = 0) {
+    const c = CALIDADES[clave] || CALIDADES[CALIDAD_BASE];
+    const p = c.params(valoresDe(clave, guardados));
     return {
       nombre: c.nombre,
-      hp: c.hp || 0,
-      lp: c.lp || 0,
-      mono: !!c.mono,
-      bits: c.bits || 0,
-      drive: c.drive || 0,
-      ganancia: c.ganancia || 0,
+      hp: p.hp || 0,
+      lp: p.lp || 0,
+      mono: !!p.mono,
+      bits: p.bits || 0,
+      drive: p.drive || 0,
+      ganancia: (p.ganancia || 0) + volumen,
+      ruido: p.ruido || 0,
+      directo: p.directo ?? 1,
+      eco: p.eco || 0,
+      sala: p.sala || 0,
+      ola: p.ola || 0,
+      oleaje: p.ola ? p.oleaje || 0 : 0,
     };
+  }
+
+  // Ajustes guardados por versiones antiguas: las calidades «128k», «64k» y «32k» son ahora
+  // «Vídeo comprimido» con ese número de kbps.
+  function migrar(ajustes) {
+    const a = { ...ajustes, controles: { ...ajustes.controles } };
+    const viejo = { '128k': 128, '64k': 64, '32k': 32 }[a.calidad];
+    if (viejo) {
+      a.calidad = 'comprimido';
+      a.controles.comprimido = { kbps: viejo, ...a.controles.comprimido };
+    }
+    if (!CALIDADES[a.calidad]) a.calidad = CALIDAD_BASE;
+    return a;
   }
 
   // Curva del WaveShaper: saturación suave (tanh) y escalones de 'bits'. null = pasar el audio tal cual.
@@ -231,7 +358,7 @@
   }
 
   const api = {
-    CALIDADES, CALIDAD_BASE, ABIERTO_HP, abiertoLp, calidad, curvaForma,
+    CALIDADES, CALIDAD_BASE, ABIERTO_HP, abiertoLp, valoresDe, calidad, migrar, curvaForma,
     estadoEn, siguienteFrontera, valorEn, valorEnTramos, tramosAntes, TENSION, tensionDe,
     niveles, crearDetector, idDeUrl, formatoTiempo,
   };

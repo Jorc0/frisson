@@ -6,7 +6,11 @@ body {
   color: #e8e8ec;
   background: #16161c;
 }
+header { display: flex; justify-content: space-between; align-items: start; }
 h1 { font-size: 15px; margin: 0 0 10px; }
+#cerrar { padding: 0 7px; border-color: transparent; background: none; color: #9a9aa6; font-size: 14px; }
+/* Dentro de YouTube (botón de la página): ocupa el marco entero. */
+body.incrustado { width: auto; }
 section { padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid #2c2c36; }
 #estado { margin: 0 0 8px; font-weight: 600; }
 .botones { display: flex; flex-direction: column; gap: 6px; }
@@ -27,6 +31,14 @@ button:disabled { opacity: 0.45; cursor: default; }
 #marca .afinar button { margin-left: 0; padding: 2px 7px; font-variant-numeric: tabular-nums; }
 .destacado { border: 1px solid #5a4a20; background: #221d10; border-radius: 6px; padding: 2px 10px 8px; margin: 6px 0; }
 .beta { font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; color: #16161c; background: #ffcf40; border-radius: 3px; padding: 0 4px; }
+#controles { border: 1px solid #2c2c36; border-radius: 6px; padding: 6px 10px 8px; margin: 6px 0 2px; }
+#controles:empty { display: none; }
+.control { padding: 3px 0; }
+.control .cab { display: flex; justify-content: space-between; }
+.control output { width: auto; color: #ffcf70; font-variant-numeric: tabular-nums; }
+.control input[type="range"] { width: 100%; margin: 2px 0 0; }
+.control .extremos { display: flex; justify-content: space-between; color: #6e6e7a; font-size: 11px; }
+.serie { margin-top: 6px; padding: 2px 8px; font-size: 12px; }
 #permiso { color: #ffcf70; }
 #permiso p { margin: 0 0 8px; }
 #permitir { border-color: #ffcf70; font-weight: 600; }

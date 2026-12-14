@@ -5,7 +5,10 @@
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
-  <h1>Frisson para YouTube</h1>
+  <header>
+    <h1>Frisson para YouTube</h1>
+    <button id="cerrar" type="button" hidden aria-label="Cerrar" title="Cerrar (Esc)">✕</button>
+  </header>
 
   <section id="permiso" hidden>
     <p>Zen no deja a la extensión entrar en YouTube hasta que le des permiso.</p>
@@ -33,6 +36,12 @@
       <select name="calidad" id="calidad"></select>
     </label>
     <p id="desc" class="nota"></p>
+    <div id="controles"></div>
+    <p class="nota">Pulsa <kbd>Q</kbd> en el vídeo para oír la calidad baja mientras mueves los deslizadores.</p>
+    <label class="fila">Volumen en baja
+      <input type="range" name="volumenBaja" min="-12" max="6" step="1">
+      <output id="volumen-txt"></output>
+    </label>
 
     <fieldset>
       <legend>Paso de una calidad a otra</legend>
@@ -66,6 +75,7 @@
     <p class="nota">En esos últimos segundos el sonido se apaga aún más, para que la subida choque más.</p>
     <label><input type="checkbox" name="empezarEnBaja"> Empezar cada vídeo sin marca en calidad baja</label>
     <label><input type="checkbox" name="avisos"> Avisos sobre el vídeo</label>
+    <label><input type="checkbox" name="boton"> Botón redondo en la página de YouTube (abre este panel)</label>
   </form>
 
   <table>

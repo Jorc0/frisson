@@ -57,7 +57,71 @@ test('los bits dejan tantos escalones como tocan', () => {
 });
 
 test('las calidades sin distorsión pasan el audio tal cual', () => {
-  expect(L.curvaForma(L.calidad('64k'))).toBeNull();
+  expect(L.curvaForma(L.calidad('comprimido'))).toBeNull();
+});
+
+// Cada control en su mínimo, su valor de serie y su máximo, combinados.
+function combinaciones(clave) {
+  let todas = [{}];
+  for (const k of L.CALIDADES[clave].controles) {
+    todas = todas.flatMap(v => [k.min, k.defecto, k.max].map(x => ({ ...v, [k.clave]: x })));
+  }
+  return todas;
+}
+
+test('todas las calidades dan una cadena que se puede montar en cualquier posición de sus controles', () => {
+  for (const clave of Object.keys(L.CALIDADES)) {
+    for (const v of combinaciones(clave)) {
+      const c = L.calidad(clave, v);
+      const donde = `${clave} ${JSON.stringify(v)}`;
+      expect(c.lp, donde).toBeGreaterThan(0);
+      if (c.hp) expect(c.lp, donde).toBeGreaterThan(c.hp * 2);
+      // El oleaje no puede bajar a 0 el filtro que mueve.
+      if (c.oleaje) expect(c.oleaje, donde).toBeLessThan(c.ola * 0.7);
+      expect(c.directo, donde).toBeGreaterThan(0);
+      expect(c.eco >= 0 && c.eco <= 1 && c.ruido >= 0 && c.ruido <= 1, donde).toBe(true);
+      if (c.eco) expect(c.sala, donde).toBeGreaterThan(0.1);
+      expect(Math.abs(c.ganancia), donde).toBeLessThan(15);
+      for (const k of L.CALIDADES[clave].controles) expect(typeof k.texto(v[k.clave])).toBe('string');
+    }
+  }
+});
+
+test('la pared: más gruesa deja pasar menos agudos; más lejos, menos directo y más eco', () => {
+  const fina = L.calidad('pared', { grosor: 5 });
+  const muro = L.calidad('pared', { grosor: 60 });
+  expect(muro.lp).toBeLessThan(fina.lp / 4);
+  const cerca = L.calidad('pared', { distancia: 1 });
+  const lejos = L.calidad('pared', { distancia: 20 });
+  expect(lejos.directo).toBeLessThan(cerca.directo);
+  expect(lejos.eco).toBeGreaterThan(cerca.eco);
+  expect(L.calidad('pared', { sala: 400 }).sala).toBeGreaterThan(L.calidad('pared', { sala: 10 }).sala);
+});
+
+test('los kbps siguen la tabla y por debajo de 40 van en mono', () => {
+  expect(L.calidad('comprimido', { kbps: 64 }).lp).toBeCloseTo(8500);
+  expect(L.calidad('comprimido', { kbps: 128 }).lp).toBeCloseTo(15000);
+  expect(L.calidad('comprimido', { kbps: 80 }).lp).toBeGreaterThan(8500);
+  expect(L.calidad('comprimido', { kbps: 80 }).lp).toBeLessThan(12000);
+  expect(L.calidad('comprimido', { kbps: 32 }).mono).toBe(true);
+  expect(L.calidad('comprimido', { kbps: 48 }).mono).toBe(false);
+});
+
+test('lo guardado fuera de rango se recorta y lo que falta va de serie', () => {
+  expect(L.valoresDe('pared', { grosor: 500, distancia: 'x' })).toEqual({ grosor: 60, distancia: 4, sala: 40 });
+  expect(L.valoresDe('nada', null)).toEqual({ kbps: 64 });
+});
+
+test('el volumen en baja se suma a la compensación de la calidad', () => {
+  expect(L.calidad('pared', {}, -6).ganancia).toBeCloseTo(L.calidad('pared', {}).ganancia - 6);
+});
+
+test('los ajustes viejos pasan a «Vídeo comprimido» con sus kbps, sin pisar lo ya movido', () => {
+  expect(L.migrar({ calidad: '32k' })).toEqual({ calidad: 'comprimido', controles: { comprimido: { kbps: 32 } } });
+  expect(L.migrar({ calidad: '128k', controles: { comprimido: { kbps: 96 } } }).controles.comprimido.kbps).toBe(96);
+  expect(L.migrar({ calidad: 'pared', controles: { pared: { grosor: 9 } } }))
+    .toEqual({ calidad: 'pared', controles: { pared: { grosor: 9 } } });
+  expect(L.migrar({ calidad: 'inventada' }).calidad).toBe(L.CALIDAD_BASE);
 });
 
 test('una calidad desconocida cae en la de serie', () => {
