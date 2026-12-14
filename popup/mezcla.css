@@ -112,7 +112,7 @@
   --foco: #4a1430;
   color-scheme: light;
 }
-/* Ejecutivo estoico: negro mate con raya diplomática, marfil y nada de color. */
+/* Ejecutivo: negro mate con raya diplomática, marfil y nada de color. */
 [data-tema='ejecutivo'] {
   --cuerpo: #111112;
   --textura: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.045) 0 1px, transparent 1px 10px);

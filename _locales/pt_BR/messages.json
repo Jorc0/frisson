@@ -684,7 +684,7 @@
     "message": "Mudar o tamanho do painel (clique duplo: tamanho padrão)"
   },
   "nv_0_8_0": {
-    "message": "As configurações abrem numa janelinha ao lado do painel: não cobrem mais os efeitos.\nCom a paleta lá em cima você troca de design (e de cor, no Aparelho) num instante.\nAqui você vê o que cada versão traz, com um aviso discreto quando há novidade.\nNo YouTube, leve o painel para qualquer canto ou para onde quiser, e mude o tamanho.\nTextos mais curtos e fáceis de ler.\nMais fácil de usar com teclado e leitor de tela, e a tecla Q pode ser desativada.\nEfeito novo «Do seu jeito»: você dá forma ao som com quatro controles (graves, brilho, sujeira, tremor).\nOs efeitos soam um pouco mais limpos bem onde cortam: sumiu um pequeno reforço que sobrava.\nDuas cores novas para o Aparelho: Rosa chiclete e Executivo estoico."
+    "message": "As configurações abrem numa janelinha ao lado do painel: não cobrem mais os efeitos.\nCom a paleta lá em cima você troca de design (e de cor, no Aparelho) num instante.\nAqui você vê o que cada versão traz, com um aviso discreto quando há novidade.\nNo YouTube, leve o painel para qualquer canto ou para onde quiser, e mude o tamanho.\nTextos mais curtos e fáceis de ler.\nMais fácil de usar com teclado e leitor de tela, e a tecla Q pode ser desativada.\nEfeito novo «Do seu jeito»: você dá forma ao som com quatro controles (graves, brilho, sujeira, tremor).\nOs efeitos soam um pouco mais limpos bem onde cortam: sumiu um pequeno reforço que sobrava.\nDuas cores novas para o Aparelho: Rosa chiclete e Executivo."
   },
   "nv_0_7_0": {
     "message": "Painel novo, como um aparelho: uma tecla com desenho para cada efeito, botões giratórios para ajustar e uma tela que funciona como interruptor.\nTrês cores: alumínio, grafite e nogueira.\nOutros designs para escolher: Clássico, Curva e Pedal.\nNo YouTube o painel sai do botão redondo e volta para ele. O alfinete o mantém aberto."
@@ -774,6 +774,6 @@
     "message": "Rosa chiclete"
   },
   "p_tema_ejecutivo": {
-    "message": "Executivo estoico"
+    "message": "Executivo"
   }
 }

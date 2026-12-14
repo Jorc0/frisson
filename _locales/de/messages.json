@@ -684,7 +684,7 @@
     "message": "Größe des Panels ändern (Doppelklick: Standardgröße)"
   },
   "nv_0_8_0": {
-    "message": "Die Einstellungen öffnen sich in einem kleinen Fenster neben dem Panel und verdecken die Effekte nicht mehr.\nMit der Palette oben wechselst du schnell das Design (und bei Gerät die Farbe).\nHier siehst du, was jede Version bringt, mit einem dezenten Hinweis, wenn es Neues gibt.\nAuf YouTube kannst du das Panel in jede Ecke oder an jeden Platz schieben und seine Größe ändern.\nKürzere, leichter lesbare Texte.\nEinfacher mit Tastatur und Screenreader zu bedienen, und die Taste Q lässt sich abschalten.\nNeuer Effekt „Dein Klang“: Du formst den Klang mit vier Reglern (Bässe, Helligkeit, Dreck, Zittern).\nDie Effekte klingen genau an ihrer Grenze etwas sauberer: Eine kleine, ungewollte Anhebung ist weg.\nZwei neue Farben für das Gerät: Kaugummirosa und Stoischer Chef."
+    "message": "Die Einstellungen öffnen sich in einem kleinen Fenster neben dem Panel und verdecken die Effekte nicht mehr.\nMit der Palette oben wechselst du schnell das Design (und bei Gerät die Farbe).\nHier siehst du, was jede Version bringt, mit einem dezenten Hinweis, wenn es Neues gibt.\nAuf YouTube kannst du das Panel in jede Ecke oder an jeden Platz schieben und seine Größe ändern.\nKürzere, leichter lesbare Texte.\nEinfacher mit Tastatur und Screenreader zu bedienen, und die Taste Q lässt sich abschalten.\nNeuer Effekt „Dein Klang“: Du formst den Klang mit vier Reglern (Bässe, Helligkeit, Dreck, Zittern).\nDie Effekte klingen genau an ihrer Grenze etwas sauberer: Eine kleine, ungewollte Anhebung ist weg.\nZwei neue Farben für das Gerät: Kaugummirosa und Business."
   },
   "nv_0_7_0": {
     "message": "Neues Panel wie ein kleines Gerät: eine Taste mit Bild für jeden Effekt, Drehknöpfe zum Einstellen und ein Bildschirm, der als Schalter dient.\nDrei Farben dafür: Aluminium, Graphit und Nussbaum.\nWeitere Designs zur Wahl: Klassisch, Kurve und Pedal.\nAuf YouTube wächst das Panel aus dem runden Knopf und kehrt in ihn zurück. Mit der Nadel bleibt es offen."
@@ -774,6 +774,6 @@
     "message": "Kaugummirosa"
   },
   "p_tema_ejecutivo": {
-    "message": "Stoischer Chef"
+    "message": "Business"
   }
 }
