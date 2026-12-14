@@ -409,8 +409,9 @@
       pintarVisor();
       return;
     }
-    // Para empezar en baja, el audio tiene que pasar ya por Frisson. Si no, no se toca hasta la primera Q.
-    if (!grafo && inicioPendiente) {
+    // Para empezar en baja o para dibujar siempre, el audio tiene que pasar ya por Frisson.
+    // Si no, no se toca hasta la primera Q.
+    if (!grafo && (inicioPendiente || (ajustes.visualSiempre && visorPedido() && !video.paused))) {
       enganchar().then(ok => { if (ok) planificar(); });
       return;
     }
@@ -490,7 +491,7 @@
 
   const visorPedido = () => !!ajustes && ajustes.activado && !!ajustes.visual && ajustes.visual !== 'no'
     && (!ajustes.visualSoloMusica || location.hostname === 'music.youtube.com')
-    && (estado === 'baja' || performance.now() < visorHasta);
+    && (ajustes.visualSiempre || estado === 'baja' || performance.now() < visorHasta);
 
   function pintarVisor() {
     if (visorPedido() && grafo && video && !video.paused && !dibujo) dibujo = requestAnimationFrame(cuadro);
@@ -557,7 +558,8 @@
       return `hsla(${tono}, ${12 + 78 * abierto}%, ${58 + 18 * brillo}%, ${(0.38 + 0.4 * abierto + 0.2 * brillo) * alfa})`;
     };
     pincel.shadowBlur = 24 * brillo * r;
-    pincel.globalAlpha = Math.max(0, Math.min(1, (ahora - visorDesde) / VISOR_ENTRA,
+    // Siempre a la vista, sin fundidos; si no, entra con el efecto y sale tras volver a la original.
+    pincel.globalAlpha = ajustes.visualSiempre ? 1 : Math.max(0, Math.min(1, (ahora - visorDesde) / VISOR_ENTRA,
       estado === 'baja' ? 1 : (visorHasta - ahora) / VISOR_SALE));
     pincel.shadowColor = 'rgba(255, 207, 64, 0.9)';
     const estilo = ajustes.visual;

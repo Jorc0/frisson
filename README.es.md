@@ -52,7 +52,7 @@ Cada efecto tiene sus deslizadores, con el nombre de lo que cambiarías en la vi
 ## Más ajustes
 
 - **Transición:** apertura (el sonido se abre en uno o dos segundos), fundido o corte; de una fracción de segundo a varios segundos.
-- **Visualizador sobre el vídeo:** barras, montaña o círculo. Sale con el efecto, en gris; se llena de color cuando se abre el sonido y se va unos segundos después. Si quieres, solo en YouTube Music.
+- **Visualizador sobre el vídeo:** barras, montaña o círculo. Sale con el efecto, en gris; se llena de color cuando se abre el sonido y se va unos segundos después. Si quieres, también sin el efecto (siempre a la vista) y solo en YouTube Music.
 - **Empezar cada vídeo con el efecto**, para que la siguiente canción ya sea «antes».
 - **Seguir con el efecto cuando YouTube pasa solo al siguiente vídeo** (desactivado de serie). Solo cuenta cuando el vídeo se acaba solo; si eliges otro a mano, empieza en calidad original.
 - El volumen del efecto, los avisos sobre el vídeo y el botón redondo de la página se pueden ajustar o quitar.

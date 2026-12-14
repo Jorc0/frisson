@@ -660,7 +660,10 @@
     "message": "Circle"
   },
   "p_visual_nota": {
-    "message": "It appears when you switch to the effect, grey and dull, bursts into colour when the original comes back and fades out a few seconds later. Videos where you never press Q are left untouched."
+    "message": "It appears when you switch to the effect, grey and dull, bursts into colour when the original comes back and fades out a few seconds later. With “Also without the effect” it's on every video, but Frisson then takes over each video's audio and other audio extensions (equalizers, volume boosters) can't use it at the same time."
+  },
+  "p_visual_siempre": {
+    "message": "Also without the effect"
   },
   "p_visual_musica": {
     "message": "Only on YouTube Music"

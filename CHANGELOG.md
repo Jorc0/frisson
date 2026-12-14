@@ -2,8 +2,8 @@
 
 ## 0.6.2
 
-- The visualizer only shows while you use Frisson: it appears with the effect and fades out a few seconds after the original comes back. Videos where you never press Q are left alone (Frisson no longer takes over their audio just to draw).
-- New option: visualizer only on YouTube Music.
+- The visualizer shows while you use Frisson: it appears with the effect and fades out a few seconds after the original comes back. Videos where you never press Q are left alone (Frisson no longer takes over their audio just to draw).
+- New options: visualizer also without the effect (always on, as before), and visualizer only on YouTube Music.
 
 ## 0.6.1
 

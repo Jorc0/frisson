@@ -528,7 +528,10 @@
     "message": "Cerchio"
   },
   "p_visual_nota": {
-    "message": "Compare quando passi all'effetto, grigio e spento; esplode a colori quando torna l'originale e sparisce qualche secondo dopo. I video in cui non premi Q restano intatti."
+    "message": "Compare quando passi all'effetto, grigio e spento; esplode a colori quando torna l'originale e sparisce qualche secondo dopo. Con «Anche senza l'effetto» è su tutti i video, ma allora Frisson prende l'audio di ognuno e le altre estensioni audio (equalizzatori, amplificatori di volume) non possono usarlo contemporaneamente."
+  },
+  "p_visual_siempre": {
+    "message": "Anche senza l'effetto"
   },
   "p_visual_musica": {
     "message": "Solo su YouTube Music"

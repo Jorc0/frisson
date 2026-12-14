@@ -528,7 +528,10 @@
     "message": "Círculo"
   },
   "p_visual_nota": {
-    "message": "Aparece quando você passa para o efeito, cinza e apagado; explode em cores quando o original volta e some alguns segundos depois. Nos vídeos em que você não aperta Q, nada é alterado."
+    "message": "Aparece quando você passa para o efeito, cinza e apagado; explode em cores quando o original volta e some alguns segundos depois. Com “Também sem o efeito” fica em todos os vídeos, mas aí o Frisson assume o áudio de cada um e outras extensões de áudio (equalizadores, amplificadores de volume) não conseguem usá-lo ao mesmo tempo."
+  },
+  "p_visual_siempre": {
+    "message": "Também sem o efeito"
   },
   "p_visual_musica": {
     "message": "Só no YouTube Music"
