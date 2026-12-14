@@ -84,3 +84,94 @@ test('escribe los tiempos como en el reproductor, con décimas', () => {
   expect(L.formatoTiempo(59.96)).toBe('1:00.0');
   expect(L.formatoTiempo(3723.4)).toBe('1:02:03.4');
 });
+
+test('las rampas seguidas dan su valor en cada trozo y se quedan quietas entre medias', () => {
+  const tramos = [
+    { t0: 0, t1: 0, v0: 5, v1: 5 },
+    { t0: 1, t1: 2, v0: 5, v1: 1 },
+    { t0: 3, t1: 4, v0: 1, v1: 3 },
+  ];
+  expect(L.valorEnTramos(tramos, 0.5)).toBe(5);
+  expect(L.valorEnTramos(tramos, 1.5)).toBeCloseTo(3);
+  expect(L.valorEnTramos(tramos, 2.5)).toBe(1);
+  expect(L.valorEnTramos(tramos, 9)).toBe(3);
+});
+
+test('lo programado antes de un cambio nuevo se conserva recortado; lo de después se descarta', () => {
+  // La tensión va de 10 a 20 s; un cambio a los 20 la respeta entera desde el instante actual.
+  const tension = { t0: 10, t1: 20, v0: 8000, v1: 2000, exp: true };
+  const quedan = L.tramosAntes([tension], 15, 20);
+  expect(quedan).toHaveLength(1);
+  expect(quedan[0].t0).toBe(15);
+  expect(quedan[0].v0).toBeCloseTo(4000);
+  expect(quedan[0].v1).toBe(2000);
+  // Un cambio a los 18 la corta ahí, en el valor que lleva a los 18.
+  const cortada = L.tramosAntes([tension], 15, 18);
+  expect(cortada[0].t1).toBe(18);
+  expect(cortada[0].v1).toBeCloseTo(L.valorEn(tension, 18));
+  // Un cambio ya mismo lo descarta todo.
+  expect(L.tramosAntes([tension], 15, 15)).toEqual([]);
+  expect(L.tramosAntes([{ t0: 1, t1: 2, v0: 0, v1: 1 }], 5, 9)).toEqual([]);
+});
+
+test('la tensión no dura más que el tramo en baja', () => {
+  expect(L.tensionDe(8, 0)).toBe(8);
+  expect(L.tensionDe(8, 5)).toBe(5);
+  expect(L.tensionDe(0, 30)).toBe(0);
+});
+
+test('los niveles separan los graves del resto', () => {
+  const espectro = new Float32Array(512).fill(-Infinity);
+  espectro[0] = 0; // la continua no cuenta
+  espectro[2] = -10; // 94 Hz con bandas de 47 Hz
+  espectro[100] = -10;
+  const n = L.niveles(espectro, 46.875);
+  expect(n.graves).toBeCloseTo(-10);
+  expect(n.total).toBeCloseTo(-10 + 10 * Math.log10(2));
+  expect(L.niveles(new Float32Array(512).fill(-Infinity), 46.875).total).toBe(-Infinity);
+});
+
+// Una canción de mentira a 50 análisis por segundo: tramos de [hasta, graves, total] en dB.
+function escuchar(tramos, detector = L.crearDetector()) {
+  const eventos = [];
+  for (let t = 0; t < tramos[tramos.length - 1][0]; t += 0.02) {
+    const [, graves, total] = tramos.find(([hasta]) => t < hasta);
+    const ev = detector.paso(t, graves, total);
+    if (ev) eventos.push({ ...ev, alAvisar: t });
+  }
+  return eventos;
+}
+
+test('una intro sin bajo es calma y el primer drop se encuentra en su sitio', () => {
+  const ev = escuchar([[6, -45, -20], [16, -12, -10], [24, -38, -18], [32, -12, -10]]);
+  expect(ev.map(e => e.tipo)).toEqual(['calma', 'drop', 'calma', 'drop']);
+  expect(ev[0].t).toBeCloseTo(0, 1);
+  expect(ev[0].alAvisar).toBeGreaterThanOrEqual(2.5);
+  expect(ev[1].t).toBeCloseTo(6, 1);
+  expect(ev[1].alAvisar - ev[1].t).toBeLessThan(0.07); // se sabe enseguida: cabe en el retraso del audio
+  expect(ev[2].t).toBeCloseTo(16, 1);
+  expect(ev[3].t).toBeCloseTo(24, 1);
+});
+
+test('una canción con bajo todo el rato no hace nada', () => {
+  const ev = escuchar([[10, -12, -10], [20, -14, -11], [30, -11, -9], [40, -13, -10]]);
+  expect(ev).toEqual([]);
+});
+
+test('un hueco corto en los graves no es una calma', () => {
+  expect(escuchar([[10, -12, -10], [11.5, -40, -18], [20, -12, -10]])).toEqual([]);
+});
+
+test('el silencio no cuenta como calma', () => {
+  expect(escuchar([[10, -12, -10], [20, -200, -200], [30, -12, -10]])).toEqual([]);
+});
+
+test('tras pausar o saltar se olvida la historia pero sigue en calma', () => {
+  const d = L.crearDetector();
+  escuchar([[6, -45, -20]], d);
+  expect(d.fase).toBe('calma');
+  d.reiniciar();
+  expect(d.fase).toBe('calma');
+  d.reiniciar(true);
+  expect(d.fase).toBe('alto');
+});

@@ -31,7 +31,7 @@
     enviar();
   });
 
-  // Órdenes del panel ('estado', 'cambiar', 'marcar'): la página responde con cómo queda.
+  // Órdenes del panel ('estado', 'cambiar', 'marcar', 'probar', 'mover' con 'd' en s): la página responde con cómo queda.
   let n = 0;
   const pendientes = new Map();
   document.addEventListener('yfr:respuesta', e => {
@@ -44,12 +44,13 @@
   });
 
   chrome.runtime.onMessage.addListener(msg => {
-    if (!msg || !['estado', 'cambiar', 'marcar'].includes(msg.tipo)) return;
+    if (!msg || !['estado', 'cambiar', 'marcar', 'probar', 'mover'].includes(msg.tipo)) return;
+    if (msg.tipo === 'mover' && !Number.isFinite(msg.d)) return;
     const id = ++n;
     return new Promise(resolver => {
       pendientes.set(id, resolver);
       setTimeout(() => { if (pendientes.delete(id)) resolver(null); }, 2000);
-      document.dispatchEvent(new CustomEvent('yfr:orden', { detail: JSON.stringify({ tipo: msg.tipo, n: id }) }));
+      document.dispatchEvent(new CustomEvent('yfr:orden', { detail: JSON.stringify({ tipo: msg.tipo, d: msg.d, n: id }) }));
     });
   });
 })();

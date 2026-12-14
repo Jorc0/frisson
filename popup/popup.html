@@ -18,11 +18,16 @@
       <button id="cambiar" disabled>Cambiar calidad <kbd>Q</kbd></button>
       <button id="marcar" disabled>Marcar la subida aquí <kbd>Mayús</kbd>+<kbd>Q</kbd></button>
     </div>
-    <p id="marca" class="nota"></p>
+    <div id="marca" class="nota"></div>
   </section>
 
   <form id="ajustes">
     <label><input type="checkbox" name="activado"> Activada</label>
+
+    <div class="destacado">
+      <label><input type="checkbox" name="automatico"> Automático: encuentra los drops solo <span class="beta">beta</span></label>
+      <p class="nota">En vídeos de música escucha la canción: cuando se calma, la apaga poco a poco, y en el drop la abre de golpe. El primer drop que encuentra se queda marcado. El sonido va 0,09 s por detrás de la imagen mientras está activado.</p>
+    </div>
 
     <label class="fila">Calidad baja
       <select name="calidad" id="calidad"></select>
@@ -50,13 +55,22 @@
         <option value="60">1 min antes</option>
       </select>
     </label>
+    <label class="fila">Tensión antes de la subida
+      <select name="tension">
+        <option value="0">ninguna</option>
+        <option value="4">4 s</option>
+        <option value="8">8 s</option>
+        <option value="15">15 s</option>
+      </select>
+    </label>
+    <p class="nota">En esos últimos segundos el sonido se apaga aún más, para que la subida choque más.</p>
     <label><input type="checkbox" name="empezarEnBaja"> Empezar cada vídeo sin marca en calidad baja</label>
     <label><input type="checkbox" name="avisos"> Avisos sobre el vídeo</label>
   </form>
 
   <table>
     <tr><td><kbd>Q</kbd></td><td>Pasar a baja / a alta</td></tr>
-    <tr><td><kbd>Mayús</kbd>+<kbd>Q</kbd></td><td>Marcar la subida en este segundo: al volver a ver el vídeo, irá en baja hasta aquí y subirá sola</td></tr>
+    <tr><td><kbd>Mayús</kbd>+<kbd>Q</kbd></td><td>Marcar la subida en este segundo: al volver a ver el vídeo, irá en baja hasta aquí y subirá sola. Sale una ★ en la barra.</td></tr>
   </table>
   <script src="../src/logica.js"></script>
   <script src="../src/ajustes.js"></script>

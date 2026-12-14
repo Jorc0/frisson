@@ -23,6 +23,10 @@ button {
 button:hover:not(:disabled) { background: #2e2e38; }
 button:disabled { opacity: 0.45; cursor: default; }
 #marca button { padding: 1px 8px; margin-left: 4px; }
+#marca .afinar { display: flex; gap: 4px; margin-top: 6px; }
+#marca .afinar button { margin-left: 0; padding: 2px 7px; font-variant-numeric: tabular-nums; }
+.destacado { border: 1px solid #5a4a20; background: #221d10; border-radius: 6px; padding: 2px 10px 8px; margin: 6px 0; }
+.beta { font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; color: #16161c; background: #ffcf40; border-radius: 3px; padding: 0 4px; }
 #permiso { color: #ffcf70; }
 #permiso p { margin: 0 0 8px; }
 #permitir { border-color: #ffcf70; font-weight: 600; }
