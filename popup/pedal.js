@@ -10,7 +10,7 @@ function pintarLetrero(clave) {
 
 const trasera = document.getElementById('trasera');
 trasera.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>';
-document.getElementById('cerrar').innerHTML = icono('cerrar', 18);
+document.getElementById('cerrar').replaceChildren(icono('cerrar', 18));
 trasera.addEventListener('click', () => {
   const abierta = trasera.getAttribute('aria-expanded') !== 'true';
   trasera.setAttribute('aria-expanded', String(abierta));
@@ -36,7 +36,7 @@ arrancar({
         const radio = Object.assign(document.createElement('input'), { type: 'radio', name: 'calidad', value: clave });
         radio.setAttribute('aria-label', L.nombreDe(clave));
         etiqueta.append(radio);
-        etiqueta.insertAdjacentHTML('beforeend', `${icono(clave)}<span class="led-tecla"></span>`);
+        etiqueta.append(icono(clave), ledTecla());
         // Al pasar por encima, el letrero dice qué tecla es (los dibujos solos no bastan).
         etiqueta.addEventListener('pointerenter', () => pintarLetrero(clave));
         etiqueta.addEventListener('pointerleave', () => pintarLetrero(elegida()));

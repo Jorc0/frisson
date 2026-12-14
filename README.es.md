@@ -12,7 +12,7 @@
 
 [![Licencia: GPL-3.0](https://img.shields.io/badge/licencia-GPL--3.0-ffcf40?labelColor=0e0d0c)](LICENSE)
 [![Versión](https://img.shields.io/github/v/release/Jorc0/frisson?label=versi%C3%B3n&color=ffcf40&labelColor=0e0d0c)](https://github.com/Jorc0/frisson/releases/latest)
-[![Firefox 128+](https://img.shields.io/badge/Firefox-128%2B-ece5d8?labelColor=0e0d0c)](#instalar)
+[![Firefox 140+](https://img.shields.io/badge/Firefox-140%2B-ece5d8?labelColor=0e0d0c)](#instalar)
 [![Chrome Web Store](https://img.shields.io/chrome-web-store/v/pgjnffjmejdnnkjgbpmlblbfhjnigajd?label=Chrome%20Web%20Store&color=ece5d8&labelColor=0e0d0c)](https://chromewebstore.google.com/detail/frisson/pgjnffjmejdnnkjgbpmlblbfhjnigajd)
 [![11 idiomas](https://img.shields.io/badge/idiomas-11-8fa3b8?labelColor=0e0d0c)](_locales)
 

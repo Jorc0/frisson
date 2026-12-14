@@ -7,7 +7,7 @@ const btnCambiar = document.getElementById('cambiar');
 const btnEfecto = document.getElementById('s-efecto');
 const btnOriginal = document.getElementById('s-original');
 
-document.getElementById('cerrar').innerHTML = icono('cerrar', 18);
+document.getElementById('cerrar').replaceChildren(icono('cerrar', 18));
 
 // El letrero de debajo de las teclas: el nombre del elegido (o del que tiene el ratón encima), con su sonido.
 const txtElegido = document.getElementById('elegido');
@@ -174,7 +174,7 @@ arrancar({
         const radio = Object.assign(document.createElement('input'), { type: 'radio', name: 'calidad', value: clave });
         radio.setAttribute('aria-label', L.nombreDe(clave));
         etiqueta.append(radio);
-        etiqueta.insertAdjacentHTML('beforeend', `${icono(clave)}<span class="led-tecla"></span>`);
+        etiqueta.append(icono(clave), ledTecla());
         // Al pasar por encima, el letrero dice qué tecla es, y cómo suena.
         etiqueta.addEventListener('pointerenter', () => letrero(clave));
         etiqueta.addEventListener('pointerleave', () => letrero(elegida()));

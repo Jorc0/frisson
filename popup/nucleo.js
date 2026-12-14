@@ -76,9 +76,12 @@ function nuevoNombre(texto, efecto) {
   return caja;
 }
 
-// Un dibujo de iconos.js.
-const icono = (nombre, tam = 22) =>
-  `<svg viewBox="0 0 24 24" width="${tam}" height="${tam}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONOS[nombre]}</svg>`;
+// Un dibujo de iconos.js, ya como elemento (sin meter HTML en la página).
+const icono = (nombre, tam = 22) => document.importNode(new DOMParser().parseFromString(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${tam}" height="${tam}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONOS[nombre]}</svg>`,
+  'image/svg+xml',
+).documentElement, true);
+const ledTecla = () => Object.assign(document.createElement('span'), { className: 'led-tecla' });
 
 // Una perilla encima de un deslizador: la gira el ratón (arrastrando arriba o abajo, o con la rueda) y el teclado
 // sigue yendo al deslizador, que se queda debajo, invisible pero enfocable.

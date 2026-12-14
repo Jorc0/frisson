@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Needs Firefox 140 or later (it was 128). Firefox 140 is the first that reads the line where Frisson declares it collects no data.
+
 ## 0.7.0
 
 - New panel, like a small device: a key with a drawing for each effect, knobs for its controls, and a screen that is itself the switch button. On the screen, a line shows which part of the sound the effect lets through (bass to treble), and the hair stands up when the original comes back.

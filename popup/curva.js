@@ -92,7 +92,9 @@ function cerrarCapas() {
 const rejilla = svgCurva.querySelector('.rejilla');
 for (const hz of [63, 125, 250, 500, 1000, 2000, 4000, 8000, 16000]) {
   const x = (Math.log(hz / 20) / Math.log(1000)) * ANCHO;
-  rejilla.insertAdjacentHTML('beforeend', `<line x1="${x}" x2="${x}" y1="0" y2="${ALTO}"/>`);
+  const linea = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+  for (const [k, v] of Object.entries({ x1: x, x2: x, y1: 0, y2: ALTO })) linea.setAttribute(k, v);
+  rejilla.append(linea);
 }
 svgCurva.querySelector('.llano').setAttribute('d', `M0 ${(DB_MAX / (DB_MAX - DB_MIN)) * ALTO}H${ANCHO}`);
 for (const [id, cual] of [['s-efecto', 'efecto'], ['s-original', 'original']]) {

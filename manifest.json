@@ -17,9 +17,10 @@
   "browser_specific_settings": {
     "gecko": {
       "id": "youtube-frisson@jorc0",
-      "strict_min_version": "128.0",
+      "strict_min_version": "140.0",
       "data_collection_permissions": { "required": ["none"] }
-    }
+    },
+    "gecko_android": { "strict_min_version": "142.0" }
   },
   "background": { "service_worker": "src/fondo.js", "scripts": ["src/fondo.js"] },
   "action": {
