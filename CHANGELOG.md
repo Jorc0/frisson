@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.7.1
 
 - Needs Firefox 140 or later (it was 128). Firefox 140 is the first that reads the line where Frisson declares it collects no data.
 
