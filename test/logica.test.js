@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Jorc0
 const { test, expect } = require('bun:test');
 const L = require('../src/logica.js');
 
@@ -103,7 +105,41 @@ test('lo de las subidas marcadas y el automático se tira al migrar', () => {
 });
 
 test('cada efecto está en un grupo del menú', () => {
-  for (const [clave, c] of Object.entries(L.CALIDADES)) expect(L.GRUPOS[c.grupo], clave).toBeString();
+  for (const [clave, c] of Object.entries(L.CALIDADES)) expect(L.GRUPOS, clave).toContain(c.grupo);
+});
+
+// Cada idioma tiene todas las claves del inglés (el de serie), ninguna de más, y con los mismos huecos.
+const fs = require('node:fs');
+const path = require('node:path');
+const LOCALES = path.join(__dirname, '..', '_locales');
+const leerIdioma = l => JSON.parse(fs.readFileSync(path.join(LOCALES, l, 'messages.json'), 'utf8'));
+const huecos = s => [...s.matchAll(/\{\w+\}/g)].map(m => m[0]).sort();
+// La década puede decirse con el año entero o con sus dos cifras (the 1950s, años 50).
+const HUECOS_A_ELEGIR = { u_decada: ['{aaaa}', '{dd}'] };
+
+test('el inglés tiene todos los textos de los efectos, avisos y unidades', () => {
+  const en = leerIdioma('en');
+  for (const k of L.clavesTexto()) expect(en[k] && en[k].message, k).toBeTruthy();
+});
+
+test('cada idioma tiene las mismas claves y huecos que el inglés', () => {
+  const en = leerIdioma('en');
+  const idiomas = fs.readdirSync(LOCALES).filter(l => l !== 'en');
+  expect(idiomas).toContain('es');
+  for (const l of idiomas) {
+    const d = leerIdioma(l);
+    expect(Object.keys(d).sort(), l).toEqual(Object.keys(en).sort());
+    for (const [k, v] of Object.entries(en)) {
+      expect(d[k].message.trim().length, `${l} ${k}`).toBeGreaterThan(0);
+      const h = huecos(d[k].message);
+      if (HUECOS_A_ELEGIR[k]) expect(h.length > 0 && h.every(x => HUECOS_A_ELEGIR[k].includes(x)), `${l} ${k}`).toBe(true);
+      else expect(h, `${l} ${k}`).toEqual(huecos(v.message));
+      // chrome.i18n se come los $ sueltos (son sus marcadores).
+      expect(d[k].message.includes('$'), `${l} ${k}`).toBe(false);
+    }
+  }
+  expect(leerIdioma('en').n_desc.message.length).toBeLessThanOrEqual(132);
+  for (const l of idiomas) expect(leerIdioma(l).n_desc.message.length, l).toBeLessThanOrEqual(132);
 });
 
 test('el vinilo: más desgaste, más crujidos; más viejo, banda más estrecha; ondulado, tiembla', () => {
@@ -140,7 +176,17 @@ test('las barras del visualizador cubren de los graves a los agudos sin huecos n
 });
 
 test('una calidad desconocida cae en la de serie', () => {
-  expect(L.calidad('nada').nombre).toBe(L.CALIDADES[L.CALIDAD_BASE].nombre);
+  expect(L.calidad('nada').nombre).toBe(L.nombreDe(L.CALIDAD_BASE));
+});
+
+test('con los textos en español, las unidades y las décadas salen en español', () => {
+  const es = Object.fromEntries(Object.entries(leerIdioma('es')).map(([k, v]) => [k, v.message]));
+  L.usarTextos(es, 'es');
+  const epoca = L.CALIDADES.vinilo.controles.find(k => k.clave === 'epoca');
+  expect(epoca.texto(1955)).toBe('años 50');
+  expect(L.unidad('m')(2.5)).toBe('2,5 m');
+  expect(L.t('a_efecto', { nombre: L.nombreDe('agua') })).toBe('▼ Bajo el agua');
+  expect(L.calidad('pared').nombre).toBe('En la habitación de al lado');
 });
 
 test('el filtro abierto no pasa de la mitad del muestreo', () => {

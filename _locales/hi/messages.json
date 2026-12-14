@@ -1,0 +1,548 @@
+{
+  "n_nombre": {
+    "message": "Frisson"
+  },
+  "n_desc": {
+    "message": "Q दबाएँ और YouTube की आवाज़ ख़राब (पुराना रिकॉर्ड, बगल का कमरा…) से बिना रुके ओरिजिनल क्वालिटी में आ जाती है। रोंगटे खड़े कर देगी।"
+  },
+  "a_original": {
+    "message": "▲ ओरिजिनल क्वालिटी"
+  },
+  "a_efecto": {
+    "message": "▼ {nombre}"
+  },
+  "a_otra": {
+    "message": "इस वीडियो का ऑडियो पहले से कोई और एक्सटेंशन इस्तेमाल कर रहा है (इक्वलाइज़र या वॉल्यूम बूस्टर?)"
+  },
+  "a_sinVideo": {
+    "message": "इस पेज पर कोई वीडियो नहीं है"
+  },
+  "a_ajeno": {
+    "message": "इस वीडियो के ऑडियो को छुआ नहीं जा सकता (यह किसी दूसरी साइट से आता है)"
+  },
+  "a_clic": {
+    "message": "वीडियो पर क्लिक करें और फिर से Q दबाएँ"
+  },
+  "g_aparatos": {
+    "message": "किसी डिवाइस से"
+  },
+  "g_lejos": {
+    "message": "दूर से या किसी चीज़ के पार"
+  },
+  "g_viejos": {
+    "message": "किसी और ज़माने से"
+  },
+  "u_kbps": {
+    "message": "{v} kbps"
+  },
+  "u_mm": {
+    "message": "{v} mm"
+  },
+  "u_cm": {
+    "message": "{v} cm"
+  },
+  "u_m": {
+    "message": "{v} m"
+  },
+  "u_m2": {
+    "message": "{v} m²"
+  },
+  "u_s": {
+    "message": "{v} s"
+  },
+  "u_bits": {
+    "message": "{v} बिट"
+  },
+  "u_db": {
+    "message": "{v} dB"
+  },
+  "u_decada": {
+    "message": "{dd} का दशक"
+  },
+  "e_comprimido": {
+    "message": "कंप्रेस्ड वीडियो"
+  },
+  "e_comprimido_d": {
+    "message": "बार-बार री-अपलोड हुए वीडियो जैसा: दबा हुआ और बेजान। 40 kbps से कम, मोनो में।"
+  },
+  "c_comprimido_kbps": {
+    "message": "क्वालिटी"
+  },
+  "c_comprimido_kbps_a": {
+    "message": "ख़राब"
+  },
+  "c_comprimido_kbps_b": {
+    "message": "बेहतर"
+  },
+  "e_movil": {
+    "message": "फ़ोन का स्पीकर"
+  },
+  "e_movil_d": {
+    "message": "बेस ग़ायब, बस चीं-चीं।"
+  },
+  "c_movil_tamano": {
+    "message": "स्पीकर का साइज़"
+  },
+  "c_movil_tamano_a": {
+    "message": "छोटा-सा"
+  },
+  "c_movil_tamano_b": {
+    "message": "बड़ा"
+  },
+  "c_movil_volumen": {
+    "message": "फ़ोन का वॉल्यूम"
+  },
+  "c_movil_volumen_a": {
+    "message": "धीमा"
+  },
+  "c_movil_volumen_b": {
+    "message": "फ़ुल"
+  },
+  "e_telefono": {
+    "message": "फ़ोन कॉल"
+  },
+  "e_telefono_d": {
+    "message": "फ़ोन लाइन वाली आवाज़, खरखराहट के साथ।"
+  },
+  "c_telefono_cobertura": {
+    "message": "सिग्नल"
+  },
+  "c_telefono_cobertura_a": {
+    "message": "एक डंडी"
+  },
+  "c_telefono_cobertura_b": {
+    "message": "फ़ुल"
+  },
+  "c_telefono_linea": {
+    "message": "लाइन का शोर"
+  },
+  "c_telefono_linea_a": {
+    "message": "बिल्कुल नहीं"
+  },
+  "c_telefono_linea_b": {
+    "message": "बहुत"
+  },
+  "e_walkie": {
+    "message": "वॉकी-टॉकी"
+  },
+  "e_walkie_d": {
+    "message": "पतली, टूटी-फूटी और रेडियो की सरसराहट से भरी।"
+  },
+  "c_walkie_alcance": {
+    "message": "रेंज"
+  },
+  "c_walkie_alcance_a": {
+    "message": "आख़िरी छोर पर"
+  },
+  "c_walkie_alcance_b": {
+    "message": "बिल्कुल पास"
+  },
+  "c_walkie_interferencias": {
+    "message": "इंटरफ़ेरेंस"
+  },
+  "c_walkie_interferencias_a": {
+    "message": "नहीं"
+  },
+  "c_walkie_interferencias_b": {
+    "message": "बहुत ज़्यादा"
+  },
+  "e_radio": {
+    "message": "AM रेडियो"
+  },
+  "e_radio_d": {
+    "message": "पतली, खरखराती और थोड़ी फटी हुई।"
+  },
+  "c_radio_emisora": {
+    "message": "स्टेशन की क्वालिटी"
+  },
+  "c_radio_emisora_a": {
+    "message": "दूर का"
+  },
+  "c_radio_emisora_b": {
+    "message": "एकदम साफ़"
+  },
+  "c_radio_estatica": {
+    "message": "खरखराहट"
+  },
+  "c_radio_estatica_a": {
+    "message": "नहीं"
+  },
+  "c_radio_estatica_b": {
+    "message": "बहुत"
+  },
+  "c_radio_saturacion": {
+    "message": "फटी आवाज़"
+  },
+  "c_radio_saturacion_a": {
+    "message": "साफ़"
+  },
+  "c_radio_saturacion_b": {
+    "message": "फटी हुई"
+  },
+  "e_megafonia": {
+    "message": "स्टेशन का अनाउंसमेंट"
+  },
+  "e_megafonia_d": {
+    "message": "टीन जैसा भोंपू, जिसकी आवाज़ पूरे प्लेटफ़ॉर्म पर गूँजती है।"
+  },
+  "c_megafonia_bocina": {
+    "message": "भोंपू"
+  },
+  "c_megafonia_bocina_a": {
+    "message": "सस्ता"
+  },
+  "c_megafonia_bocina_b": {
+    "message": "अच्छा"
+  },
+  "c_megafonia_recinto": {
+    "message": "जगह"
+  },
+  "c_megafonia_recinto_a": {
+    "message": "प्लेटफ़ॉर्म"
+  },
+  "c_megafonia_recinto_b": {
+    "message": "बड़ा जंक्शन"
+  },
+  "e_pared": {
+    "message": "बगल के कमरे में"
+  },
+  "e_pared_d": {
+    "message": "दीवार के पार सिर्फ़ बेस पहुँचता है।"
+  },
+  "c_pared_grosor": {
+    "message": "दीवार की मोटाई"
+  },
+  "c_pared_grosor_a": {
+    "message": "पतली"
+  },
+  "c_pared_grosor_b": {
+    "message": "मोटी"
+  },
+  "c_pared_distancia": {
+    "message": "दूरी"
+  },
+  "c_pared_distancia_a": {
+    "message": "सटकर"
+  },
+  "c_pared_distancia_b": {
+    "message": "दूर"
+  },
+  "c_pared_sala": {
+    "message": "कमरे का साइज़"
+  },
+  "c_pared_sala_a": {
+    "message": "छोटा कमरा"
+  },
+  "c_pared_sala_b": {
+    "message": "गोदाम"
+  },
+  "e_auriculares": {
+    "message": "किसी और के हेडफ़ोन"
+  },
+  "e_auriculares_d": {
+    "message": "बगल वाले के हेडफ़ोन से रिसती टस्स-टस्स।"
+  },
+  "c_auriculares_cascos": {
+    "message": "हेडफ़ोन"
+  },
+  "c_auriculares_cascos_a": {
+    "message": "बंद"
+  },
+  "c_auriculares_cascos_b": {
+    "message": "खुले"
+  },
+  "c_auriculares_distancia": {
+    "message": "दूरी"
+  },
+  "c_auriculares_distancia_a": {
+    "message": "ठीक बगल में"
+  },
+  "c_auriculares_distancia_b": {
+    "message": "डिब्बे का दूसरा छोर"
+  },
+  "e_coche": {
+    "message": "फ़ुल बेस वाली कार"
+  },
+  "e_coche_d": {
+    "message": "फ़ुटपाथ से: बस किक ड्रम और खड़खड़ाते दरवाज़े।"
+  },
+  "c_coche_bajo": {
+    "message": "बेस"
+  },
+  "c_coche_bajo_a": {
+    "message": "नॉर्मल"
+  },
+  "c_coche_bajo_b": {
+    "message": "सबवूफ़र"
+  },
+  "c_coche_ventanillas": {
+    "message": "खिड़कियाँ"
+  },
+  "c_coche_ventanillas_a": {
+    "message": "बंद"
+  },
+  "c_coche_ventanillas_b": {
+    "message": "खुली"
+  },
+  "c_coche_chapa": {
+    "message": "खड़खड़"
+  },
+  "c_coche_chapa_a": {
+    "message": "नहीं"
+  },
+  "c_coche_chapa_b": {
+    "message": "सब हिल रहा"
+  },
+  "e_estadio": {
+    "message": "बाहर से कॉन्सर्ट"
+  },
+  "e_estadio_d": {
+    "message": "दीवारों के उस पार गरजता स्टेडियम।"
+  },
+  "c_estadio_distancia": {
+    "message": "दूरी"
+  },
+  "c_estadio_distancia_a": {
+    "message": "गेट पर"
+  },
+  "c_estadio_distancia_b": {
+    "message": "पार्किंग में"
+  },
+  "c_estadio_gradas": {
+    "message": "स्टैंड की गूँज"
+  },
+  "c_estadio_gradas_a": {
+    "message": "थोड़ी"
+  },
+  "c_estadio_gradas_b": {
+    "message": "बहुत"
+  },
+  "e_cueva": {
+    "message": "गुफा या गिरजाघर"
+  },
+  "e_cueva_d": {
+    "message": "सब कुछ टकराकर लौटता है: लंबी गूँज जो आपको घेर लेती है।"
+  },
+  "c_cueva_sala": {
+    "message": "गूँज"
+  },
+  "c_cueva_sala_a": {
+    "message": "चैपल"
+  },
+  "c_cueva_sala_b": {
+    "message": "गिरजाघर"
+  },
+  "c_cueva_distancia": {
+    "message": "आप कहाँ खड़े हैं"
+  },
+  "c_cueva_distancia_a": {
+    "message": "आगे"
+  },
+  "c_cueva_distancia_b": {
+    "message": "सबसे पीछे"
+  },
+  "e_agua": {
+    "message": "पानी के अंदर"
+  },
+  "e_agua_d": {
+    "message": "जैसे स्विमिंग पूल में सिर डुबो दिया हो।"
+  },
+  "c_agua_profundidad": {
+    "message": "गहराई"
+  },
+  "c_agua_profundidad_a": {
+    "message": "ज़रा-सा नीचे"
+  },
+  "c_agua_profundidad_b": {
+    "message": "तल पर"
+  },
+  "c_agua_oleaje": {
+    "message": "लहरें"
+  },
+  "c_agua_oleaje_a": {
+    "message": "शांत"
+  },
+  "c_agua_oleaje_b": {
+    "message": "उछलती"
+  },
+  "e_vinilo": {
+    "message": "पुराना विनाइल रिकॉर्ड"
+  },
+  "e_vinilo_d": {
+    "message": "चटर-पटर, मुड़ा हुआ रिकॉर्ड और पुराने ज़माने की पतली आवाज़।"
+  },
+  "c_vinilo_epoca": {
+    "message": "ज़माना"
+  },
+  "c_vinilo_epoca_a": {
+    "message": "ग्रामोफ़ोन"
+  },
+  "c_vinilo_epoca_b": {
+    "message": "टर्नटेबल"
+  },
+  "c_vinilo_desgaste": {
+    "message": "घिसाव"
+  },
+  "c_vinilo_desgaste_a": {
+    "message": "नया"
+  },
+  "c_vinilo_desgaste_b": {
+    "message": "खरोंचों भरा"
+  },
+  "c_vinilo_alabeo": {
+    "message": "टेढ़ा रिकॉर्ड"
+  },
+  "c_vinilo_alabeo_a": {
+    "message": "सीधा"
+  },
+  "c_vinilo_alabeo_b": {
+    "message": "लहर जैसा"
+  },
+  "e_casete": {
+    "message": "घिसी हुई कैसेट"
+  },
+  "e_casete_d": {
+    "message": "सरसराहट, ग़ायब होती ऊँची आवाज़ें और डगमगाता टेप।"
+  },
+  "c_casete_desgaste": {
+    "message": "घिसाव"
+  },
+  "c_casete_desgaste_a": {
+    "message": "नई"
+  },
+  "c_casete_desgaste_b": {
+    "message": "घिस चुकी"
+  },
+  "c_casete_temblor": {
+    "message": "खिंचा हुआ टेप"
+  },
+  "c_casete_temblor_a": {
+    "message": "कसा हुआ"
+  },
+  "c_casete_temblor_b": {
+    "message": "बहुत खिंचा"
+  },
+  "e_8bits": {
+    "message": "8-बिट कंसोल"
+  },
+  "e_8bits_d": {
+    "message": "खुरदुरी, सीढ़ीनुमा।"
+  },
+  "c_8bits_bits": {
+    "message": "बिट"
+  },
+  "c_8bits_bits_a": {
+    "message": "टूटी"
+  },
+  "c_8bits_bits_b": {
+    "message": "स्मूद"
+  },
+  "c_8bits_brillo": {
+    "message": "चमक"
+  },
+  "c_8bits_brillo_a": {
+    "message": "दबी हुई"
+  },
+  "c_8bits_brillo_b": {
+    "message": "तीखी"
+  },
+  "p_permiso": {
+    "message": "जब तक आप इजाज़त नहीं देंगे, ब्राउज़र एक्सटेंशन को YouTube पर नहीं चलने देगा।"
+  },
+  "p_permitir": {
+    "message": "YouTube पर इजाज़त दें"
+  },
+  "p_cerrar": {
+    "message": "बंद करें"
+  },
+  "p_ahora": {
+    "message": "अभी बज रहा है"
+  },
+  "p_original": {
+    "message": "ओरिजिनल"
+  },
+  "p_sinYoutube": {
+    "message": "YouTube का कोई वीडियो खोलें"
+  },
+  "p_sinVideo": {
+    "message": "इस पेज पर कोई वीडियो नहीं है"
+  },
+  "p_rechazado": {
+    "message": "इस वीडियो का ऑडियो कोई और एक्सटेंशन इस्तेमाल कर रहा है"
+  },
+  "p_apagado": {
+    "message": "Frisson बंद है"
+  },
+  "p_cambiar": {
+    "message": "बदलें"
+  },
+  "p_activada": {
+    "message": "चालू"
+  },
+  "p_efecto": {
+    "message": "इफ़ेक्ट"
+  },
+  "p_pista": {
+    "message": "वीडियो पर Q दबाएँ और चलते-चलते इसे सेट करें।"
+  },
+  "p_serie": {
+    "message": "रीसेट"
+  },
+  "p_volumen": {
+    "message": "इफ़ेक्ट का वॉल्यूम"
+  },
+  "p_igual": {
+    "message": "बराबर"
+  },
+  "p_mas": {
+    "message": "और सेटिंग्स"
+  },
+  "p_transicion": {
+    "message": "एक से दूसरे पर जाना"
+  },
+  "p_t_apertura": {
+    "message": "धीरे-धीरे खुले"
+  },
+  "p_t_fundido": {
+    "message": "क्रॉसफ़ेड"
+  },
+  "p_t_corte": {
+    "message": "एकदम से"
+  },
+  "p_duracion": {
+    "message": "अवधि"
+  },
+  "p_visual": {
+    "message": "वीडियो पर विज़ुअलाइज़र"
+  },
+  "p_v_no": {
+    "message": "बंद"
+  },
+  "p_v_barras": {
+    "message": "बार"
+  },
+  "p_v_montana": {
+    "message": "पहाड़"
+  },
+  "p_v_circulo": {
+    "message": "गोला"
+  },
+  "p_visual_nota": {
+    "message": "इफ़ेक्ट के दौरान धूसर और फीका; ओरिजिनल लौटते ही रंगों से खिल उठता है। चालू रहने पर Frisson हर वीडियो का ऑडियो अपने हाथ में ले लेता है, इसलिए दूसरे ऑडियो एक्सटेंशन (इक्वलाइज़र, वॉल्यूम बूस्टर) उसी समय उसका इस्तेमाल नहीं कर पाते।"
+  },
+  "p_empezar": {
+    "message": "हर वीडियो इफ़ेक्ट के साथ शुरू करें"
+  },
+  "p_seguir": {
+    "message": "जब YouTube अपने-आप अगला वीडियो चलाए, तब भी इफ़ेक्ट चालू रखें"
+  },
+  "p_avisos": {
+    "message": "वीडियो पर सूचनाएँ"
+  },
+  "p_boton": {
+    "message": "पेज पर गोल बटन (यह पैनल खोलता है)"
+  },
+  "b_abrir": {
+    "message": "Frisson खोलें"
+  }
+}

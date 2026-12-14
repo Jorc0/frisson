@@ -1,8 +1,33 @@
-// Decisiones de Frisson para YouTube que no tocan la página: los efectos (calidades bajas) y sus controles,
-// el valor de una rampa en cada instante y la curva de distorsión.
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Jorc0
+// Decisiones de Frisson que no tocan la página: los efectos y sus controles, los textos
+// traducidos, el valor de una rampa en cada instante y la curva de distorsión.
 (function (raiz) {
   'use strict';
 
+  // ── Textos ──────────────────────────────────────────────────────────────────────────────────────
+  // Están en _locales/<idioma>/messages.json. En las páginas de la extensión y en el mundo aislado los da
+  // chrome.i18n; en el mundo de la página no existe, y el puente se los pasa (usarTextos).
+  // Los huecos van entre llaves ({v}), no con $1: así el navegador no los toca.
+  const i18n = raiz.chrome && raiz.chrome.i18n && raiz.chrome.i18n.getMessage ? raiz.chrome.i18n : null;
+  let textos = null;
+  let idioma = (i18n && i18n.getUILanguage && i18n.getUILanguage()) || 'en';
+
+  function t(clave, huecos) {
+    let s = textos ? textos[clave] : i18n ? i18n.getMessage(clave) : '';
+    if (!s) s = clave;
+    if (huecos) for (const [k, v] of Object.entries(huecos)) s = s.split(`{${k}}`).join(String(v));
+    return s;
+  }
+  function usarTextos(dic, lengua) {
+    textos = dic;
+    if (lengua) idioma = lengua;
+  }
+  const numero = v => new Intl.NumberFormat(idioma, { maximumFractionDigits: 1 }).format(v);
+  const unidad = clave => v => t(`u_${clave}`, { v: numero(v) });
+  const pct = v => new Intl.NumberFormat(idioma, { style: 'percent' }).format(v / 100);
+
+  // ── Efectos ─────────────────────────────────────────────────────────────────────────────────────
   // Cada efecto es una cadena sobre el audio original. Sus controles (los deslizadores del panel) dan,
   // con 'params', los valores de la cadena (lo que no se da, apagado):
   //   hp: corta los graves por debajo de esa frecuencia (Hz); lp: corta los agudos por encima;
@@ -15,10 +40,10 @@
   //   sala: lo que tarda en apagarse el eco (s);
   //   rep, repVuelta, repNivel: eco que se repite (s entre repeticiones, cuánto vuelve, cuánto se oye);
   //   ola: un filtro de agudos más, aparte (Hz; 0 = no hay); oleaje: su vaivén (Hz arriba y abajo).
+  // Los nombres salen de los textos: e_<efecto> y e_<efecto>_d (descripción); de cada control,
+  // c_<efecto>_<control> y sus extremos c_<efecto>_<control>_a (mínimo) y _b (máximo).
   const geo = (a, b, f) => a * (b / a) ** f;
   const fr = (v, min, max) => (v - min) / (max - min);
-  const pct = v => `${Math.round(v)} %`;
-  const coma = v => String(v).replace('.', ',');
   const KBPS_LP = [[16, 2500], [24, 3500], [32, 4500], [48, 6500], [64, 8500], [96, 12000], [128, 15000], [192, 19000]];
   function lpDeKbps(k) {
     for (let i = 1; i < KBPS_LP.length; i++) {
@@ -29,25 +54,19 @@
     return KBPS_LP[KBPS_LP.length - 1][1];
   }
 
-  const GRUPOS = { aparatos: 'Por un aparato', lejos: 'Lejos o a través de algo', viejos: 'De otra época' };
+  const GRUPOS = ['aparatos', 'lejos', 'viejos'];
 
   const CALIDADES = {
     comprimido: {
-      nombre: 'Vídeo comprimido',
       grupo: 'aparatos',
-      desc: 'Como un vídeo resubido: apagado y sin aire. Por debajo de 40 kbps, en mono.',
-      controles: [
-        { clave: 'kbps', nombre: 'Calidad', min: 16, max: 192, paso: 8, defecto: 64, izq: 'peor', der: 'mejor', texto: v => `${v} kbps` },
-      ],
+      controles: [{ clave: 'kbps', min: 16, max: 192, paso: 8, defecto: 64, texto: unidad('kbps') }],
       params: v => ({ lp: lpDeKbps(v.kbps), mono: v.kbps <= 40, hp: v.kbps <= 32 ? 80 : 0 }),
     },
     movil: {
-      nombre: 'Altavoz de móvil',
       grupo: 'aparatos',
-      desc: 'Sin graves y chillón.',
       controles: [
-        { clave: 'tamano', nombre: 'Tamaño del altavoz', min: 8, max: 40, paso: 1, defecto: 16, izq: 'diminuto', der: 'grande', texto: v => `${v} mm` },
-        { clave: 'volumen', nombre: 'Volumen del móvil', min: 20, max: 100, paso: 5, defecto: 60, izq: 'bajo', der: 'a tope', texto: pct },
+        { clave: 'tamano', min: 8, max: 40, paso: 1, defecto: 16, texto: unidad('mm') },
+        { clave: 'volumen', min: 20, max: 100, paso: 5, defecto: 60, texto: pct },
       ],
       params: v => {
         const drive = 0.5 + 5.5 * fr(v.volumen, 20, 100) ** 1.5;
@@ -55,22 +74,18 @@
       },
     },
     telefono: {
-      nombre: 'Llamada de teléfono',
       grupo: 'aparatos',
-      desc: 'Voz de teléfono, con grano.',
       controles: [
-        { clave: 'cobertura', nombre: 'Cobertura', min: 1, max: 5, paso: 1, defecto: 3, izq: 'una raya', der: 'llena', texto: v => '▮'.repeat(v) + '▯'.repeat(5 - v) },
-        { clave: 'linea', nombre: 'Ruido de línea', min: 0, max: 100, paso: 5, defecto: 10, izq: 'nada', der: 'mucho', texto: pct },
+        { clave: 'cobertura', min: 1, max: 5, paso: 1, defecto: 3, texto: v => '▮'.repeat(v) + '▯'.repeat(5 - v) },
+        { clave: 'linea', min: 0, max: 100, paso: 5, defecto: 10, texto: pct },
       ],
       params: v => ({ hp: 400, lp: 3200, mono: true, bits: Math.round(4 + (v.cobertura - 1) * 1.5), ruido: v.linea / 100 }),
     },
     walkie: {
-      nombre: 'Walkie-talkie',
       grupo: 'aparatos',
-      desc: 'Estrecho, roto y con ruido de radio.',
       controles: [
-        { clave: 'alcance', nombre: 'Alcance', min: 0, max: 100, paso: 5, defecto: 60, izq: 'al límite', der: 'al lado', texto: pct },
-        { clave: 'interferencias', nombre: 'Interferencias', min: 0, max: 100, paso: 5, defecto: 30, izq: 'nada', der: 'muchas', texto: pct },
+        { clave: 'alcance', min: 0, max: 100, paso: 5, defecto: 60, texto: pct },
+        { clave: 'interferencias', min: 0, max: 100, paso: 5, defecto: 30, texto: pct },
       ],
       params: v => {
         const a = v.alcance / 100;
@@ -82,13 +97,11 @@
       },
     },
     radio: {
-      nombre: 'Radio AM',
       grupo: 'aparatos',
-      desc: 'Estrecho, con estática y algo saturado.',
       controles: [
-        { clave: 'emisora', nombre: 'Calidad de la emisora', min: 0, max: 100, paso: 5, defecto: 45, izq: 'lejana', der: 'nítida', texto: pct },
-        { clave: 'estatica', nombre: 'Estática', min: 0, max: 100, paso: 5, defecto: 20, izq: 'nada', der: 'mucha', texto: pct },
-        { clave: 'saturacion', nombre: 'Saturación', min: 0, max: 100, paso: 5, defecto: 45, izq: 'limpia', der: 'rota', texto: pct },
+        { clave: 'emisora', min: 0, max: 100, paso: 5, defecto: 45, texto: pct },
+        { clave: 'estatica', min: 0, max: 100, paso: 5, defecto: 20, texto: pct },
+        { clave: 'saturacion', min: 0, max: 100, paso: 5, defecto: 45, texto: pct },
       ],
       params: v => {
         const q = v.emisora / 100;
@@ -97,12 +110,10 @@
       },
     },
     megafonia: {
-      nombre: 'Megafonía de estación',
       grupo: 'aparatos',
-      desc: 'Una bocina metálica que rebota por todo el andén.',
       controles: [
-        { clave: 'bocina', nombre: 'Bocina', min: 0, max: 100, paso: 5, defecto: 40, izq: 'barata', der: 'buena', texto: pct },
-        { clave: 'recinto', nombre: 'Recinto', min: 0, max: 100, paso: 5, defecto: 60, izq: 'andén', der: 'estación enorme', texto: pct },
+        { clave: 'bocina', min: 0, max: 100, paso: 5, defecto: 40, texto: pct },
+        { clave: 'recinto', min: 0, max: 100, paso: 5, defecto: 60, texto: pct },
       ],
       params: v => {
         const b = v.bocina / 100;
@@ -115,13 +126,11 @@
       },
     },
     pared: {
-      nombre: 'En la habitación de al lado',
       grupo: 'lejos',
-      desc: 'Solo llegan los graves, a través de la pared.',
       controles: [
-        { clave: 'grosor', nombre: 'Grosor de la pared', min: 5, max: 60, paso: 1, defecto: 30, izq: 'fina', der: 'muro', texto: v => `${v} cm` },
-        { clave: 'distancia', nombre: 'Distancia', min: 1, max: 20, paso: 0.5, defecto: 4, izq: 'pegado', der: 'lejos', texto: v => `${coma(v)} m` },
-        { clave: 'sala', nombre: 'Tamaño de la sala', min: 10, max: 400, paso: 10, defecto: 40, izq: 'cuarto', der: 'nave', texto: v => `${v} m²` },
+        { clave: 'grosor', min: 5, max: 60, paso: 1, defecto: 30, texto: unidad('cm') },
+        { clave: 'distancia', min: 1, max: 20, paso: 0.5, defecto: 4, texto: unidad('m') },
+        { clave: 'sala', min: 10, max: 400, paso: 10, defecto: 40, texto: unidad('m2') },
       ],
       params: v => {
         const g = fr(v.grosor, 5, 60);
@@ -134,12 +143,10 @@
       },
     },
     auriculares: {
-      nombre: 'Auriculares de otro',
       grupo: 'lejos',
-      desc: 'El tss-tss que se escapa de los cascos del de al lado.',
       controles: [
-        { clave: 'cascos', nombre: 'Cascos', min: 0, max: 100, paso: 5, defecto: 40, izq: 'cerrados', der: 'abiertos', texto: pct },
-        { clave: 'distancia', nombre: 'Distancia', min: 0, max: 100, paso: 5, defecto: 30, izq: 'pegado', der: 'otra punta del vagón', texto: pct },
+        { clave: 'cascos', min: 0, max: 100, paso: 5, defecto: 40, texto: pct },
+        { clave: 'distancia', min: 0, max: 100, paso: 5, defecto: 30, texto: pct },
       ],
       params: v => {
         const c = v.cascos / 100;
@@ -151,13 +158,11 @@
       },
     },
     coche: {
-      nombre: 'Coche con el bajo a tope',
       grupo: 'lejos',
-      desc: 'Desde la acera: solo el bombo, y la chapa que vibra.',
       controles: [
-        { clave: 'bajo', nombre: 'Bajo', min: 0, max: 100, paso: 5, defecto: 60, izq: 'normal', der: 'subwoofer', texto: pct },
-        { clave: 'ventanillas', nombre: 'Ventanillas', min: 0, max: 100, paso: 5, defecto: 0, izq: 'cerradas', der: 'bajadas', texto: pct },
-        { clave: 'chapa', nombre: 'Chapa que vibra', min: 0, max: 100, paso: 5, defecto: 40, izq: 'nada', der: 'tiembla todo', texto: pct },
+        { clave: 'bajo', min: 0, max: 100, paso: 5, defecto: 60, texto: pct },
+        { clave: 'ventanillas', min: 0, max: 100, paso: 5, defecto: 0, texto: pct },
+        { clave: 'chapa', min: 0, max: 100, paso: 5, defecto: 40, texto: pct },
       ],
       params: v => {
         const b = v.bajo / 100;
@@ -169,12 +174,10 @@
       },
     },
     estadio: {
-      nombre: 'Concierto desde fuera',
       grupo: 'lejos',
-      desc: 'El estadio retumba al otro lado de los muros.',
       controles: [
-        { clave: 'distancia', nombre: 'Distancia', min: 20, max: 400, paso: 10, defecto: 120, izq: 'en la puerta', der: 'en el aparcamiento', texto: v => `${v} m` },
-        { clave: 'gradas', nombre: 'Eco de las gradas', min: 0, max: 100, paso: 5, defecto: 50, izq: 'poco', der: 'mucho', texto: pct },
+        { clave: 'distancia', min: 20, max: 400, paso: 10, defecto: 120, texto: unidad('m') },
+        { clave: 'gradas', min: 0, max: 100, paso: 5, defecto: 50, texto: pct },
       ],
       params: v => {
         const d = fr(v.distancia, 20, 400);
@@ -187,12 +190,10 @@
       },
     },
     cueva: {
-      nombre: 'Cueva o catedral',
       grupo: 'lejos',
-      desc: 'Todo rebota: un eco largo que lo envuelve.',
       controles: [
-        { clave: 'sala', nombre: 'Eco', min: 1, max: 8, paso: 0.5, defecto: 3.5, izq: 'capilla', der: 'catedral', texto: v => `${coma(v)} s` },
-        { clave: 'distancia', nombre: 'Dónde estás', min: 0, max: 100, paso: 5, defecto: 50, izq: 'delante', der: 'al fondo', texto: pct },
+        { clave: 'sala', min: 1, max: 8, paso: 0.5, defecto: 3.5, texto: unidad('s') },
+        { clave: 'distancia', min: 0, max: 100, paso: 5, defecto: 50, texto: pct },
       ],
       params: v => {
         const d = v.distancia / 100;
@@ -202,12 +203,10 @@
       },
     },
     agua: {
-      nombre: 'Bajo el agua',
       grupo: 'lejos',
-      desc: 'Como al meter la cabeza en la piscina.',
       controles: [
-        { clave: 'profundidad', nombre: 'Profundidad', min: 0.5, max: 10, paso: 0.5, defecto: 2, izq: 'a ras', der: 'al fondo', texto: v => `${coma(v)} m` },
-        { clave: 'oleaje', nombre: 'Oleaje', min: 0, max: 100, paso: 5, defecto: 40, izq: 'quieta', der: 'movida', texto: pct },
+        { clave: 'profundidad', min: 0.5, max: 10, paso: 0.5, defecto: 2, texto: unidad('m') },
+        { clave: 'oleaje', min: 0, max: 100, paso: 5, defecto: 40, texto: pct },
       ],
       // El agua apaga en 'base'; ese corte lo hace el filtro de la ola, para que el oleaje lo pueda mover
       // mucho (de 0,4 a 1,6 veces) sin que los otros dos filtros se crucen con él.
@@ -217,13 +216,14 @@
       },
     },
     vinilo: {
-      nombre: 'Disco de vinilo viejo',
       grupo: 'viejos',
-      desc: 'Crujidos, el disco que ondula y la banda estrecha de los de antes.',
       controles: [
-        { clave: 'epoca', nombre: 'Época', min: 1930, max: 1980, paso: 5, defecto: 1955, izq: 'gramófono', der: 'tocadiscos', texto: v => `años ${String(v).slice(2)}` },
-        { clave: 'desgaste', nombre: 'Desgaste', min: 0, max: 100, paso: 5, defecto: 50, izq: 'nuevo', der: 'rayado', texto: pct },
-        { clave: 'alabeo', nombre: 'Disco ondulado', min: 0, max: 100, paso: 5, defecto: 30, izq: 'plano', der: 'como una ola', texto: pct },
+        {
+          clave: 'epoca', min: 1930, max: 1980, paso: 5, defecto: 1955,
+          texto: v => t('u_decada', { aaaa: v - (v % 10), dd: String(v - (v % 10)).slice(2) }),
+        },
+        { clave: 'desgaste', min: 0, max: 100, paso: 5, defecto: 50, texto: pct },
+        { clave: 'alabeo', min: 0, max: 100, paso: 5, defecto: 30, texto: pct },
       ],
       params: v => {
         const e = fr(v.epoca, 1930, 1980);
@@ -236,12 +236,10 @@
       },
     },
     casete: {
-      nombre: 'Cinta de casete gastada',
       grupo: 'viejos',
-      desc: 'Siseo, agudos que se van y una cinta que tiembla.',
       controles: [
-        { clave: 'desgaste', nombre: 'Desgaste', min: 0, max: 100, paso: 5, defecto: 40, izq: 'nueva', der: 'quemada', texto: pct },
-        { clave: 'temblor', nombre: 'Cinta estirada', min: 0, max: 100, paso: 5, defecto: 35, izq: 'firme', der: 'muy estirada', texto: pct },
+        { clave: 'desgaste', min: 0, max: 100, paso: 5, defecto: 40, texto: pct },
+        { clave: 'temblor', min: 0, max: 100, paso: 5, defecto: 35, texto: pct },
       ],
       params: v => {
         const d = v.desgaste / 100;
@@ -254,17 +252,37 @@
       },
     },
     '8bits': {
-      nombre: 'Consola de 8 bits',
       grupo: 'viejos',
-      desc: 'Áspero, con escalones.',
       controles: [
-        { clave: 'bits', nombre: 'Bits', min: 3, max: 8, paso: 1, defecto: 5, izq: 'roto', der: 'fino', texto: v => `${v} bits` },
-        { clave: 'brillo', nombre: 'Brillo', min: 0, max: 100, paso: 5, defecto: 50, izq: 'apagado', der: 'chillón', texto: pct },
+        { clave: 'bits', min: 3, max: 8, paso: 1, defecto: 5, texto: unidad('bits') },
+        { clave: 'brillo', min: 0, max: 100, paso: 5, defecto: 50, texto: pct },
       ],
       params: v => ({ lp: geo(3000, 12000, v.brillo / 100), mono: true, bits: v.bits }),
     },
   };
   const CALIDAD_BASE = 'comprimido';
+
+  const nombreDe = clave => t(`e_${CALIDADES[clave] ? clave : CALIDAD_BASE}`);
+  const descDe = clave => t(`e_${CALIDADES[clave] ? clave : CALIDAD_BASE}_d`);
+  // Nombre y extremos de un control: { nombre, a (mínimo), b (máximo) }.
+  function rotulos(clave, control) {
+    const base = `c_${clave}_${control}`;
+    return { nombre: t(base), a: t(`${base}_a`), b: t(`${base}_b`) };
+  }
+
+  // Lo que el mundo de la página necesita traducido (se lo pasa el puente): los avisos y los nombres.
+  const AVISOS = ['a_original', 'a_efecto', 'a_otra', 'a_sinVideo', 'a_ajeno', 'a_clic'];
+  const clavesPagina = () => [...AVISOS, ...Object.keys(CALIDADES).map(k => `e_${k}`)];
+
+  // Todas las claves de texto que usa esta parte (para comprobar que cada idioma las tiene).
+  function clavesTexto() {
+    const r = [...AVISOS, ...GRUPOS.map(g => `g_${g}`), ...['kbps', 'mm', 'cm', 'm', 'm2', 's', 'bits', 'db', 'decada'].map(u => `u_${u}`)];
+    for (const [clave, c] of Object.entries(CALIDADES)) {
+      r.push(`e_${clave}`, `e_${clave}_d`);
+      for (const k of c.controles) r.push(`c_${clave}_${k.clave}`, `c_${clave}_${k.clave}_a`, `c_${clave}_${k.clave}_b`);
+    }
+    return r;
+  }
 
   // Frecuencias de los filtros cuando no deben cortar nada.
   const ABIERTO_HP = 10;
@@ -286,7 +304,7 @@
     const c = CALIDADES[clave] || CALIDADES[CALIDAD_BASE];
     const p = c.params(valoresDe(clave, guardados));
     return {
-      nombre: c.nombre,
+      nombre: nombreDe(clave),
       hp: p.hp || 0,
       lp: p.lp || 0,
       cuerpo: p.cuerpoDb ? p.cuerpo : 0,
@@ -371,8 +389,8 @@
   }
 
   const api = {
-    GRUPOS, CALIDADES, CALIDAD_BASE, ABIERTO_HP, abiertoLp, lpDeKbps, valoresDe, calidad, migrar, curvaForma,
-    valorEn, bandasVisor, idDeUrl,
+    GRUPOS, CALIDADES, CALIDAD_BASE, ABIERTO_HP, t, usarTextos, numero, unidad, clavesPagina, clavesTexto, nombreDe, descDe, rotulos,
+    abiertoLp, lpDeKbps, valoresDe, calidad, migrar, curvaForma, valorEn, bandasVisor, idDeUrl,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else raiz.YFR_logica = api;

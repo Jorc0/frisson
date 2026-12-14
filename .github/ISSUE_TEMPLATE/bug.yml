@@ -1,0 +1,45 @@
+name: Bug report
+description: Something does not work as it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open https://www.youtube.com/watch?v=…
+        2. Pick the effect …
+        3. Press Q …
+  - type: input
+    id: effect
+    attributes:
+      label: Effect and settings
+      placeholder: The room next door, transition "opens up", 1.5 s
+  - type: input
+    id: version
+    attributes:
+      label: Frisson version
+      description: Shown in the browser's extension list.
+      placeholder: 0.6.0
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and system
+      placeholder: Firefox 134 on Windows 11
+  - type: textarea
+    id: extensions
+    attributes:
+      label: Other extensions that touch YouTube audio
+      description: Equalizers, volume boosters, ad blockers, Enhancer for YouTube… They can clash.
+  - type: textarea
+    id: console
+    attributes:
+      label: Errors in the console
+      description: Optional. On the YouTube tab, press F12 → Console and copy any red lines that mention Frisson.
+      render: text

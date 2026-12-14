@@ -1,54 +1,190 @@
+/* SPDX-License-Identifier: GPL-3.0-only
+   Copyright (C) 2026 Jorc0 */
+/* Piel: cada efecto se ve como suena (borroso tras la pared, a cuadros en 8 bits, con eco en la cueva…),
+   y al pasar a la calidad original los vellos se ponen de punta. */
+@font-face { font-family: 'Instrument Serif'; src: url('fuentes/InstrumentSerif-Regular.ttf'); font-style: normal; }
+@font-face { font-family: 'Instrument Serif'; src: url('fuentes/InstrumentSerif-Italic.ttf'); font-style: italic; }
+
+:root {
+  --fondo: #0e0d0c;
+  --papel: #ece5d8;
+  --tenue: #8b857a;
+  --linea: #2b2824;
+  --sucio: #8fa3b8;
+  --oro: #ffcf40;
+  --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
 body {
   width: 340px;
   margin: 0;
-  padding: 14px 16px;
-  font: 13px/1.4 system-ui, sans-serif;
-  color: #e8e8ec;
-  background: #16161c;
+  padding: 14px 18px 18px;
+  font: 13px/1.45 system-ui, sans-serif;
+  color: var(--papel);
+  background: var(--fondo);
 }
-header { display: flex; justify-content: space-between; align-items: start; }
-h1 { font-size: 15px; margin: 0 0 10px; }
-#cerrar { padding: 0 7px; border-color: transparent; background: none; color: #9a9aa6; font-size: 14px; }
-/* Dentro de YouTube (botón de la página): ocupa el marco entero. */
 body.incrustado { width: auto; }
-section { padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid #2c2c36; }
-#estado { margin: 0 0 8px; font-weight: 600; }
-.botones { display: flex; flex-direction: column; gap: 6px; }
-button {
-  font: inherit;
-  color: inherit;
-  padding: 6px 10px;
-  border: 1px solid #4a4a56;
-  border-radius: 6px;
-  background: #24242c;
-  cursor: pointer;
-  text-align: left;
-}
-button:hover:not(:disabled) { background: #2e2e38; }
-button:disabled { opacity: 0.45; cursor: default; }
-#controles { border: 1px solid #2c2c36; border-radius: 6px; padding: 6px 10px 8px; margin: 6px 0 2px; }
-#controles:empty { display: none; }
-.control { padding: 3px 0; }
-.control .cab { display: flex; justify-content: space-between; }
-.control output { width: auto; color: #ffcf70; font-variant-numeric: tabular-nums; }
-.control input[type="range"] { width: 100%; margin: 2px 0 0; }
-.control .extremos { display: flex; justify-content: space-between; color: #6e6e7a; font-size: 11px; }
-.serie { margin-top: 6px; padding: 2px 8px; font-size: 12px; }
-#permiso { color: #ffcf70; }
+.filtros { position: absolute; width: 0; height: 0; overflow: hidden; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 1px solid var(--oro); outline-offset: 3px; }
+
+header { display: flex; justify-content: space-between; align-items: baseline; }
+.marca { font: italic 24px/1 var(--serif); letter-spacing: 0.01em; }
+#cerrar { border: 0; padding: 2px 4px; background: none; color: var(--tenue); font-size: 14px; }
+#cerrar:hover { color: var(--papel); }
+
+#permiso { margin: 12px 0 0; padding: 10px 12px; border: 1px solid var(--oro); color: var(--oro); }
 #permiso p { margin: 0 0 8px; }
-#permitir { border-color: #ffcf70; font-weight: 600; }
-label { display: flex; gap: 8px; align-items: center; padding: 4px 0; cursor: pointer; }
-label.fila { justify-content: space-between; }
-select { font: inherit; color: inherit; background: #24242c; border: 1px solid #4a4a56; border-radius: 4px; padding: 2px 4px; }
-input[type="range"] { flex: 1; }
-output { width: 40px; text-align: right; color: #b8b8c2; }
-fieldset { border: 1px solid #2c2c36; border-radius: 6px; margin: 6px 0; padding: 4px 10px 6px; }
-legend { color: #b8b8c2; padding: 0 4px; }
-kbd {
-  font: 11px ui-monospace, monospace;
-  padding: 1px 5px;
-  border: 1px solid #4a4a56;
-  border-radius: 4px;
-  background: #1c1c22;
+#permitir { padding: 5px 10px; border: 1px solid var(--oro); background: none; color: var(--oro); }
+
+/* ── Lo que suena ahora ───────────────────────────────────────────────────────────────────────── */
+#ahora { display: flex; flex-direction: column; margin: 16px 0 6px; }
+.rotulo { order: 1; margin: 0; color: var(--tenue); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; }
+#estado { order: 2; margin: 4px 0 0; min-height: 40px; font: 36px/1.05 var(--serif); }
+#vello { order: 3; display: block; width: 100%; height: 52px; margin: 4px 0 10px; }
+#cambiar { order: 4; }
+#ahora:not(.sin-video) #estado .nombre > span { white-space: nowrap; }
+#ahora.alta #estado { color: var(--oro); }
+#ahora.alta #estado .sucio { opacity: 0; }
+#ahora.alta #estado .limpio { opacity: 1; }
+#ahora.sin-video .rotulo { visibility: hidden; }
+#ahora.sin-video #estado { font-size: 22px; font-style: italic; color: var(--tenue); }
+#ahora.sin-video #estado .sucio { opacity: 0; }
+#ahora.sin-video #estado .limpio { opacity: 1; }
+
+#cambiar {
+  display: flex; justify-content: space-between; align-items: center;
+  width: 100%; padding: 9px 12px; border: 1px solid var(--linea); background: none; text-align: left;
+  letter-spacing: 0.04em; transition: border-color 0.2s, color 0.2s;
 }
-.nota { margin: 4px 0 0; color: #8a8a96; font-size: 12px; }
+#cambiar:hover:not(:disabled) { border-color: var(--oro); color: var(--oro); }
+#cambiar:disabled { color: var(--tenue); cursor: default; }
+kbd { font: 11px ui-monospace, monospace; padding: 1px 6px; border: 1px solid currentColor; border-radius: 3px; opacity: 0.7; }
+
+/* ── Un nombre que suena: la capa sucia lleva el filtro de su efecto; la limpia aparece al elegirlo ── */
+.nombre { display: inline-grid; }
+.nombre > span { grid-area: 1 / 1; transition: opacity 0.6s ease; }
+.nombre .limpio { opacity: 0; }
+.sucio { color: var(--sucio); transform-origin: left center; }
+
+.fx-comprimido { filter: url(#f-bloques2) blur(0.4px); }
+.fx-movil { transform: scale(0.84, 0.76) translateY(-3px); letter-spacing: 0.06em; opacity: 0.85; }
+.fx-telefono { transform: scaleX(0.7); filter: url(#f-grano); }
+.fx-walkie { transform: scaleX(0.74); filter: url(#f-roto) url(#f-grano); }
+.fx-radio { filter: url(#f-grano) blur(0.45px); }
+.fx-megafonia {
+  transform: scaleX(0.9);
+  text-shadow: 0.32em 0 0 rgba(143, 163, 184, 0.32), 0.64em 0 0 rgba(143, 163, 184, 0.14);
+}
+.fx-pared { filter: blur(1.3px); opacity: 0.8; }
+.fx-auriculares { color: transparent; -webkit-text-stroke: 0.6px var(--sucio); transform: scale(0.82); letter-spacing: 0.08em; }
+.fx-coche { filter: blur(1px); transform: scaleY(1.1); animation: bombo 0.48s ease-out infinite; }
+.fx-estadio { filter: blur(1.1px); text-shadow: 0.9em 0 3px rgba(143, 163, 184, 0.3); opacity: 0.85; }
+.fx-cueva {
+  filter: blur(0.4px);
+  text-shadow: 0.12em 0 1px rgba(143, 163, 184, 0.5), 0.3em 0 2px rgba(143, 163, 184, 0.32),
+    0.55em 0 3px rgba(143, 163, 184, 0.2), 0.9em 0 4px rgba(143, 163, 184, 0.1);
+}
+.fx-agua { filter: url(#f-agua) blur(0.5px); color: #7fa6c4; }
+.fx-vinilo { filter: url(#f-grano) blur(0.3px); color: #b9a483; }
+.fx-casete { filter: blur(0.5px); animation: cinta 2.6s ease-in-out infinite; }
+.fx-8bits { font: bold 0.78em/1.65 ui-monospace, Consolas, monospace; letter-spacing: 0.02em; filter: url(#f-bloques2); }
+@keyframes bombo { 0% { translate: 0 1.5px; } 30%, 100% { translate: 0 0; } }
+@keyframes cinta {
+  0%, 100% { translate: 0 0; skew: 0deg; }
+  30% { translate: 0.6px 0.4px; skew: -1.5deg; }
+  55% { translate: -0.5px -0.3px; skew: 1deg; }
+  80% { translate: 0.3px 0; skew: -0.5deg; }
+}
+
+/* ── La lista de efectos ──────────────────────────────────────────────────────────────────────── */
+form { margin-top: 16px; }
+.grupo { margin: 18px 0 4px; color: var(--tenue); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; }
+.efecto { position: relative; display: block; padding: 2px 0 2px 16px; font: 22px/1.3 var(--serif); cursor: pointer; }
+.efecto input { position: absolute; opacity: 0; pointer-events: none; }
+/* El vello de cada nombre: tumbado, y de punta en el elegido. */
+.efecto::before {
+  content: ''; position: absolute; left: 4px; top: 50%; width: 1.5px; height: 15px; margin-top: -9px;
+  background: var(--linea); transform-origin: 50% 100%; transform: rotate(62deg); transition: transform 0.4s, background 0.4s;
+}
+.efecto:hover .sucio, .efecto:has(:focus-visible) .sucio, .efecto:has(:checked) .sucio { opacity: 0; }
+.efecto:hover .limpio, .efecto:has(:focus-visible) .limpio, .efecto:has(:checked) .limpio { opacity: 1; }
+.efecto:has(:checked)::before { transform: none; background: var(--oro); }
+.efecto:has(:focus-visible) .limpio { text-decoration: underline 1px var(--oro); text-underline-offset: 4px; }
+
+#detalle { margin: 2px 0 6px 16px; padding: 2px 0 4px 12px; border-left: 1px solid var(--linea); }
+#desc { margin: 0 0 8px; color: var(--tenue); font-style: italic; }
+.serie { margin: 2px 0 0; padding: 0; border: 0; background: none; color: var(--tenue); font-size: 12px; text-decoration: underline 1px; text-underline-offset: 3px; }
+.serie:hover:not(:disabled) { color: var(--papel); }
+.serie:disabled { visibility: hidden; }
+.nota { margin: 8px 0 0; color: var(--tenue); font-size: 11.5px; }
+
+/* ── Deslizadores: una hilera de vellos, de punta y dorados hasta donde llegas ───────────────────── */
+.control { padding: 5px 0 2px; }
+#ajustes > .control { margin-top: 18px; }
+.control .cab { display: flex; justify-content: space-between; align-items: baseline; }
+.control output { color: var(--oro); font-variant-numeric: tabular-nums; }
+.control .extremos { display: flex; justify-content: space-between; color: var(--tenue); font-size: 11px; }
+input[type='range'] {
+  --p: 50%;
+  width: 100%; height: 22px; margin: 2px 0 0; padding: 0; background: none; cursor: pointer;
+  appearance: none; -webkit-appearance: none;
+}
+input[type='range']:disabled { opacity: 0.35; cursor: default; }
+input[type='range']::-moz-range-track {
+  height: 14px; border: 0;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 1px, var(--fondo) 1px 4px),
+    linear-gradient(90deg, var(--oro) var(--p), transparent var(--p)),
+    linear-gradient(90deg, transparent var(--p), var(--tenue) var(--p)) 0 100% / 100% 35% no-repeat;
+}
+input[type='range']::-webkit-slider-runnable-track {
+  height: 14px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 1px, var(--fondo) 1px 4px),
+    linear-gradient(90deg, var(--oro) var(--p), transparent var(--p)),
+    linear-gradient(90deg, transparent var(--p), var(--tenue) var(--p)) 0 100% / 100% 35% no-repeat;
+}
+input[type='range']::-moz-range-thumb { width: 3px; height: 22px; border: 0; border-radius: 1px; background: var(--papel); }
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 3px; height: 22px; margin-top: -4px; border: 0; border-radius: 1px; background: var(--papel);
+}
+
+/* ── Más ajustes ─────────────────────────────────────────────────────────────────────────────── */
+details { margin-top: 20px; }
+summary {
+  display: flex; align-items: center; gap: 10px; cursor: pointer; list-style: none;
+  color: var(--tenue); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ''; flex: 1; height: 1px; background: var(--linea); }
+summary:hover, details[open] summary { color: var(--papel); }
+fieldset { margin: 14px 0 0; padding: 0; border: 0; }
+legend { padding: 0; margin-bottom: 4px; }
+.opciones { display: flex; gap: 14px; flex-wrap: wrap; }
+.opciones label { position: relative; cursor: pointer; color: var(--tenue); }
+.opciones input { position: absolute; opacity: 0; pointer-events: none; }
+.opciones label:hover { color: var(--papel); }
+.opciones label:has(:checked) { color: var(--papel); }
+.opciones label:has(:focus-visible) { outline: 1px solid var(--oro); outline-offset: 3px; }
+.segmentos .opciones label { padding-bottom: 2px; border-bottom: 1px solid transparent; }
+.segmentos .opciones label:has(:checked) { border-bottom-color: var(--oro); }
+.visuales .opciones label { display: grid; justify-items: center; gap: 2px; font-size: 11px; }
+.visuales svg { width: 40px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+.visuales label:has(:checked) svg { stroke: var(--oro); }
+
+/* Casillas: un vello tumbado que se pone de punta. */
+.casilla { position: relative; display: flex; gap: 10px; align-items: baseline; padding: 5px 0; cursor: pointer; }
+.casilla input { position: absolute; opacity: 0; pointer-events: none; }
+.casilla span::before {
+  content: ''; display: inline-block; width: 1.5px; height: 13px; margin: 0 12px -1px 4px;
+  background: var(--tenue); transform-origin: 50% 100%; transform: rotate(62deg); transition: transform 0.35s, background 0.35s;
+}
+.casilla input:checked + span::before { transform: none; background: var(--oro); }
+.casilla input:focus-visible + span { outline: 1px solid var(--oro); outline-offset: 3px; }
+.interruptor { margin-bottom: -6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before { transition: none !important; animation: none !important; }
+}

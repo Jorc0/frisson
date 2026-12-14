@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Jorc0
 // Corre en el mundo de la página (YouTube): mete el audio del <video> en Web Audio con dos caminos,
 // el original ("seco") y el del efecto ("mojado"), y pasa de uno a otro con rampas en el reloj del audio,
 // sin cortar la reproducción. Lo que suena se dibuja encima del vídeo (visualizador).
@@ -26,11 +28,13 @@
   let idVideo;
   let estado = 'alta'; // lo que suena, o hacia lo que va
   let inicioPendiente = false; // «empezar en baja» en cuanto se pueda
+  let fin = null; // { t, estado }: cuándo se acabó el último vídeo y cómo sonaba
 
   document.addEventListener('yfr:datos', e => {
     let d;
     try { d = JSON.parse(e.detail); } catch { return; }
     if (!d || !d.ajustes) return;
+    if (d.textos) L.usarTextos(d.textos, d.idioma);
     ajustes = L.migrar(d.ajustes);
     if (grafo && calidadAplicada !== JSON.stringify(calidadActual())) aplicarCalidad(grafo);
     planificar();
@@ -48,6 +52,12 @@
 
   document.addEventListener('play', e => { if (e.target instanceof HTMLVideoElement) elegir(e.target); }, true);
   document.addEventListener('yt-navigate-finish', () => planificar());
+  // Al acabarse un vídeo, YouTube puede pasar solo al siguiente (reproducción automática, listas).
+  document.addEventListener('ended', e => { if (e.target === video) fin = { t: Date.now(), estado }; }, true);
+  // El cambio de vídeo lo ha hecho YouTube solo si el anterior se acabó hace poco (su cuenta atrás
+  // dura unos segundos) y así se ha pedido seguir con el efecto.
+  const seguirConEfecto = () =>
+    !!fin && ajustes.activado && ajustes.seguirEnAutoplay && fin.estado === 'baja' && Date.now() - fin.t < 30000;
 
   function elegirSiFalta() {
     if (video && video.isConnected) return;
@@ -64,6 +74,7 @@
     video = v;
     grafo = grafos.get(v) || null;
     estado = 'alta';
+    if (ajustes && seguirConEfecto()) inicioPendiente = true;
     for (const ev of EVENTOS) v.addEventListener(ev, alEvento);
     planificar();
   }
@@ -111,7 +122,7 @@
       fuente = ctx.createMediaElementSource(v);
     } catch {
       rechazados.add(v);
-      avisar('Otra extensión ya usa el audio de este vídeo (¿el volumen extra de Enhancer o el Audio Defender de Previews?)', true);
+      avisar(L.t('a_otra'), true);
       return false;
     }
     const g = construir(fuente);
@@ -408,7 +419,7 @@
   }
 
   function nuevoVideo() {
-    inicioPendiente = !!idVideo && ajustes.activado && ajustes.empezarEnBaja;
+    inicioPendiente = !!idVideo && ajustes.activado && (ajustes.empezarEnBaja || seguirConEfecto());
     if (!inicioPendiente && grafo && estado === 'baja') cambiar('alta', { modo: 'corte' });
   }
 
@@ -417,16 +428,17 @@
   async function alternar() {
     if (!ajustes || !ajustes.activado) return;
     elegirSiFalta();
-    if (!video) return avisar('No hay ningún vídeo en esta página');
+    if (!video) return avisar(L.t('a_sinVideo'));
     if (!(await enganchar(true))) {
-      if (ajeno(video)) avisar('Este vídeo no deja tocar su audio (viene de otro sitio)', true);
-      else if (!rechazados.has(video)) avisar('Haz clic en el vídeo y vuelve a pulsar Q');
+      if (ajeno(video)) avisar(L.t('a_ajeno'), true);
+      else if (!rechazados.has(video)) avisar(L.t('a_clic'));
       return;
     }
     inicioPendiente = false;
     const hacia = estado === 'baja' ? 'alta' : 'baja';
     cambiar(hacia);
-    avisar(hacia === 'baja' ? `▼ ${calidadActual().nombre}` : '▲ Calidad original');
+    if (fin) fin.estado = hacia;
+    avisar(L.t(hacia === 'baja' ? 'a_efecto' : 'a_original', { nombre: calidadActual().nombre }));
     pintarVisor();
   }
 

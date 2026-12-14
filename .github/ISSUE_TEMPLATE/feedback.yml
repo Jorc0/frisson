@@ -1,0 +1,37 @@
+name: Feedback
+description: Tell us how Frisson works for you, good or bad. Any language is welcome.
+labels: [feedback]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for trying Frisson. Short answers are fine; skip what you do not know.
+  - type: dropdown
+    id: chills
+    attributes:
+      label: Did it give you chills?
+      options:
+        - Yes, it worked
+        - A bit, it could be stronger
+        - Not yet
+        - I could not get it to work
+    validations:
+      required: true
+  - type: textarea
+    id: song
+    attributes:
+      label: With which song or video, and which effect?
+      description: A link and the moment you pressed Q help a lot. Good pairings may end up as suggestions in the extension.
+  - type: textarea
+    id: friction
+    attributes:
+      label: What was hard, confusing or sounded wrong?
+  - type: textarea
+    id: wish
+    attributes:
+      label: What would you add or change?
+      description: A new effect, a setting, another site…
+  - type: input
+    id: browser
+    attributes:
+      label: Browser
+      placeholder: Zen 1.x, Firefox 134…

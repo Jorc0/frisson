@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Questions, ideas and song suggestions
+    url: https://github.com/Jorc0/frisson/discussions
+    about: Ask, share which songs work best or suggest new effects.

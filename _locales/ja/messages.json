@@ -1,0 +1,548 @@
+{
+  "n_nombre": {
+    "message": "Frisson"
+  },
+  "n_desc": {
+    "message": "Qを押すと、YouTubeの音がボロボロの音（古いレコード、隣の部屋…）から元の音質へ途切れずに戻ります。鳥肌が立つ瞬間のために。"
+  },
+  "a_original": {
+    "message": "▲ 元の音質"
+  },
+  "a_efecto": {
+    "message": "▼ {nombre}"
+  },
+  "a_otra": {
+    "message": "別の拡張機能がすでにこの動画の音声を使っています（イコライザーか音量ブースター？）"
+  },
+  "a_sinVideo": {
+    "message": "このページには動画がありません"
+  },
+  "a_ajeno": {
+    "message": "この動画の音声はいじれません（別のサイトから来ています）"
+  },
+  "a_clic": {
+    "message": "動画をクリックして、もう一度Qを押してください"
+  },
+  "g_aparatos": {
+    "message": "機械ごしに"
+  },
+  "g_lejos": {
+    "message": "遠くから・何かを隔てて"
+  },
+  "g_viejos": {
+    "message": "別の時代から"
+  },
+  "u_kbps": {
+    "message": "{v} kbps"
+  },
+  "u_mm": {
+    "message": "{v} mm"
+  },
+  "u_cm": {
+    "message": "{v} cm"
+  },
+  "u_m": {
+    "message": "{v} m"
+  },
+  "u_m2": {
+    "message": "{v} m²"
+  },
+  "u_s": {
+    "message": "{v}秒"
+  },
+  "u_bits": {
+    "message": "{v}ビット"
+  },
+  "u_db": {
+    "message": "{v} dB"
+  },
+  "u_decada": {
+    "message": "{aaaa}年代"
+  },
+  "e_comprimido": {
+    "message": "圧縮しすぎた動画"
+  },
+  "e_comprimido_d": {
+    "message": "転載の転載みたいに、こもって息苦しい音。40 kbps以下、モノラル。"
+  },
+  "c_comprimido_kbps": {
+    "message": "音質"
+  },
+  "c_comprimido_kbps_a": {
+    "message": "悪い"
+  },
+  "c_comprimido_kbps_b": {
+    "message": "良い"
+  },
+  "e_movil": {
+    "message": "スマホのスピーカー"
+  },
+  "e_movil_d": {
+    "message": "低音ゼロで、キンキン。"
+  },
+  "c_movil_tamano": {
+    "message": "スピーカーの大きさ"
+  },
+  "c_movil_tamano_a": {
+    "message": "極小"
+  },
+  "c_movil_tamano_b": {
+    "message": "大きい"
+  },
+  "c_movil_volumen": {
+    "message": "スマホの音量"
+  },
+  "c_movil_volumen_a": {
+    "message": "小さめ"
+  },
+  "c_movil_volumen_b": {
+    "message": "最大"
+  },
+  "e_telefono": {
+    "message": "電話の向こう"
+  },
+  "e_telefono_d": {
+    "message": "受話器ごしの、ざらついた声。"
+  },
+  "c_telefono_cobertura": {
+    "message": "電波"
+  },
+  "c_telefono_cobertura_a": {
+    "message": "1本"
+  },
+  "c_telefono_cobertura_b": {
+    "message": "フル"
+  },
+  "c_telefono_linea": {
+    "message": "回線ノイズ"
+  },
+  "c_telefono_linea_a": {
+    "message": "なし"
+  },
+  "c_telefono_linea_b": {
+    "message": "多い"
+  },
+  "e_walkie": {
+    "message": "トランシーバー"
+  },
+  "e_walkie_d": {
+    "message": "細くて途切れがちで、無線のザーッという音だらけ。"
+  },
+  "c_walkie_alcance": {
+    "message": "電波の届き"
+  },
+  "c_walkie_alcance_a": {
+    "message": "ぎりぎり"
+  },
+  "c_walkie_alcance_b": {
+    "message": "すぐそば"
+  },
+  "c_walkie_interferencias": {
+    "message": "混信"
+  },
+  "c_walkie_interferencias_a": {
+    "message": "なし"
+  },
+  "c_walkie_interferencias_b": {
+    "message": "ひどい"
+  },
+  "e_radio": {
+    "message": "AMラジオ"
+  },
+  "e_radio_d": {
+    "message": "細くて、パチパチ鳴って、ちょっと音割れ気味。"
+  },
+  "c_radio_emisora": {
+    "message": "受信状態"
+  },
+  "c_radio_emisora_a": {
+    "message": "遠い"
+  },
+  "c_radio_emisora_b": {
+    "message": "クリア"
+  },
+  "c_radio_estatica": {
+    "message": "雑音"
+  },
+  "c_radio_estatica_a": {
+    "message": "なし"
+  },
+  "c_radio_estatica_b": {
+    "message": "多い"
+  },
+  "c_radio_saturacion": {
+    "message": "音割れ"
+  },
+  "c_radio_saturacion_a": {
+    "message": "クリーン"
+  },
+  "c_radio_saturacion_b": {
+    "message": "割れまくり"
+  },
+  "e_megafonia": {
+    "message": "駅のアナウンス"
+  },
+  "e_megafonia_d": {
+    "message": "安っぽいスピーカーの声が、ホーム中に反響する。"
+  },
+  "c_megafonia_bocina": {
+    "message": "スピーカー"
+  },
+  "c_megafonia_bocina_a": {
+    "message": "安物"
+  },
+  "c_megafonia_bocina_b": {
+    "message": "上等"
+  },
+  "c_megafonia_recinto": {
+    "message": "空間"
+  },
+  "c_megafonia_recinto_a": {
+    "message": "ホーム"
+  },
+  "c_megafonia_recinto_b": {
+    "message": "巨大な駅"
+  },
+  "e_pared": {
+    "message": "隣の部屋"
+  },
+  "e_pared_d": {
+    "message": "壁を抜けてくるのは低音だけ。"
+  },
+  "c_pared_grosor": {
+    "message": "壁の厚さ"
+  },
+  "c_pared_grosor_a": {
+    "message": "薄い"
+  },
+  "c_pared_grosor_b": {
+    "message": "分厚い"
+  },
+  "c_pared_distancia": {
+    "message": "距離"
+  },
+  "c_pared_distancia_a": {
+    "message": "壁ぎわ"
+  },
+  "c_pared_distancia_b": {
+    "message": "遠く"
+  },
+  "c_pared_sala": {
+    "message": "部屋の広さ"
+  },
+  "c_pared_sala_a": {
+    "message": "寝室"
+  },
+  "c_pared_sala_b": {
+    "message": "倉庫"
+  },
+  "e_auriculares": {
+    "message": "隣の人の音漏れ"
+  },
+  "e_auriculares_d": {
+    "message": "隣の人のヘッドホンから漏れてくるシャカシャカ音。"
+  },
+  "c_auriculares_cascos": {
+    "message": "ヘッドホン"
+  },
+  "c_auriculares_cascos_a": {
+    "message": "密閉型"
+  },
+  "c_auriculares_cascos_b": {
+    "message": "開放型"
+  },
+  "c_auriculares_distancia": {
+    "message": "距離"
+  },
+  "c_auriculares_distancia_a": {
+    "message": "すぐ隣"
+  },
+  "c_auriculares_distancia_b": {
+    "message": "車両の反対側"
+  },
+  "e_coche": {
+    "message": "低音ガンガンの車"
+  },
+  "e_coche_d": {
+    "message": "歩道から聞こえるのは、キックとビリビリ震えるドアだけ。"
+  },
+  "c_coche_bajo": {
+    "message": "低音"
+  },
+  "c_coche_bajo_a": {
+    "message": "ふつう"
+  },
+  "c_coche_bajo_b": {
+    "message": "サブウーファー"
+  },
+  "c_coche_ventanillas": {
+    "message": "窓"
+  },
+  "c_coche_ventanillas_a": {
+    "message": "閉め切り"
+  },
+  "c_coche_ventanillas_b": {
+    "message": "全開"
+  },
+  "c_coche_chapa": {
+    "message": "車体のビビり"
+  },
+  "c_coche_chapa_a": {
+    "message": "なし"
+  },
+  "c_coche_chapa_b": {
+    "message": "車ごと震える"
+  },
+  "e_estadio": {
+    "message": "会場の外で聴くライブ"
+  },
+  "e_estadio_d": {
+    "message": "壁の向こうでスタジアムが鳴り響く。"
+  },
+  "c_estadio_distancia": {
+    "message": "距離"
+  },
+  "c_estadio_distancia_a": {
+    "message": "入口"
+  },
+  "c_estadio_distancia_b": {
+    "message": "駐車場"
+  },
+  "c_estadio_gradas": {
+    "message": "スタンドの反響"
+  },
+  "c_estadio_gradas_a": {
+    "message": "少し"
+  },
+  "c_estadio_gradas_b": {
+    "message": "たっぷり"
+  },
+  "e_cueva": {
+    "message": "洞窟か大聖堂"
+  },
+  "e_cueva_d": {
+    "message": "何もかもが跳ね返る、包み込むような長い残響。"
+  },
+  "c_cueva_sala": {
+    "message": "残響"
+  },
+  "c_cueva_sala_a": {
+    "message": "礼拝堂"
+  },
+  "c_cueva_sala_b": {
+    "message": "大聖堂"
+  },
+  "c_cueva_distancia": {
+    "message": "立ち位置"
+  },
+  "c_cueva_distancia_a": {
+    "message": "前のほう"
+  },
+  "c_cueva_distancia_b": {
+    "message": "いちばん奥"
+  },
+  "e_agua": {
+    "message": "水の中"
+  },
+  "e_agua_d": {
+    "message": "プールで頭まで潜ったときみたい。"
+  },
+  "c_agua_profundidad": {
+    "message": "深さ"
+  },
+  "c_agua_profundidad_a": {
+    "message": "水面すぐ下"
+  },
+  "c_agua_profundidad_b": {
+    "message": "底"
+  },
+  "c_agua_oleaje": {
+    "message": "波"
+  },
+  "c_agua_oleaje_a": {
+    "message": "穏やか"
+  },
+  "c_agua_oleaje_b": {
+    "message": "荒い"
+  },
+  "e_vinilo": {
+    "message": "古いレコード"
+  },
+  "e_vinilo_d": {
+    "message": "プチプチというノイズ、反った盤、昔のレコードの狭い音域。"
+  },
+  "c_vinilo_epoca": {
+    "message": "時代"
+  },
+  "c_vinilo_epoca_a": {
+    "message": "蓄音機"
+  },
+  "c_vinilo_epoca_b": {
+    "message": "レコードプレーヤー"
+  },
+  "c_vinilo_desgaste": {
+    "message": "すり減り"
+  },
+  "c_vinilo_desgaste_a": {
+    "message": "新品"
+  },
+  "c_vinilo_desgaste_b": {
+    "message": "傷だらけ"
+  },
+  "c_vinilo_alabeo": {
+    "message": "盤の反り"
+  },
+  "c_vinilo_alabeo_a": {
+    "message": "平ら"
+  },
+  "c_vinilo_alabeo_b": {
+    "message": "波打つ"
+  },
+  "e_casete": {
+    "message": "すり切れたカセット"
+  },
+  "e_casete_d": {
+    "message": "サーッというヒスノイズ、消えていく高音、揺れるテープ。"
+  },
+  "c_casete_desgaste": {
+    "message": "すり減り"
+  },
+  "c_casete_desgaste_a": {
+    "message": "新品"
+  },
+  "c_casete_desgaste_b": {
+    "message": "ヨレヨレ"
+  },
+  "c_casete_temblor": {
+    "message": "テープの伸び"
+  },
+  "c_casete_temblor_a": {
+    "message": "ピンと張る"
+  },
+  "c_casete_temblor_b": {
+    "message": "伸びきり"
+  },
+  "e_8bits": {
+    "message": "8ビットのゲーム機"
+  },
+  "e_8bits_d": {
+    "message": "ザラザラで、カクカク。"
+  },
+  "c_8bits_bits": {
+    "message": "ビット数"
+  },
+  "c_8bits_bits_a": {
+    "message": "ガタガタ"
+  },
+  "c_8bits_bits_b": {
+    "message": "なめらか"
+  },
+  "c_8bits_brillo": {
+    "message": "音の明るさ"
+  },
+  "c_8bits_brillo_a": {
+    "message": "こもる"
+  },
+  "c_8bits_brillo_b": {
+    "message": "キンキン"
+  },
+  "p_permiso": {
+    "message": "許可するまで、ブラウザはこの拡張機能をYouTubeに入れてくれません。"
+  },
+  "p_permitir": {
+    "message": "YouTubeで許可"
+  },
+  "p_cerrar": {
+    "message": "閉じる"
+  },
+  "p_ahora": {
+    "message": "再生中"
+  },
+  "p_original": {
+    "message": "原音"
+  },
+  "p_sinYoutube": {
+    "message": "YouTubeの動画を開いてください"
+  },
+  "p_sinVideo": {
+    "message": "このページには動画がありません"
+  },
+  "p_rechazado": {
+    "message": "別の拡張機能がこの動画の音声を使っています"
+  },
+  "p_apagado": {
+    "message": "Frissonはオフです"
+  },
+  "p_cambiar": {
+    "message": "切り替え"
+  },
+  "p_activada": {
+    "message": "オン"
+  },
+  "p_efecto": {
+    "message": "エフェクト"
+  },
+  "p_pista": {
+    "message": "動画の上でQを押して、聴きながら調整してみて。"
+  },
+  "p_serie": {
+    "message": "初期値に戻す"
+  },
+  "p_volumen": {
+    "message": "エフェクトの音量"
+  },
+  "p_igual": {
+    "message": "同じ"
+  },
+  "p_mas": {
+    "message": "詳細設定"
+  },
+  "p_transicion": {
+    "message": "切り替わり方"
+  },
+  "p_t_apertura": {
+    "message": "ひらいていく"
+  },
+  "p_t_fundido": {
+    "message": "クロスフェード"
+  },
+  "p_t_corte": {
+    "message": "一瞬で"
+  },
+  "p_duracion": {
+    "message": "かかる時間"
+  },
+  "p_visual": {
+    "message": "動画の上のビジュアライザー"
+  },
+  "p_v_no": {
+    "message": "オフ"
+  },
+  "p_v_barras": {
+    "message": "バー"
+  },
+  "p_v_montana": {
+    "message": "山"
+  },
+  "p_v_circulo": {
+    "message": "円"
+  },
+  "p_visual_nota": {
+    "message": "エフェクト中は灰色でくすんでいて、元の音に戻るとパッと色づきます。オンの間はFrissonが各動画の音声を引き受けるので、ほかの音声系の拡張機能（イコライザーや音量ブースター）は同時に使えません。"
+  },
+  "p_empezar": {
+    "message": "どの動画もエフェクトから始める"
+  },
+  "p_seguir": {
+    "message": "YouTubeが次の動画を自動再生しても、エフェクトをかけたままにする"
+  },
+  "p_avisos": {
+    "message": "動画上の通知"
+  },
+  "p_boton": {
+    "message": "ページ上の丸ボタン（このパネルを開く）"
+  },
+  "b_abrir": {
+    "message": "Frissonを開く"
+  }
+}

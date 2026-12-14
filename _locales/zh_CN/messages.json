@@ -1,0 +1,548 @@
+{
+  "n_nombre": {
+    "message": "Frisson"
+  },
+  "n_desc": {
+    "message": "按下 Q，YouTube 的声音从糟糕的音质（老唱片、隔壁房间……）无缝回到原始音质。专为起鸡皮疙瘩的那一刻而做。"
+  },
+  "a_original": {
+    "message": "▲ 原始音质"
+  },
+  "a_efecto": {
+    "message": "▼ {nombre}"
+  },
+  "a_otra": {
+    "message": "另一个扩展已经在用这个视频的音频了（均衡器还是音量增强器？）"
+  },
+  "a_sinVideo": {
+    "message": "这个页面上没有视频"
+  },
+  "a_ajeno": {
+    "message": "这个视频的音频动不了（它来自别的网站）"
+  },
+  "a_clic": {
+    "message": "点一下视频，再按一次 Q"
+  },
+  "g_aparatos": {
+    "message": "从设备里传出来"
+  },
+  "g_lejos": {
+    "message": "在远处，或隔着东西"
+  },
+  "g_viejos": {
+    "message": "来自另一个年代"
+  },
+  "u_kbps": {
+    "message": "{v} kbps"
+  },
+  "u_mm": {
+    "message": "{v} mm"
+  },
+  "u_cm": {
+    "message": "{v} cm"
+  },
+  "u_m": {
+    "message": "{v} m"
+  },
+  "u_m2": {
+    "message": "{v} m²"
+  },
+  "u_s": {
+    "message": "{v} 秒"
+  },
+  "u_bits": {
+    "message": "{v} 位"
+  },
+  "u_db": {
+    "message": "{v} dB"
+  },
+  "u_decada": {
+    "message": "{aaaa} 年代"
+  },
+  "e_comprimido": {
+    "message": "压缩过头的视频"
+  },
+  "e_comprimido_d": {
+    "message": "像被转了一遍又一遍的视频：发闷，没有空气感。低于 40 kbps，单声道。"
+  },
+  "c_comprimido_kbps": {
+    "message": "音质"
+  },
+  "c_comprimido_kbps_a": {
+    "message": "更差"
+  },
+  "c_comprimido_kbps_b": {
+    "message": "更好"
+  },
+  "e_movil": {
+    "message": "手机外放"
+  },
+  "e_movil_d": {
+    "message": "没有低音，尖得刺耳。"
+  },
+  "c_movil_tamano": {
+    "message": "喇叭大小"
+  },
+  "c_movil_tamano_a": {
+    "message": "迷你"
+  },
+  "c_movil_tamano_b": {
+    "message": "大"
+  },
+  "c_movil_volumen": {
+    "message": "手机音量"
+  },
+  "c_movil_volumen_a": {
+    "message": "小声"
+  },
+  "c_movil_volumen_b": {
+    "message": "开到最大"
+  },
+  "e_telefono": {
+    "message": "电话那头"
+  },
+  "e_telefono_d": {
+    "message": "听筒里的声音，带着颗粒感。"
+  },
+  "c_telefono_cobertura": {
+    "message": "信号"
+  },
+  "c_telefono_cobertura_a": {
+    "message": "一格"
+  },
+  "c_telefono_cobertura_b": {
+    "message": "满格"
+  },
+  "c_telefono_linea": {
+    "message": "线路杂音"
+  },
+  "c_telefono_linea_a": {
+    "message": "没有"
+  },
+  "c_telefono_linea_b": {
+    "message": "很多"
+  },
+  "e_walkie": {
+    "message": "对讲机"
+  },
+  "e_walkie_d": {
+    "message": "又窄又断断续续，满是沙沙的电波声。"
+  },
+  "c_walkie_alcance": {
+    "message": "通话距离"
+  },
+  "c_walkie_alcance_a": {
+    "message": "到极限了"
+  },
+  "c_walkie_alcance_b": {
+    "message": "就在旁边"
+  },
+  "c_walkie_interferencias": {
+    "message": "干扰"
+  },
+  "c_walkie_interferencias_a": {
+    "message": "没有"
+  },
+  "c_walkie_interferencias_b": {
+    "message": "很强"
+  },
+  "e_radio": {
+    "message": "AM 收音机"
+  },
+  "e_radio_d": {
+    "message": "窄窄的，噼啪作响，还有点破音。"
+  },
+  "c_radio_emisora": {
+    "message": "电台信号"
+  },
+  "c_radio_emisora_a": {
+    "message": "很远"
+  },
+  "c_radio_emisora_b": {
+    "message": "清晰"
+  },
+  "c_radio_estatica": {
+    "message": "杂音"
+  },
+  "c_radio_estatica_a": {
+    "message": "没有"
+  },
+  "c_radio_estatica_b": {
+    "message": "很多"
+  },
+  "c_radio_saturacion": {
+    "message": "失真"
+  },
+  "c_radio_saturacion_a": {
+    "message": "干净"
+  },
+  "c_radio_saturacion_b": {
+    "message": "全破了"
+  },
+  "e_megafonia": {
+    "message": "车站广播"
+  },
+  "e_megafonia_d": {
+    "message": "廉价喇叭的声音在整个站台上来回回荡。"
+  },
+  "c_megafonia_bocina": {
+    "message": "喇叭"
+  },
+  "c_megafonia_bocina_a": {
+    "message": "廉价"
+  },
+  "c_megafonia_bocina_b": {
+    "message": "高级"
+  },
+  "c_megafonia_recinto": {
+    "message": "空间"
+  },
+  "c_megafonia_recinto_a": {
+    "message": "站台"
+  },
+  "c_megafonia_recinto_b": {
+    "message": "超大车站"
+  },
+  "e_pared": {
+    "message": "隔壁房间"
+  },
+  "e_pared_d": {
+    "message": "能穿过墙的只有低音。"
+  },
+  "c_pared_grosor": {
+    "message": "墙的厚度"
+  },
+  "c_pared_grosor_a": {
+    "message": "薄"
+  },
+  "c_pared_grosor_b": {
+    "message": "厚实"
+  },
+  "c_pared_distancia": {
+    "message": "距离"
+  },
+  "c_pared_distancia_a": {
+    "message": "贴着墙"
+  },
+  "c_pared_distancia_b": {
+    "message": "很远"
+  },
+  "c_pared_sala": {
+    "message": "房间大小"
+  },
+  "c_pared_sala_a": {
+    "message": "卧室"
+  },
+  "c_pared_sala_b": {
+    "message": "仓库"
+  },
+  "e_auriculares": {
+    "message": "别人耳机的漏音"
+  },
+  "e_auriculares_d": {
+    "message": "旁边那人耳机里漏出来的嚓嚓声。"
+  },
+  "c_auriculares_cascos": {
+    "message": "耳机"
+  },
+  "c_auriculares_cascos_a": {
+    "message": "封闭式"
+  },
+  "c_auriculares_cascos_b": {
+    "message": "开放式"
+  },
+  "c_auriculares_distancia": {
+    "message": "距离"
+  },
+  "c_auriculares_distancia_a": {
+    "message": "就在旁边"
+  },
+  "c_auriculares_distancia_b": {
+    "message": "车厢另一头"
+  },
+  "e_coche": {
+    "message": "低音开满的车"
+  },
+  "e_coche_d": {
+    "message": "站在人行道上，只听得到底鼓和震得嗡嗡响的车门。"
+  },
+  "c_coche_bajo": {
+    "message": "低音"
+  },
+  "c_coche_bajo_a": {
+    "message": "正常"
+  },
+  "c_coche_bajo_b": {
+    "message": "低音炮"
+  },
+  "c_coche_ventanillas": {
+    "message": "车窗"
+  },
+  "c_coche_ventanillas_a": {
+    "message": "关着"
+  },
+  "c_coche_ventanillas_b": {
+    "message": "摇下来"
+  },
+  "c_coche_chapa": {
+    "message": "车身共振"
+  },
+  "c_coche_chapa_a": {
+    "message": "没有"
+  },
+  "c_coche_chapa_b": {
+    "message": "全车都在抖"
+  },
+  "e_estadio": {
+    "message": "场馆外的演唱会"
+  },
+  "e_estadio_d": {
+    "message": "体育场在墙的另一边轰隆作响。"
+  },
+  "c_estadio_distancia": {
+    "message": "距离"
+  },
+  "c_estadio_distancia_a": {
+    "message": "门口"
+  },
+  "c_estadio_distancia_b": {
+    "message": "停车场"
+  },
+  "c_estadio_gradas": {
+    "message": "看台回声"
+  },
+  "c_estadio_gradas_a": {
+    "message": "一点"
+  },
+  "c_estadio_gradas_b": {
+    "message": "很多"
+  },
+  "e_cueva": {
+    "message": "山洞或大教堂"
+  },
+  "e_cueva_d": {
+    "message": "到处都在反弹：长长的回声把你包围。"
+  },
+  "c_cueva_sala": {
+    "message": "回声"
+  },
+  "c_cueva_sala_a": {
+    "message": "小礼拜堂"
+  },
+  "c_cueva_sala_b": {
+    "message": "大教堂"
+  },
+  "c_cueva_distancia": {
+    "message": "你站在哪"
+  },
+  "c_cueva_distancia_a": {
+    "message": "前排"
+  },
+  "c_cueva_distancia_b": {
+    "message": "最后面"
+  },
+  "e_agua": {
+    "message": "水下"
+  },
+  "e_agua_d": {
+    "message": "就像在泳池里把头埋进水里。"
+  },
+  "c_agua_profundidad": {
+    "message": "深度"
+  },
+  "c_agua_profundidad_a": {
+    "message": "刚没过头"
+  },
+  "c_agua_profundidad_b": {
+    "message": "沉到底"
+  },
+  "c_agua_oleaje": {
+    "message": "波浪"
+  },
+  "c_agua_oleaje_a": {
+    "message": "平静"
+  },
+  "c_agua_oleaje_b": {
+    "message": "翻涌"
+  },
+  "e_vinilo": {
+    "message": "老黑胶唱片"
+  },
+  "e_vinilo_d": {
+    "message": "噼啪声、翘起的唱片，还有老唱片那种窄窄的声音。"
+  },
+  "c_vinilo_epoca": {
+    "message": "年代"
+  },
+  "c_vinilo_epoca_a": {
+    "message": "留声机"
+  },
+  "c_vinilo_epoca_b": {
+    "message": "电唱机"
+  },
+  "c_vinilo_desgaste": {
+    "message": "磨损"
+  },
+  "c_vinilo_desgaste_a": {
+    "message": "全新"
+  },
+  "c_vinilo_desgaste_b": {
+    "message": "划痕累累"
+  },
+  "c_vinilo_alabeo": {
+    "message": "翘曲"
+  },
+  "c_vinilo_alabeo_a": {
+    "message": "平整"
+  },
+  "c_vinilo_alabeo_b": {
+    "message": "像波浪"
+  },
+  "e_casete": {
+    "message": "磨旧的磁带"
+  },
+  "e_casete_d": {
+    "message": "嘶嘶的底噪、渐渐消失的高音，还有晃悠悠的磁带。"
+  },
+  "c_casete_desgaste": {
+    "message": "磨损"
+  },
+  "c_casete_desgaste_a": {
+    "message": "全新"
+  },
+  "c_casete_desgaste_b": {
+    "message": "磨烂了"
+  },
+  "c_casete_temblor": {
+    "message": "磁带松弛"
+  },
+  "c_casete_temblor_a": {
+    "message": "绷紧"
+  },
+  "c_casete_temblor_b": {
+    "message": "松垮垮"
+  },
+  "e_8bits": {
+    "message": "8 位游戏机"
+  },
+  "e_8bits_d": {
+    "message": "粗糙，一格一格的。"
+  },
+  "c_8bits_bits": {
+    "message": "位数"
+  },
+  "c_8bits_bits_a": {
+    "message": "支离破碎"
+  },
+  "c_8bits_bits_b": {
+    "message": "细腻"
+  },
+  "c_8bits_brillo": {
+    "message": "明亮度"
+  },
+  "c_8bits_brillo_a": {
+    "message": "发闷"
+  },
+  "c_8bits_brillo_b": {
+    "message": "刺耳"
+  },
+  "p_permiso": {
+    "message": "在你允许之前，浏览器不会让这个扩展进入 YouTube。"
+  },
+  "p_permitir": {
+    "message": "在 YouTube 上允许"
+  },
+  "p_cerrar": {
+    "message": "关闭"
+  },
+  "p_ahora": {
+    "message": "正在播放"
+  },
+  "p_original": {
+    "message": "原声"
+  },
+  "p_sinYoutube": {
+    "message": "打开一个 YouTube 视频"
+  },
+  "p_sinVideo": {
+    "message": "这个页面上没有视频"
+  },
+  "p_rechazado": {
+    "message": "另一个扩展正在用这个视频的音频"
+  },
+  "p_apagado": {
+    "message": "Frisson 已关闭"
+  },
+  "p_cambiar": {
+    "message": "切换"
+  },
+  "p_activada": {
+    "message": "开启"
+  },
+  "p_efecto": {
+    "message": "效果"
+  },
+  "p_pista": {
+    "message": "在视频上按 Q，边听边调。"
+  },
+  "p_serie": {
+    "message": "恢复默认"
+  },
+  "p_volumen": {
+    "message": "效果音量"
+  },
+  "p_igual": {
+    "message": "相同"
+  },
+  "p_mas": {
+    "message": "更多设置"
+  },
+  "p_transicion": {
+    "message": "切换方式"
+  },
+  "p_t_apertura": {
+    "message": "渐渐打开"
+  },
+  "p_t_fundido": {
+    "message": "交叉淡化"
+  },
+  "p_t_corte": {
+    "message": "瞬间切换"
+  },
+  "p_duracion": {
+    "message": "用时"
+  },
+  "p_visual": {
+    "message": "视频上的可视化效果"
+  },
+  "p_v_no": {
+    "message": "关"
+  },
+  "p_v_barras": {
+    "message": "柱状"
+  },
+  "p_v_montana": {
+    "message": "山峰"
+  },
+  "p_v_circulo": {
+    "message": "圆环"
+  },
+  "p_visual_nota": {
+    "message": "效果期间它灰暗无光；回到原始音质时，一下子绽放出色彩。开启时，Frisson 会接管每个视频的音频，所以其他音频扩展（均衡器、音量增强器）无法同时使用。"
+  },
+  "p_empezar": {
+    "message": "每个视频都从效果开始"
+  },
+  "p_seguir": {
+    "message": "YouTube 自动播放下一个视频时，保持效果"
+  },
+  "p_avisos": {
+    "message": "视频上的提示"
+  },
+  "p_boton": {
+    "message": "页面上的圆形按钮（打开此面板）"
+  },
+  "b_abrir": {
+    "message": "打开 Frisson"
+  }
+}

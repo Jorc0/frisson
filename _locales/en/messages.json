@@ -1,0 +1,680 @@
+{
+  "n_nombre": {
+    "message": "Frisson",
+    "description": "Extension name. Do not translate."
+  },
+  "n_desc": {
+    "message": "Press Q and YouTube goes from ruined sound (an old record, the room next door…) to full quality, with no cut. Made for chills.",
+    "description": "Store description. Max 132 characters."
+  },
+  "a_original": {
+    "message": "▲ Original quality"
+  },
+  "a_efecto": {
+    "message": "▼ {nombre}",
+    "description": "{nombre} is the effect name. Keep {nombre} as is."
+  },
+  "a_otra": {
+    "message": "Another extension is already using this video's audio (an equalizer or a volume booster?)"
+  },
+  "a_sinVideo": {
+    "message": "There is no video on this page"
+  },
+  "a_ajeno": {
+    "message": "This video's audio can't be touched (it comes from another site)"
+  },
+  "a_clic": {
+    "message": "Click the video and press Q again"
+  },
+  "g_aparatos": {
+    "message": "Through a device"
+  },
+  "g_lejos": {
+    "message": "Far away or through something"
+  },
+  "g_viejos": {
+    "message": "From another era"
+  },
+  "u_kbps": {
+    "message": "{v} kbps",
+    "description": "Unit. Keep {v}."
+  },
+  "u_mm": {
+    "message": "{v} mm",
+    "description": "Unit. Keep {v}."
+  },
+  "u_cm": {
+    "message": "{v} cm",
+    "description": "Unit. Keep {v}."
+  },
+  "u_m": {
+    "message": "{v} m",
+    "description": "Unit. Keep {v}."
+  },
+  "u_m2": {
+    "message": "{v} m²",
+    "description": "Unit. Keep {v}."
+  },
+  "u_s": {
+    "message": "{v} s",
+    "description": "Unit. Keep {v}."
+  },
+  "u_bits": {
+    "message": "{v} bits",
+    "description": "Unit. Keep {v}."
+  },
+  "u_db": {
+    "message": "{v} dB",
+    "description": "Unit. Keep {v}."
+  },
+  "u_decada": {
+    "message": "the {aaaa}s",
+    "description": "A decade. {aaaa} = 1950, {dd} = 50. Use whichever reads naturally."
+  },
+  "e_comprimido": {
+    "message": "Compressed video",
+    "description": "Effect name: short, evocative."
+  },
+  "e_comprimido_d": {
+    "message": "Like a re-upload of a re-upload: dull and airless. Below 40 kbps, in mono."
+  },
+  "c_comprimido_kbps": {
+    "message": "Quality",
+    "description": "Slider name."
+  },
+  "c_comprimido_kbps_a": {
+    "message": "worse",
+    "description": "Slider: label at the minimum end. Very short."
+  },
+  "c_comprimido_kbps_b": {
+    "message": "better",
+    "description": "Slider: label at the maximum end. Very short."
+  },
+  "e_movil": {
+    "message": "Phone speaker",
+    "description": "Effect name: short, evocative."
+  },
+  "e_movil_d": {
+    "message": "No bass, all shrill."
+  },
+  "c_movil_tamano": {
+    "message": "Speaker size",
+    "description": "Slider name."
+  },
+  "c_movil_tamano_a": {
+    "message": "tiny",
+    "description": "Slider: label at the minimum end. Very short."
+  },
+  "c_movil_tamano_b": {
+    "message": "big",
+    "description": "Slider: label at the maximum end. Very short."
+  },
+  "c_movil_volumen": {
+    "message": "Phone volume",
+    "description": "Slider name."
+  },
+  "c_movil_volumen_a": {
+    "message": "low",
+    "description": "Slider: label at the minimum end. Very short."
+  },
+  "c_movil_volumen_b": {
+    "message": "maxed out",
+    "description": "Slider: label at the maximum end. Very short."
+  },
+  "e_telefono": {
+    "message": "Phone call",
+    "description": "Effect name: short, evocative."
+  },
+  "e_telefono_d": {
+    "message": "Down the line, with grain."
+  },
+  "c_telefono_cobertura": {
+    "message": "Signal",
+    "description": "Slider name."
+  },
+  "c_telefono_cobertura_a": {
+    "message": "one bar",
+    "description": "Slider: label at the minimum end. Very short."
+  },
+  "c_telefono_cobertura_b": {
+    "message": "full",
+    "description": "Slider: label at the maximum end. Very short."
+  },
+  "c_telefono_linea": {
+    "message": "Line noise",
+    "description": "Slider name."
+  },
+  "c_telefono_linea_a": {
+    "message": "none",
+    "description": "Slider: label at the minimum end. Very short."
+  },
+  "c_telefono_linea_b": {
+    "message": "lots",
+    "description": "Slider: label at the maximum end. Very short."
+  },
+  "e_walkie": {
+    "message": "Walkie-talkie",
+    "description": "Effect name: short, evocative."
+  },
+  "e_walkie_d": {
+    "message": "Narrow, broken and full of radio hiss."
+  },
+  "c_walkie_alcance": {
+    "message": "Range",
+    "description": "Slider name."
+  },
+  "c_walkie_alcance_a": {
+    "message": "at the limit",
+    "description": "Slider: label at the minimum end. Very short."
+  },
+  "c_walkie_alcance_b": {
+    "message": "right next to you",
+    "description": "Slider: label at the maximum end. Very short."
+  },
+  "c_walkie_interferencias": {
+    "message": "Interference",
+    "description": "Slider name."
+  },
+  "c_walkie_interferencias_a": {
+    "message": "none",
+    "description": "Slider: label at the minimum end. Very short."
+  },
+  "c_walkie_interferencias_b": {
+    "message": "heavy",
+    "description": "Slider: label at the maximum end. Very short."
+  },
+  "e_radio": {
+    "message": "AM radio",
+    "description": "Effect name: short, evocative."
+  },
+  "e_radio_d": {
+    "message": "Narrow, crackling and a little overdriven."
+  },
+  "c_radio_emisora": {
+    "message": "Station quality",
+    "description": "Slider name."
+  },
+  "c_radio_emisora_a": {
+    "message": "distant",
+    "description": "Slider: label at the minimum end. Very short."
+  },
+  "c_radio_emisora_b": {
+    "message": "crisp",
+    "description": "Slider: label at the maximum end. Very short."
+  },
+  "c_radio_estatica": {
+    "message": "Static",
+    "description": "Slider name."
+  },
+  "c_radio_estatica_a": {
+    "message": "none",
+    "description": "Slider: label at the minimum end. Very short."
+  },
+  "c_radio_estatica_b": {
+    "message": "lots",
+    "description": "Slider: label at the maximum end. Very short."
+  },
+  "c_radio_saturacion": {
+    "message": "Overdrive",
+    "description": "Slider name."
+  },
+  "c_radio_saturacion_a": {
+    "message": "clean",
+    "description": "Slider: label at the minimum end. Very short."
+  },
+  "c_radio_saturacion_b": {
+    "message": "broken",
+    "description": "Slider: label at the maximum end. Very short."
+  },
+  "e_megafonia": {
+    "message": "Station announcement",
+    "description": "Effect name: short, evocative."
+  },
+  "e_megafonia_d": {
+    "message": "A tinny horn bouncing all over the platform."
+  },
+  "c_megafonia_bocina": {
+    "message": "Horn",
+    "description": "Slider name."
+  },
+  "c_megafonia_bocina_a": {
+    "message": "cheap",
+    "description": "Slider: label at the minimum end. Very short."
+  },
+  "c_megafonia_bocina_b": {
+    "message": "good",
+    "description": "Slider: label at the maximum end. Very short."
+  },
+  "c_megafonia_recinto": {
+    "message": "Space",
+    "description": "Slider name."
+  },
+  "c_megafonia_recinto_a": {
+    "message": "platform",
+    "description": "Slider: label at the minimum end. Very short."
+  },
+  "c_megafonia_recinto_b": {
+    "message": "huge station",
+    "description": "Slider: label at the maximum end. Very short."
+  },
+  "e_pared": {
+    "message": "The room next door",
+    "description": "Effect name: short, evocative."
+  },
+  "e_pared_d": {
+    "message": "Only the bass makes it through the wall."
+  },
+  "c_pared_grosor": {
+    "message": "Wall thickness",
+    "description": "Slider name."
+  },
+  "c_pared_grosor_a": {
+    "message": "thin",
+    "description": "Slider: label at the minimum end. Very short."
+  },
+  "c_pared_grosor_b": {
+    "message": "solid",
+    "description": "Slider: label at the maximum end. Very short."
+  },
+  "c_pared_distancia": {
+    "message": "Distance",
+    "description": "Slider name."
+  },
+  "c_pared_distancia_a": {
+    "message": "up close",
+    "description": "Slider: label at the minimum end. Very short."
+  },
+  "c_pared_distancia_b": {
+    "message": "far",
+    "description": "Slider: label at the maximum end. Very short."
+  },
+  "c_pared_sala": {
+    "message": "Room size",
+    "description": "Slider name."
+  },
+  "c_pared_sala_a": {
+    "message": "bedroom",
+    "description": "Slider: label at the minimum end. Very short."
+  },
+  "c_pared_sala_b": {
+    "message": "warehouse",
+    "description": "Slider: label at the maximum end. Very short."
+  },
+  "e_auriculares": {
+    "message": "Someone else's headphones",
+    "description": "Effect name: short, evocative."
+  },
+  "e_auriculares_d": {
+    "message": "The tss-tss leaking out of the headphones next to you."
+  },
+  "c_auriculares_cascos": {
+    "message": "Headphones",
+    "description": "Slider name."
+  },
+  "c_auriculares_cascos_a": {
+    "message": "closed",
+    "description": "Slider: label at the minimum end. Very short."
+  },
+  "c_auriculares_cascos_b": {
+    "message": "open",
+    "description": "Slider: label at the maximum end. Very short."
+  },
+  "c_auriculares_distancia": {
+    "message": "Distance",
+    "description": "Slider name."
+  },
+  "c_auriculares_distancia_a": {
+    "message": "right beside you",
+    "description": "Slider: label at the minimum end. Very short."
+  },
+  "c_auriculares_distancia_b": {
+    "message": "other end of the carriage",
+    "description": "Slider: label at the maximum end. Very short."
+  },
+  "e_coche": {
+    "message": "Car with the bass cranked",
+    "description": "Effect name: short, evocative."
+  },
+  "e_coche_d": {
+    "message": "From the sidewalk: just the kick drum and the rattling doors."
+  },
+  "c_coche_bajo": {
+    "message": "Bass",
+    "description": "Slider name."
+  },
+  "c_coche_bajo_a": {
+    "message": "normal",
+    "description": "Slider: label at the minimum end. Very short."
+  },
+  "c_coche_bajo_b": {
+    "message": "subwoofer",
+    "description": "Slider: label at the maximum end. Very short."
+  },
+  "c_coche_ventanillas": {
+    "message": "Windows",
+    "description": "Slider name."
+  },
+  "c_coche_ventanillas_a": {
+    "message": "rolled up",
+    "description": "Slider: label at the minimum end. Very short."
+  },
+  "c_coche_ventanillas_b": {
+    "message": "rolled down",
+    "description": "Slider: label at the maximum end. Very short."
+  },
+  "c_coche_chapa": {
+    "message": "Rattle",
+    "description": "Slider name."
+  },
+  "c_coche_chapa_a": {
+    "message": "none",
+    "description": "Slider: label at the minimum end. Very short."
+  },
+  "c_coche_chapa_b": {
+    "message": "everything shakes",
+    "description": "Slider: label at the maximum end. Very short."
+  },
+  "e_estadio": {
+    "message": "Concert from outside",
+    "description": "Effect name: short, evocative."
+  },
+  "e_estadio_d": {
+    "message": "The stadium booming on the other side of the walls."
+  },
+  "c_estadio_distancia": {
+    "message": "Distance",
+    "description": "Slider name."
+  },
+  "c_estadio_distancia_a": {
+    "message": "at the gate",
+    "description": "Slider: label at the minimum end. Very short."
+  },
+  "c_estadio_distancia_b": {
+    "message": "in the parking lot",
+    "description": "Slider: label at the maximum end. Very short."
+  },
+  "c_estadio_gradas": {
+    "message": "Echo from the stands",
+    "description": "Slider name."
+  },
+  "c_estadio_gradas_a": {
+    "message": "a little",
+    "description": "Slider: label at the minimum end. Very short."
+  },
+  "c_estadio_gradas_b": {
+    "message": "a lot",
+    "description": "Slider: label at the maximum end. Very short."
+  },
+  "e_cueva": {
+    "message": "Cave or cathedral",
+    "description": "Effect name: short, evocative."
+  },
+  "e_cueva_d": {
+    "message": "Everything bounces: a long echo that wraps around you."
+  },
+  "c_cueva_sala": {
+    "message": "Echo",
+    "description": "Slider name."
+  },
+  "c_cueva_sala_a": {
+    "message": "chapel",
+    "description": "Slider: label at the minimum end. Very short."
+  },
+  "c_cueva_sala_b": {
+    "message": "cathedral",
+    "description": "Slider: label at the maximum end. Very short."
+  },
+  "c_cueva_distancia": {
+    "message": "Where you stand",
+    "description": "Slider name."
+  },
+  "c_cueva_distancia_a": {
+    "message": "up front",
+    "description": "Slider: label at the minimum end. Very short."
+  },
+  "c_cueva_distancia_b": {
+    "message": "at the back",
+    "description": "Slider: label at the maximum end. Very short."
+  },
+  "e_agua": {
+    "message": "Underwater",
+    "description": "Effect name: short, evocative."
+  },
+  "e_agua_d": {
+    "message": "Like ducking your head under in the pool."
+  },
+  "c_agua_profundidad": {
+    "message": "Depth",
+    "description": "Slider name."
+  },
+  "c_agua_profundidad_a": {
+    "message": "just under",
+    "description": "Slider: label at the minimum end. Very short."
+  },
+  "c_agua_profundidad_b": {
+    "message": "at the bottom",
+    "description": "Slider: label at the maximum end. Very short."
+  },
+  "c_agua_oleaje": {
+    "message": "Waves",
+    "description": "Slider name."
+  },
+  "c_agua_oleaje_a": {
+    "message": "calm",
+    "description": "Slider: label at the minimum end. Very short."
+  },
+  "c_agua_oleaje_b": {
+    "message": "choppy",
+    "description": "Slider: label at the maximum end. Very short."
+  },
+  "e_vinilo": {
+    "message": "Old vinyl record",
+    "description": "Effect name: short, evocative."
+  },
+  "e_vinilo_d": {
+    "message": "Crackle, a warped disc and the narrow sound of old records."
+  },
+  "c_vinilo_epoca": {
+    "message": "Era",
+    "description": "Slider name."
+  },
+  "c_vinilo_epoca_a": {
+    "message": "gramophone",
+    "description": "Slider: label at the minimum end. Very short."
+  },
+  "c_vinilo_epoca_b": {
+    "message": "turntable",
+    "description": "Slider: label at the maximum end. Very short."
+  },
+  "c_vinilo_desgaste": {
+    "message": "Wear",
+    "description": "Slider name."
+  },
+  "c_vinilo_desgaste_a": {
+    "message": "new",
+    "description": "Slider: label at the minimum end. Very short."
+  },
+  "c_vinilo_desgaste_b": {
+    "message": "scratched",
+    "description": "Slider: label at the maximum end. Very short."
+  },
+  "c_vinilo_alabeo": {
+    "message": "Warp",
+    "description": "Slider name."
+  },
+  "c_vinilo_alabeo_a": {
+    "message": "flat",
+    "description": "Slider: label at the minimum end. Very short."
+  },
+  "c_vinilo_alabeo_b": {
+    "message": "like a wave",
+    "description": "Slider: label at the maximum end. Very short."
+  },
+  "e_casete": {
+    "message": "Worn-out cassette",
+    "description": "Effect name: short, evocative."
+  },
+  "e_casete_d": {
+    "message": "Hiss, fading highs and a tape that wobbles."
+  },
+  "c_casete_desgaste": {
+    "message": "Wear",
+    "description": "Slider name."
+  },
+  "c_casete_desgaste_a": {
+    "message": "new",
+    "description": "Slider: label at the minimum end. Very short."
+  },
+  "c_casete_desgaste_b": {
+    "message": "chewed up",
+    "description": "Slider: label at the maximum end. Very short."
+  },
+  "c_casete_temblor": {
+    "message": "Stretched tape",
+    "description": "Slider name."
+  },
+  "c_casete_temblor_a": {
+    "message": "tight",
+    "description": "Slider: label at the minimum end. Very short."
+  },
+  "c_casete_temblor_b": {
+    "message": "badly stretched",
+    "description": "Slider: label at the maximum end. Very short."
+  },
+  "e_8bits": {
+    "message": "8-bit console",
+    "description": "Effect name: short, evocative."
+  },
+  "e_8bits_d": {
+    "message": "Gritty, in steps."
+  },
+  "c_8bits_bits": {
+    "message": "Bits",
+    "description": "Slider name."
+  },
+  "c_8bits_bits_a": {
+    "message": "broken",
+    "description": "Slider: label at the minimum end. Very short."
+  },
+  "c_8bits_bits_b": {
+    "message": "smooth",
+    "description": "Slider: label at the maximum end. Very short."
+  },
+  "c_8bits_brillo": {
+    "message": "Brightness",
+    "description": "Slider name."
+  },
+  "c_8bits_brillo_a": {
+    "message": "dull",
+    "description": "Slider: label at the minimum end. Very short."
+  },
+  "c_8bits_brillo_b": {
+    "message": "shrill",
+    "description": "Slider: label at the maximum end. Very short."
+  },
+  "p_permiso": {
+    "message": "Your browser won't let the extension into YouTube until you allow it."
+  },
+  "p_permitir": {
+    "message": "Allow on YouTube"
+  },
+  "p_cerrar": {
+    "message": "Close"
+  },
+  "p_ahora": {
+    "message": "Now playing",
+    "description": "Small label above the name of what is sounding now."
+  },
+  "p_original": {
+    "message": "Original",
+    "description": "The video's own, untouched sound. One word if possible."
+  },
+  "p_sinYoutube": {
+    "message": "Open a YouTube video"
+  },
+  "p_sinVideo": {
+    "message": "There is no video on this page"
+  },
+  "p_rechazado": {
+    "message": "Another extension is using this video's audio"
+  },
+  "p_apagado": {
+    "message": "Frisson is off"
+  },
+  "p_cambiar": {
+    "message": "Switch",
+    "description": "Button that switches between the effect and the original sound (shortcut: Q)."
+  },
+  "p_activada": {
+    "message": "On"
+  },
+  "p_efecto": {
+    "message": "Effect"
+  },
+  "p_pista": {
+    "message": "Press Q on the video and tweak it while it plays."
+  },
+  "p_serie": {
+    "message": "Reset"
+  },
+  "p_volumen": {
+    "message": "Effect volume"
+  },
+  "p_igual": {
+    "message": "same",
+    "description": "Effect volume equals the original."
+  },
+  "p_mas": {
+    "message": "More settings"
+  },
+  "p_transicion": {
+    "message": "Switching from one to the other"
+  },
+  "p_t_apertura": {
+    "message": "Opens up",
+    "description": "Transition where the sound opens up gradually (the most chill-inducing)."
+  },
+  "p_t_fundido": {
+    "message": "Crossfade"
+  },
+  "p_t_corte": {
+    "message": "Instant"
+  },
+  "p_duracion": {
+    "message": "Takes",
+    "description": "Followed by a duration, e.g. \"Takes 1.5 s\"."
+  },
+  "p_visual": {
+    "message": "Visualizer over the video"
+  },
+  "p_v_no": {
+    "message": "Off"
+  },
+  "p_v_barras": {
+    "message": "Bars"
+  },
+  "p_v_montana": {
+    "message": "Mountain"
+  },
+  "p_v_circulo": {
+    "message": "Circle"
+  },
+  "p_visual_nota": {
+    "message": "Grey and dull during the effect; it bursts into colour when the original comes back. While it's on, Frisson takes over each video's audio, so other audio extensions (equalizers, volume boosters) can't use it at the same time."
+  },
+  "p_empezar": {
+    "message": "Start every video with the effect"
+  },
+  "p_seguir": {
+    "message": "When YouTube autoplays the next video, keep the effect on"
+  },
+  "p_avisos": {
+    "message": "Notices over the video"
+  },
+  "p_boton": {
+    "message": "Round button on the page (opens this panel)"
+  },
+  "b_abrir": {
+    "message": "Open Frisson"
+  }
+}

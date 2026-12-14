@@ -1,0 +1,548 @@
+{
+  "n_nombre": {
+    "message": "Frisson"
+  },
+  "n_desc": {
+    "message": "Drück Q und YouTube klingt erst kaputt (alte Platte, Nebenzimmer …), dann in voller Qualität – ohne Unterbrechung. Für Gänsehaut."
+  },
+  "a_original": {
+    "message": "▲ Originalqualität"
+  },
+  "a_efecto": {
+    "message": "▼ {nombre}"
+  },
+  "a_otra": {
+    "message": "Eine andere Erweiterung nutzt schon den Ton dieses Videos (ein Equalizer oder Lautstärke-Booster?)"
+  },
+  "a_sinVideo": {
+    "message": "Auf dieser Seite gibt es kein Video"
+  },
+  "a_ajeno": {
+    "message": "An den Ton dieses Videos kommt man nicht ran (er stammt von einer anderen Seite)"
+  },
+  "a_clic": {
+    "message": "Klick aufs Video und drück noch mal Q"
+  },
+  "g_aparatos": {
+    "message": "Aus einem Gerät"
+  },
+  "g_lejos": {
+    "message": "Von weit weg oder durch etwas hindurch"
+  },
+  "g_viejos": {
+    "message": "Aus einer anderen Zeit"
+  },
+  "u_kbps": {
+    "message": "{v} kbit/s"
+  },
+  "u_mm": {
+    "message": "{v} mm"
+  },
+  "u_cm": {
+    "message": "{v} cm"
+  },
+  "u_m": {
+    "message": "{v} m"
+  },
+  "u_m2": {
+    "message": "{v} m²"
+  },
+  "u_s": {
+    "message": "{v} s"
+  },
+  "u_bits": {
+    "message": "{v} Bit"
+  },
+  "u_db": {
+    "message": "{v} dB"
+  },
+  "u_decada": {
+    "message": "die {dd}er"
+  },
+  "e_comprimido": {
+    "message": "Komprimiertes Video"
+  },
+  "e_comprimido_d": {
+    "message": "Wie ein Reupload vom Reupload: dumpf und ohne Luft. Unter 40 kbit/s, in Mono."
+  },
+  "c_comprimido_kbps": {
+    "message": "Qualität"
+  },
+  "c_comprimido_kbps_a": {
+    "message": "schlechter"
+  },
+  "c_comprimido_kbps_b": {
+    "message": "besser"
+  },
+  "e_movil": {
+    "message": "Handylautsprecher"
+  },
+  "e_movil_d": {
+    "message": "Kein Bass, nur schrill."
+  },
+  "c_movil_tamano": {
+    "message": "Lautsprechergröße"
+  },
+  "c_movil_tamano_a": {
+    "message": "winzig"
+  },
+  "c_movil_tamano_b": {
+    "message": "groß"
+  },
+  "c_movil_volumen": {
+    "message": "Handylautstärke"
+  },
+  "c_movil_volumen_a": {
+    "message": "leise"
+  },
+  "c_movil_volumen_b": {
+    "message": "auf Anschlag"
+  },
+  "e_telefono": {
+    "message": "Telefonat"
+  },
+  "e_telefono_d": {
+    "message": "Stimme wie durchs Telefon, leicht körnig."
+  },
+  "c_telefono_cobertura": {
+    "message": "Empfang"
+  },
+  "c_telefono_cobertura_a": {
+    "message": "ein Balken"
+  },
+  "c_telefono_cobertura_b": {
+    "message": "voll"
+  },
+  "c_telefono_linea": {
+    "message": "Leitungsrauschen"
+  },
+  "c_telefono_linea_a": {
+    "message": "keins"
+  },
+  "c_telefono_linea_b": {
+    "message": "viel"
+  },
+  "e_walkie": {
+    "message": "Walkie-Talkie"
+  },
+  "e_walkie_d": {
+    "message": "Schmal, abgehackt und voller Funkrauschen."
+  },
+  "c_walkie_alcance": {
+    "message": "Reichweite"
+  },
+  "c_walkie_alcance_a": {
+    "message": "am Limit"
+  },
+  "c_walkie_alcance_b": {
+    "message": "direkt daneben"
+  },
+  "c_walkie_interferencias": {
+    "message": "Störungen"
+  },
+  "c_walkie_interferencias_a": {
+    "message": "keine"
+  },
+  "c_walkie_interferencias_b": {
+    "message": "heftig"
+  },
+  "e_radio": {
+    "message": "AM-Radio"
+  },
+  "e_radio_d": {
+    "message": "Schmal, knisternd und etwas übersteuert."
+  },
+  "c_radio_emisora": {
+    "message": "Senderqualität"
+  },
+  "c_radio_emisora_a": {
+    "message": "weit weg"
+  },
+  "c_radio_emisora_b": {
+    "message": "glasklar"
+  },
+  "c_radio_estatica": {
+    "message": "Knistern"
+  },
+  "c_radio_estatica_a": {
+    "message": "keins"
+  },
+  "c_radio_estatica_b": {
+    "message": "viel"
+  },
+  "c_radio_saturacion": {
+    "message": "Übersteuerung"
+  },
+  "c_radio_saturacion_a": {
+    "message": "sauber"
+  },
+  "c_radio_saturacion_b": {
+    "message": "kaputt"
+  },
+  "e_megafonia": {
+    "message": "Bahnhofsdurchsage"
+  },
+  "e_megafonia_d": {
+    "message": "Ein blecherner Trichter, der über den ganzen Bahnsteig hallt."
+  },
+  "c_megafonia_bocina": {
+    "message": "Lautsprecher"
+  },
+  "c_megafonia_bocina_a": {
+    "message": "billig"
+  },
+  "c_megafonia_bocina_b": {
+    "message": "gut"
+  },
+  "c_megafonia_recinto": {
+    "message": "Raum"
+  },
+  "c_megafonia_recinto_a": {
+    "message": "Bahnsteig"
+  },
+  "c_megafonia_recinto_b": {
+    "message": "Riesenbahnhof"
+  },
+  "e_pared": {
+    "message": "Im Nebenzimmer"
+  },
+  "e_pared_d": {
+    "message": "Nur der Bass kommt durch die Wand."
+  },
+  "c_pared_grosor": {
+    "message": "Wanddicke"
+  },
+  "c_pared_grosor_a": {
+    "message": "dünn"
+  },
+  "c_pared_grosor_b": {
+    "message": "massiv"
+  },
+  "c_pared_distancia": {
+    "message": "Abstand"
+  },
+  "c_pared_distancia_a": {
+    "message": "ganz nah"
+  },
+  "c_pared_distancia_b": {
+    "message": "weit weg"
+  },
+  "c_pared_sala": {
+    "message": "Raumgröße"
+  },
+  "c_pared_sala_a": {
+    "message": "Zimmer"
+  },
+  "c_pared_sala_b": {
+    "message": "Lagerhalle"
+  },
+  "e_auriculares": {
+    "message": "Fremde Kopfhörer"
+  },
+  "e_auriculares_d": {
+    "message": "Das Tss-tss, das aus den Kopfhörern neben dir dringt."
+  },
+  "c_auriculares_cascos": {
+    "message": "Kopfhörer"
+  },
+  "c_auriculares_cascos_a": {
+    "message": "geschlossen"
+  },
+  "c_auriculares_cascos_b": {
+    "message": "offen"
+  },
+  "c_auriculares_distancia": {
+    "message": "Abstand"
+  },
+  "c_auriculares_distancia_a": {
+    "message": "direkt neben dir"
+  },
+  "c_auriculares_distancia_b": {
+    "message": "am Wagenende"
+  },
+  "e_coche": {
+    "message": "Auto mit Bass am Anschlag"
+  },
+  "e_coche_d": {
+    "message": "Vom Gehweg aus: nur die Kickdrum und scheppernde Türen."
+  },
+  "c_coche_bajo": {
+    "message": "Bass"
+  },
+  "c_coche_bajo_a": {
+    "message": "normal"
+  },
+  "c_coche_bajo_b": {
+    "message": "Subwoofer"
+  },
+  "c_coche_ventanillas": {
+    "message": "Fenster"
+  },
+  "c_coche_ventanillas_a": {
+    "message": "zu"
+  },
+  "c_coche_ventanillas_b": {
+    "message": "runter"
+  },
+  "c_coche_chapa": {
+    "message": "Scheppern"
+  },
+  "c_coche_chapa_a": {
+    "message": "keins"
+  },
+  "c_coche_chapa_b": {
+    "message": "alles bebt"
+  },
+  "e_estadio": {
+    "message": "Konzert von draußen"
+  },
+  "e_estadio_d": {
+    "message": "Das Stadion dröhnt hinter den Mauern."
+  },
+  "c_estadio_distancia": {
+    "message": "Abstand"
+  },
+  "c_estadio_distancia_a": {
+    "message": "am Eingang"
+  },
+  "c_estadio_distancia_b": {
+    "message": "am Parkplatz"
+  },
+  "c_estadio_gradas": {
+    "message": "Echo der Tribünen"
+  },
+  "c_estadio_gradas_a": {
+    "message": "wenig"
+  },
+  "c_estadio_gradas_b": {
+    "message": "viel"
+  },
+  "e_cueva": {
+    "message": "Höhle oder Kathedrale"
+  },
+  "e_cueva_d": {
+    "message": "Alles hallt: ein langes Echo, das dich einhüllt."
+  },
+  "c_cueva_sala": {
+    "message": "Hall"
+  },
+  "c_cueva_sala_a": {
+    "message": "Kapelle"
+  },
+  "c_cueva_sala_b": {
+    "message": "Kathedrale"
+  },
+  "c_cueva_distancia": {
+    "message": "Wo du stehst"
+  },
+  "c_cueva_distancia_a": {
+    "message": "vorne"
+  },
+  "c_cueva_distancia_b": {
+    "message": "ganz hinten"
+  },
+  "e_agua": {
+    "message": "Unter Wasser"
+  },
+  "e_agua_d": {
+    "message": "Wie wenn du im Schwimmbad den Kopf untertauchst."
+  },
+  "c_agua_profundidad": {
+    "message": "Tiefe"
+  },
+  "c_agua_profundidad_a": {
+    "message": "knapp drunter"
+  },
+  "c_agua_profundidad_b": {
+    "message": "am Grund"
+  },
+  "c_agua_oleaje": {
+    "message": "Wellengang"
+  },
+  "c_agua_oleaje_a": {
+    "message": "ruhig"
+  },
+  "c_agua_oleaje_b": {
+    "message": "aufgewühlt"
+  },
+  "e_vinilo": {
+    "message": "Alte Schallplatte"
+  },
+  "e_vinilo_d": {
+    "message": "Knistern, eine wellige Platte und der enge Klang von früher."
+  },
+  "c_vinilo_epoca": {
+    "message": "Epoche"
+  },
+  "c_vinilo_epoca_a": {
+    "message": "Grammophon"
+  },
+  "c_vinilo_epoca_b": {
+    "message": "Plattenspieler"
+  },
+  "c_vinilo_desgaste": {
+    "message": "Abnutzung"
+  },
+  "c_vinilo_desgaste_a": {
+    "message": "neu"
+  },
+  "c_vinilo_desgaste_b": {
+    "message": "zerkratzt"
+  },
+  "c_vinilo_alabeo": {
+    "message": "Wellige Platte"
+  },
+  "c_vinilo_alabeo_a": {
+    "message": "flach"
+  },
+  "c_vinilo_alabeo_b": {
+    "message": "wie eine Welle"
+  },
+  "e_casete": {
+    "message": "Ausgeleierte Kassette"
+  },
+  "e_casete_d": {
+    "message": "Rauschen, schwindende Höhen und ein Band, das eiert."
+  },
+  "c_casete_desgaste": {
+    "message": "Abnutzung"
+  },
+  "c_casete_desgaste_a": {
+    "message": "neu"
+  },
+  "c_casete_desgaste_b": {
+    "message": "zerkaut"
+  },
+  "c_casete_temblor": {
+    "message": "Bandleiern"
+  },
+  "c_casete_temblor_a": {
+    "message": "straff"
+  },
+  "c_casete_temblor_b": {
+    "message": "leiert stark"
+  },
+  "e_8bits": {
+    "message": "8-Bit-Konsole"
+  },
+  "e_8bits_d": {
+    "message": "Rau, in Stufen."
+  },
+  "c_8bits_bits": {
+    "message": "Bits"
+  },
+  "c_8bits_bits_a": {
+    "message": "kaputt"
+  },
+  "c_8bits_bits_b": {
+    "message": "fein"
+  },
+  "c_8bits_brillo": {
+    "message": "Brillanz"
+  },
+  "c_8bits_brillo_a": {
+    "message": "dumpf"
+  },
+  "c_8bits_brillo_b": {
+    "message": "schrill"
+  },
+  "p_permiso": {
+    "message": "Dein Browser lässt die Erweiterung erst auf YouTube, wenn du es erlaubst."
+  },
+  "p_permitir": {
+    "message": "Auf YouTube erlauben"
+  },
+  "p_cerrar": {
+    "message": "Schließen"
+  },
+  "p_ahora": {
+    "message": "Läuft gerade"
+  },
+  "p_original": {
+    "message": "Original"
+  },
+  "p_sinYoutube": {
+    "message": "Öffne ein YouTube-Video"
+  },
+  "p_sinVideo": {
+    "message": "Auf dieser Seite gibt es kein Video"
+  },
+  "p_rechazado": {
+    "message": "Eine andere Erweiterung nutzt den Ton dieses Videos"
+  },
+  "p_apagado": {
+    "message": "Frisson ist aus"
+  },
+  "p_cambiar": {
+    "message": "Umschalten"
+  },
+  "p_activada": {
+    "message": "An"
+  },
+  "p_efecto": {
+    "message": "Effekt"
+  },
+  "p_pista": {
+    "message": "Drück Q im Video und stell den Effekt ein, während er läuft."
+  },
+  "p_serie": {
+    "message": "Zurücksetzen"
+  },
+  "p_volumen": {
+    "message": "Effektlautstärke"
+  },
+  "p_igual": {
+    "message": "gleich"
+  },
+  "p_mas": {
+    "message": "Mehr Einstellungen"
+  },
+  "p_transicion": {
+    "message": "Übergang vom einen zum anderen"
+  },
+  "p_t_apertura": {
+    "message": "Öffnet sich"
+  },
+  "p_t_fundido": {
+    "message": "Überblenden"
+  },
+  "p_t_corte": {
+    "message": "Sofort"
+  },
+  "p_duracion": {
+    "message": "Dauert"
+  },
+  "p_visual": {
+    "message": "Visualisierung über dem Video"
+  },
+  "p_v_no": {
+    "message": "Aus"
+  },
+  "p_v_barras": {
+    "message": "Balken"
+  },
+  "p_v_montana": {
+    "message": "Berg"
+  },
+  "p_v_circulo": {
+    "message": "Kreis"
+  },
+  "p_visual_nota": {
+    "message": "Grau und blass während des Effekts; sobald das Original zurückkommt, explodiert sie in Farbe. Solange sie an ist, übernimmt Frisson den Ton jedes Videos, sodass andere Audio-Erweiterungen (Equalizer, Lautstärke-Booster) ihn nicht gleichzeitig nutzen können."
+  },
+  "p_empezar": {
+    "message": "Jedes Video mit dem Effekt starten"
+  },
+  "p_seguir": {
+    "message": "Wenn YouTube automatisch das nächste Video abspielt, Effekt beibehalten"
+  },
+  "p_avisos": {
+    "message": "Hinweise über dem Video"
+  },
+  "p_boton": {
+    "message": "Runder Knopf auf der Seite (öffnet dieses Panel)"
+  },
+  "b_abrir": {
+    "message": "Frisson öffnen"
+  }
+}

@@ -1,0 +1,548 @@
+{
+  "n_nombre": {
+    "message": "Frisson"
+  },
+  "n_desc": {
+    "message": "Q를 누르면 YouTube 소리가 망가진 소리(낡은 레코드, 옆방…)에서 원래 음질로 끊김 없이 돌아옵니다. 소름 돋는 순간을 위해."
+  },
+  "a_original": {
+    "message": "▲ 원래 음질"
+  },
+  "a_efecto": {
+    "message": "▼ {nombre}"
+  },
+  "a_otra": {
+    "message": "다른 확장 프로그램이 이미 이 영상의 오디오를 쓰고 있어요(이퀄라이저나 볼륨 부스터?)"
+  },
+  "a_sinVideo": {
+    "message": "이 페이지에는 영상이 없어요"
+  },
+  "a_ajeno": {
+    "message": "이 영상의 오디오는 건드릴 수 없어요(다른 사이트에서 와요)"
+  },
+  "a_clic": {
+    "message": "영상을 클릭하고 Q를 다시 눌러 주세요"
+  },
+  "g_aparatos": {
+    "message": "기기를 거쳐서"
+  },
+  "g_lejos": {
+    "message": "멀리서, 또는 무언가 너머로"
+  },
+  "g_viejos": {
+    "message": "다른 시대에서"
+  },
+  "u_kbps": {
+    "message": "{v} kbps"
+  },
+  "u_mm": {
+    "message": "{v} mm"
+  },
+  "u_cm": {
+    "message": "{v} cm"
+  },
+  "u_m": {
+    "message": "{v} m"
+  },
+  "u_m2": {
+    "message": "{v} m²"
+  },
+  "u_s": {
+    "message": "{v}초"
+  },
+  "u_bits": {
+    "message": "{v}비트"
+  },
+  "u_db": {
+    "message": "{v} dB"
+  },
+  "u_decada": {
+    "message": "{aaaa}년대"
+  },
+  "e_comprimido": {
+    "message": "과하게 압축된 영상"
+  },
+  "e_comprimido_d": {
+    "message": "퍼 가고 또 퍼 간 영상처럼 먹먹하고 답답해요. 40 kbps 이하, 모노."
+  },
+  "c_comprimido_kbps": {
+    "message": "음질"
+  },
+  "c_comprimido_kbps_a": {
+    "message": "나쁨"
+  },
+  "c_comprimido_kbps_b": {
+    "message": "좋음"
+  },
+  "e_movil": {
+    "message": "휴대폰 스피커"
+  },
+  "e_movil_d": {
+    "message": "저음은 없고 째지는 소리뿐."
+  },
+  "c_movil_tamano": {
+    "message": "스피커 크기"
+  },
+  "c_movil_tamano_a": {
+    "message": "아주 작음"
+  },
+  "c_movil_tamano_b": {
+    "message": "큼"
+  },
+  "c_movil_volumen": {
+    "message": "휴대폰 볼륨"
+  },
+  "c_movil_volumen_a": {
+    "message": "작게"
+  },
+  "c_movil_volumen_b": {
+    "message": "최대"
+  },
+  "e_telefono": {
+    "message": "전화 너머"
+  },
+  "e_telefono_d": {
+    "message": "수화기 너머로 들리는 지글지글한 목소리."
+  },
+  "c_telefono_cobertura": {
+    "message": "신호"
+  },
+  "c_telefono_cobertura_a": {
+    "message": "한 칸"
+  },
+  "c_telefono_cobertura_b": {
+    "message": "꽉 참"
+  },
+  "c_telefono_linea": {
+    "message": "회선 잡음"
+  },
+  "c_telefono_linea_a": {
+    "message": "없음"
+  },
+  "c_telefono_linea_b": {
+    "message": "많음"
+  },
+  "e_walkie": {
+    "message": "무전기"
+  },
+  "e_walkie_d": {
+    "message": "좁고, 뚝뚝 끊기고, 무전 잡음투성이."
+  },
+  "c_walkie_alcance": {
+    "message": "수신 거리"
+  },
+  "c_walkie_alcance_a": {
+    "message": "아슬아슬"
+  },
+  "c_walkie_alcance_b": {
+    "message": "바로 옆"
+  },
+  "c_walkie_interferencias": {
+    "message": "혼선"
+  },
+  "c_walkie_interferencias_a": {
+    "message": "없음"
+  },
+  "c_walkie_interferencias_b": {
+    "message": "심함"
+  },
+  "e_radio": {
+    "message": "AM 라디오"
+  },
+  "e_radio_d": {
+    "message": "좁고, 지직거리고, 살짝 찢어지는 소리."
+  },
+  "c_radio_emisora": {
+    "message": "수신 상태"
+  },
+  "c_radio_emisora_a": {
+    "message": "희미함"
+  },
+  "c_radio_emisora_b": {
+    "message": "선명함"
+  },
+  "c_radio_estatica": {
+    "message": "잡음"
+  },
+  "c_radio_estatica_a": {
+    "message": "없음"
+  },
+  "c_radio_estatica_b": {
+    "message": "많음"
+  },
+  "c_radio_saturacion": {
+    "message": "찢어짐"
+  },
+  "c_radio_saturacion_a": {
+    "message": "깨끗함"
+  },
+  "c_radio_saturacion_b": {
+    "message": "다 깨짐"
+  },
+  "e_megafonia": {
+    "message": "역 안내 방송"
+  },
+  "e_megafonia_d": {
+    "message": "싸구려 확성기 소리가 승강장 전체에 울려 퍼져요."
+  },
+  "c_megafonia_bocina": {
+    "message": "확성기"
+  },
+  "c_megafonia_bocina_a": {
+    "message": "싸구려"
+  },
+  "c_megafonia_bocina_b": {
+    "message": "고급"
+  },
+  "c_megafonia_recinto": {
+    "message": "공간"
+  },
+  "c_megafonia_recinto_a": {
+    "message": "승강장"
+  },
+  "c_megafonia_recinto_b": {
+    "message": "거대한 역"
+  },
+  "e_pared": {
+    "message": "옆방에서"
+  },
+  "e_pared_d": {
+    "message": "벽을 넘어오는 건 저음뿐."
+  },
+  "c_pared_grosor": {
+    "message": "벽 두께"
+  },
+  "c_pared_grosor_a": {
+    "message": "얇음"
+  },
+  "c_pared_grosor_b": {
+    "message": "두툼함"
+  },
+  "c_pared_distancia": {
+    "message": "거리"
+  },
+  "c_pared_distancia_a": {
+    "message": "벽에 바짝"
+  },
+  "c_pared_distancia_b": {
+    "message": "멀리"
+  },
+  "c_pared_sala": {
+    "message": "방 크기"
+  },
+  "c_pared_sala_a": {
+    "message": "침실"
+  },
+  "c_pared_sala_b": {
+    "message": "창고"
+  },
+  "e_auriculares": {
+    "message": "옆 사람 이어폰 소리"
+  },
+  "e_auriculares_d": {
+    "message": "옆 사람 헤드폰에서 새어 나오는 칙칙 소리."
+  },
+  "c_auriculares_cascos": {
+    "message": "헤드폰"
+  },
+  "c_auriculares_cascos_a": {
+    "message": "밀폐형"
+  },
+  "c_auriculares_cascos_b": {
+    "message": "오픈형"
+  },
+  "c_auriculares_distancia": {
+    "message": "거리"
+  },
+  "c_auriculares_distancia_a": {
+    "message": "바로 옆"
+  },
+  "c_auriculares_distancia_b": {
+    "message": "객차 반대편"
+  },
+  "e_coche": {
+    "message": "베이스 빵빵한 차"
+  },
+  "e_coche_d": {
+    "message": "인도에서 들리는 건 킥 드럼과 덜덜 떨리는 문짝 소리뿐."
+  },
+  "c_coche_bajo": {
+    "message": "베이스"
+  },
+  "c_coche_bajo_a": {
+    "message": "보통"
+  },
+  "c_coche_bajo_b": {
+    "message": "서브우퍼"
+  },
+  "c_coche_ventanillas": {
+    "message": "창문"
+  },
+  "c_coche_ventanillas_a": {
+    "message": "닫힘"
+  },
+  "c_coche_ventanillas_b": {
+    "message": "내림"
+  },
+  "c_coche_chapa": {
+    "message": "차체 떨림"
+  },
+  "c_coche_chapa_a": {
+    "message": "없음"
+  },
+  "c_coche_chapa_b": {
+    "message": "다 흔들림"
+  },
+  "e_estadio": {
+    "message": "밖에서 듣는 공연"
+  },
+  "e_estadio_d": {
+    "message": "벽 너머에서 경기장이 쿵쿵 울려요."
+  },
+  "c_estadio_distancia": {
+    "message": "거리"
+  },
+  "c_estadio_distancia_a": {
+    "message": "입구 앞"
+  },
+  "c_estadio_distancia_b": {
+    "message": "주차장"
+  },
+  "c_estadio_gradas": {
+    "message": "관중석 울림"
+  },
+  "c_estadio_gradas_a": {
+    "message": "조금"
+  },
+  "c_estadio_gradas_b": {
+    "message": "많이"
+  },
+  "e_cueva": {
+    "message": "동굴 또는 대성당"
+  },
+  "e_cueva_d": {
+    "message": "모든 소리가 튕겨 나와요. 온몸을 감싸는 긴 울림."
+  },
+  "c_cueva_sala": {
+    "message": "울림"
+  },
+  "c_cueva_sala_a": {
+    "message": "예배당"
+  },
+  "c_cueva_sala_b": {
+    "message": "대성당"
+  },
+  "c_cueva_distancia": {
+    "message": "서 있는 곳"
+  },
+  "c_cueva_distancia_a": {
+    "message": "앞쪽"
+  },
+  "c_cueva_distancia_b": {
+    "message": "맨 뒤"
+  },
+  "e_agua": {
+    "message": "물속"
+  },
+  "e_agua_d": {
+    "message": "수영장에서 머리까지 물에 담갔을 때처럼."
+  },
+  "c_agua_profundidad": {
+    "message": "깊이"
+  },
+  "c_agua_profundidad_a": {
+    "message": "수면 바로 아래"
+  },
+  "c_agua_profundidad_b": {
+    "message": "바닥"
+  },
+  "c_agua_oleaje": {
+    "message": "물결"
+  },
+  "c_agua_oleaje_a": {
+    "message": "잔잔함"
+  },
+  "c_agua_oleaje_b": {
+    "message": "출렁출렁"
+  },
+  "e_vinilo": {
+    "message": "낡은 LP 레코드"
+  },
+  "e_vinilo_d": {
+    "message": "지직거리는 잡음, 휜 판, 옛날 레코드 특유의 좁은 소리."
+  },
+  "c_vinilo_epoca": {
+    "message": "시대"
+  },
+  "c_vinilo_epoca_a": {
+    "message": "축음기"
+  },
+  "c_vinilo_epoca_b": {
+    "message": "턴테이블"
+  },
+  "c_vinilo_desgaste": {
+    "message": "닳은 정도"
+  },
+  "c_vinilo_desgaste_a": {
+    "message": "새것"
+  },
+  "c_vinilo_desgaste_b": {
+    "message": "긁힘투성이"
+  },
+  "c_vinilo_alabeo": {
+    "message": "판 휨"
+  },
+  "c_vinilo_alabeo_a": {
+    "message": "평평함"
+  },
+  "c_vinilo_alabeo_b": {
+    "message": "물결처럼"
+  },
+  "e_casete": {
+    "message": "닳고 닳은 카세트테이프"
+  },
+  "e_casete_d": {
+    "message": "쉬익 하는 잡음, 사라지는 고음, 울렁이는 테이프."
+  },
+  "c_casete_desgaste": {
+    "message": "닳은 정도"
+  },
+  "c_casete_desgaste_a": {
+    "message": "새것"
+  },
+  "c_casete_desgaste_b": {
+    "message": "너덜너덜"
+  },
+  "c_casete_temblor": {
+    "message": "테이프 늘어짐"
+  },
+  "c_casete_temblor_a": {
+    "message": "팽팽함"
+  },
+  "c_casete_temblor_b": {
+    "message": "축 늘어짐"
+  },
+  "e_8bits": {
+    "message": "8비트 게임기"
+  },
+  "e_8bits_d": {
+    "message": "거칠고, 계단처럼 뚝뚝."
+  },
+  "c_8bits_bits": {
+    "message": "비트 수"
+  },
+  "c_8bits_bits_a": {
+    "message": "깨짐"
+  },
+  "c_8bits_bits_b": {
+    "message": "매끄러움"
+  },
+  "c_8bits_brillo": {
+    "message": "음색 밝기"
+  },
+  "c_8bits_brillo_a": {
+    "message": "먹먹함"
+  },
+  "c_8bits_brillo_b": {
+    "message": "째짐"
+  },
+  "p_permiso": {
+    "message": "허용하기 전까지 브라우저가 이 확장 프로그램을 YouTube에 들여보내지 않아요."
+  },
+  "p_permitir": {
+    "message": "YouTube에서 허용"
+  },
+  "p_cerrar": {
+    "message": "닫기"
+  },
+  "p_ahora": {
+    "message": "지금 재생 중"
+  },
+  "p_original": {
+    "message": "원음"
+  },
+  "p_sinYoutube": {
+    "message": "YouTube 영상을 열어 주세요"
+  },
+  "p_sinVideo": {
+    "message": "이 페이지에는 영상이 없어요"
+  },
+  "p_rechazado": {
+    "message": "다른 확장 프로그램이 이 영상의 오디오를 쓰고 있어요"
+  },
+  "p_apagado": {
+    "message": "Frisson이 꺼져 있어요"
+  },
+  "p_cambiar": {
+    "message": "전환"
+  },
+  "p_activada": {
+    "message": "켜짐"
+  },
+  "p_efecto": {
+    "message": "효과"
+  },
+  "p_pista": {
+    "message": "영상에서 Q를 누르고, 들으면서 조절해 보세요."
+  },
+  "p_serie": {
+    "message": "기본값으로"
+  },
+  "p_volumen": {
+    "message": "효과 볼륨"
+  },
+  "p_igual": {
+    "message": "같음"
+  },
+  "p_mas": {
+    "message": "설정 더 보기"
+  },
+  "p_transicion": {
+    "message": "전환 방식"
+  },
+  "p_t_apertura": {
+    "message": "서서히 열림"
+  },
+  "p_t_fundido": {
+    "message": "크로스페이드"
+  },
+  "p_t_corte": {
+    "message": "즉시"
+  },
+  "p_duracion": {
+    "message": "걸리는 시간"
+  },
+  "p_visual": {
+    "message": "영상 위 비주얼라이저"
+  },
+  "p_v_no": {
+    "message": "끔"
+  },
+  "p_v_barras": {
+    "message": "막대"
+  },
+  "p_v_montana": {
+    "message": "산"
+  },
+  "p_v_circulo": {
+    "message": "원"
+  },
+  "p_visual_nota": {
+    "message": "효과 중에는 회색으로 칙칙하다가, 원래 음질로 돌아오면 확 색이 살아나요. 켜 두면 Frisson이 각 영상의 오디오를 맡기 때문에 다른 오디오 확장 프로그램(이퀄라이저, 볼륨 부스터)은 동시에 쓸 수 없어요."
+  },
+  "p_empezar": {
+    "message": "모든 영상을 효과로 시작"
+  },
+  "p_seguir": {
+    "message": "YouTube가 다음 영상을 자동 재생해도 효과 유지"
+  },
+  "p_avisos": {
+    "message": "영상 위 알림"
+  },
+  "p_boton": {
+    "message": "페이지 위 동그란 버튼(이 패널을 열어요)"
+  },
+  "b_abrir": {
+    "message": "Frisson 열기"
+  }
+}

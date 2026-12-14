@@ -1,0 +1,548 @@
+{
+  "n_nombre": {
+    "message": "Frisson"
+  },
+  "n_desc": {
+    "message": "Нажми Q — и звук YouTube из испорченного (старая пластинка, соседняя комната…) станет оригинальным, без пауз. До мурашек."
+  },
+  "a_original": {
+    "message": "▲ Оригинальное качество"
+  },
+  "a_efecto": {
+    "message": "▼ {nombre}"
+  },
+  "a_otra": {
+    "message": "Звук этого видео уже занят другим расширением (эквалайзер или усилитель громкости?)"
+  },
+  "a_sinVideo": {
+    "message": "На этой странице нет видео"
+  },
+  "a_ajeno": {
+    "message": "К звуку этого видео не подобраться (оно с другого сайта)"
+  },
+  "a_clic": {
+    "message": "Кликни по видео и снова нажми Q"
+  },
+  "g_aparatos": {
+    "message": "Через устройство"
+  },
+  "g_lejos": {
+    "message": "Издалека или через преграду"
+  },
+  "g_viejos": {
+    "message": "Из другой эпохи"
+  },
+  "u_kbps": {
+    "message": "{v} кбит/с"
+  },
+  "u_mm": {
+    "message": "{v} мм"
+  },
+  "u_cm": {
+    "message": "{v} см"
+  },
+  "u_m": {
+    "message": "{v} м"
+  },
+  "u_m2": {
+    "message": "{v} м²"
+  },
+  "u_s": {
+    "message": "{v} с"
+  },
+  "u_bits": {
+    "message": "{v} бит"
+  },
+  "u_db": {
+    "message": "{v} дБ"
+  },
+  "u_decada": {
+    "message": "{dd}-е"
+  },
+  "e_comprimido": {
+    "message": "Пережатое видео"
+  },
+  "e_comprimido_d": {
+    "message": "Как перезалив перезалива: глухо и без воздуха. Ниже 40 кбит/с, в моно."
+  },
+  "c_comprimido_kbps": {
+    "message": "Качество"
+  },
+  "c_comprimido_kbps_a": {
+    "message": "хуже"
+  },
+  "c_comprimido_kbps_b": {
+    "message": "лучше"
+  },
+  "e_movil": {
+    "message": "Динамик телефона"
+  },
+  "e_movil_d": {
+    "message": "Без басов, сплошной писк."
+  },
+  "c_movil_tamano": {
+    "message": "Размер динамика"
+  },
+  "c_movil_tamano_a": {
+    "message": "крошечный"
+  },
+  "c_movil_tamano_b": {
+    "message": "большой"
+  },
+  "c_movil_volumen": {
+    "message": "Громкость телефона"
+  },
+  "c_movil_volumen_a": {
+    "message": "тихо"
+  },
+  "c_movil_volumen_b": {
+    "message": "на максимум"
+  },
+  "e_telefono": {
+    "message": "Телефонный звонок"
+  },
+  "e_telefono_d": {
+    "message": "Голос из трубки, с шорохом."
+  },
+  "c_telefono_cobertura": {
+    "message": "Сигнал"
+  },
+  "c_telefono_cobertura_a": {
+    "message": "одна палка"
+  },
+  "c_telefono_cobertura_b": {
+    "message": "полный"
+  },
+  "c_telefono_linea": {
+    "message": "Шум на линии"
+  },
+  "c_telefono_linea_a": {
+    "message": "нет"
+  },
+  "c_telefono_linea_b": {
+    "message": "много"
+  },
+  "e_walkie": {
+    "message": "Рация"
+  },
+  "e_walkie_d": {
+    "message": "Узко, с обрывами и шипением эфира."
+  },
+  "c_walkie_alcance": {
+    "message": "Дальность"
+  },
+  "c_walkie_alcance_a": {
+    "message": "на пределе"
+  },
+  "c_walkie_alcance_b": {
+    "message": "совсем рядом"
+  },
+  "c_walkie_interferencias": {
+    "message": "Помехи"
+  },
+  "c_walkie_interferencias_a": {
+    "message": "нет"
+  },
+  "c_walkie_interferencias_b": {
+    "message": "сильные"
+  },
+  "e_radio": {
+    "message": "AM-радио"
+  },
+  "e_radio_d": {
+    "message": "Узко, с треском и лёгким перегрузом."
+  },
+  "c_radio_emisora": {
+    "message": "Качество станции"
+  },
+  "c_radio_emisora_a": {
+    "message": "далёкая"
+  },
+  "c_radio_emisora_b": {
+    "message": "чёткая"
+  },
+  "c_radio_estatica": {
+    "message": "Треск"
+  },
+  "c_radio_estatica_a": {
+    "message": "нет"
+  },
+  "c_radio_estatica_b": {
+    "message": "много"
+  },
+  "c_radio_saturacion": {
+    "message": "Перегруз"
+  },
+  "c_radio_saturacion_a": {
+    "message": "чисто"
+  },
+  "c_radio_saturacion_b": {
+    "message": "хрипит"
+  },
+  "e_megafonia": {
+    "message": "Объявление на вокзале"
+  },
+  "e_megafonia_d": {
+    "message": "Жестяной рупор, и эхо гуляет по всей платформе."
+  },
+  "c_megafonia_bocina": {
+    "message": "Рупор"
+  },
+  "c_megafonia_bocina_a": {
+    "message": "дешёвый"
+  },
+  "c_megafonia_bocina_b": {
+    "message": "хороший"
+  },
+  "c_megafonia_recinto": {
+    "message": "Помещение"
+  },
+  "c_megafonia_recinto_a": {
+    "message": "платформа"
+  },
+  "c_megafonia_recinto_b": {
+    "message": "огромный вокзал"
+  },
+  "e_pared": {
+    "message": "В соседней комнате"
+  },
+  "e_pared_d": {
+    "message": "Сквозь стену доходят только басы."
+  },
+  "c_pared_grosor": {
+    "message": "Толщина стены"
+  },
+  "c_pared_grosor_a": {
+    "message": "тонкая"
+  },
+  "c_pared_grosor_b": {
+    "message": "капитальная"
+  },
+  "c_pared_distancia": {
+    "message": "Расстояние"
+  },
+  "c_pared_distancia_a": {
+    "message": "вплотную"
+  },
+  "c_pared_distancia_b": {
+    "message": "далеко"
+  },
+  "c_pared_sala": {
+    "message": "Размер комнаты"
+  },
+  "c_pared_sala_a": {
+    "message": "комнатка"
+  },
+  "c_pared_sala_b": {
+    "message": "ангар"
+  },
+  "e_auriculares": {
+    "message": "Чужие наушники"
+  },
+  "e_auriculares_d": {
+    "message": "То самое «тсс-тсс», что сочится из наушников соседа."
+  },
+  "c_auriculares_cascos": {
+    "message": "Наушники"
+  },
+  "c_auriculares_cascos_a": {
+    "message": "закрытые"
+  },
+  "c_auriculares_cascos_b": {
+    "message": "открытые"
+  },
+  "c_auriculares_distancia": {
+    "message": "Расстояние"
+  },
+  "c_auriculares_distancia_a": {
+    "message": "впритык"
+  },
+  "c_auriculares_distancia_b": {
+    "message": "конец вагона"
+  },
+  "e_coche": {
+    "message": "Машина с басами на всю"
+  },
+  "e_coche_d": {
+    "message": "С тротуара: только бочка и дребезжащий кузов."
+  },
+  "c_coche_bajo": {
+    "message": "Бас"
+  },
+  "c_coche_bajo_a": {
+    "message": "обычный"
+  },
+  "c_coche_bajo_b": {
+    "message": "сабвуфер"
+  },
+  "c_coche_ventanillas": {
+    "message": "Окна"
+  },
+  "c_coche_ventanillas_a": {
+    "message": "закрыты"
+  },
+  "c_coche_ventanillas_b": {
+    "message": "опущены"
+  },
+  "c_coche_chapa": {
+    "message": "Дребезг"
+  },
+  "c_coche_chapa_a": {
+    "message": "нет"
+  },
+  "c_coche_chapa_b": {
+    "message": "всё трясётся"
+  },
+  "e_estadio": {
+    "message": "Концерт из-за забора"
+  },
+  "e_estadio_d": {
+    "message": "Стадион гремит по ту сторону стен."
+  },
+  "c_estadio_distancia": {
+    "message": "Расстояние"
+  },
+  "c_estadio_distancia_a": {
+    "message": "у входа"
+  },
+  "c_estadio_distancia_b": {
+    "message": "на парковке"
+  },
+  "c_estadio_gradas": {
+    "message": "Эхо трибун"
+  },
+  "c_estadio_gradas_a": {
+    "message": "чуть-чуть"
+  },
+  "c_estadio_gradas_b": {
+    "message": "много"
+  },
+  "e_cueva": {
+    "message": "Пещера или собор"
+  },
+  "e_cueva_d": {
+    "message": "Всё отражается: долгое эхо обволакивает тебя."
+  },
+  "c_cueva_sala": {
+    "message": "Эхо"
+  },
+  "c_cueva_sala_a": {
+    "message": "часовня"
+  },
+  "c_cueva_sala_b": {
+    "message": "собор"
+  },
+  "c_cueva_distancia": {
+    "message": "Где ты стоишь"
+  },
+  "c_cueva_distancia_a": {
+    "message": "впереди"
+  },
+  "c_cueva_distancia_b": {
+    "message": "в глубине"
+  },
+  "e_agua": {
+    "message": "Под водой"
+  },
+  "e_agua_d": {
+    "message": "Как будто окунулся с головой в бассейне."
+  },
+  "c_agua_profundidad": {
+    "message": "Глубина"
+  },
+  "c_agua_profundidad_a": {
+    "message": "у поверхности"
+  },
+  "c_agua_profundidad_b": {
+    "message": "на дне"
+  },
+  "c_agua_oleaje": {
+    "message": "Волны"
+  },
+  "c_agua_oleaje_a": {
+    "message": "штиль"
+  },
+  "c_agua_oleaje_b": {
+    "message": "неспокойно"
+  },
+  "e_vinilo": {
+    "message": "Старая пластинка"
+  },
+  "e_vinilo_d": {
+    "message": "Треск, покоробленный диск и узкий звук старых записей."
+  },
+  "c_vinilo_epoca": {
+    "message": "Эпоха"
+  },
+  "c_vinilo_epoca_a": {
+    "message": "граммофон"
+  },
+  "c_vinilo_epoca_b": {
+    "message": "проигрыватель"
+  },
+  "c_vinilo_desgaste": {
+    "message": "Износ"
+  },
+  "c_vinilo_desgaste_a": {
+    "message": "новая"
+  },
+  "c_vinilo_desgaste_b": {
+    "message": "запиленная"
+  },
+  "c_vinilo_alabeo": {
+    "message": "Кривая пластинка"
+  },
+  "c_vinilo_alabeo_a": {
+    "message": "ровная"
+  },
+  "c_vinilo_alabeo_b": {
+    "message": "как волна"
+  },
+  "e_casete": {
+    "message": "Заезженная кассета"
+  },
+  "e_casete_d": {
+    "message": "Шипение, уходящие верха и плавающая плёнка."
+  },
+  "c_casete_desgaste": {
+    "message": "Износ"
+  },
+  "c_casete_desgaste_a": {
+    "message": "новая"
+  },
+  "c_casete_desgaste_b": {
+    "message": "зажёванная"
+  },
+  "c_casete_temblor": {
+    "message": "Растянутая плёнка"
+  },
+  "c_casete_temblor_a": {
+    "message": "тугая"
+  },
+  "c_casete_temblor_b": {
+    "message": "сильно растянута"
+  },
+  "e_8bits": {
+    "message": "8-битная приставка"
+  },
+  "e_8bits_d": {
+    "message": "Шершаво, ступеньками."
+  },
+  "c_8bits_bits": {
+    "message": "Биты"
+  },
+  "c_8bits_bits_a": {
+    "message": "грубо"
+  },
+  "c_8bits_bits_b": {
+    "message": "гладко"
+  },
+  "c_8bits_brillo": {
+    "message": "Яркость"
+  },
+  "c_8bits_brillo_a": {
+    "message": "глухо"
+  },
+  "c_8bits_brillo_b": {
+    "message": "пискляво"
+  },
+  "p_permiso": {
+    "message": "Браузер не пустит расширение на YouTube, пока ты не разрешишь."
+  },
+  "p_permitir": {
+    "message": "Разрешить на YouTube"
+  },
+  "p_cerrar": {
+    "message": "Закрыть"
+  },
+  "p_ahora": {
+    "message": "Сейчас звучит"
+  },
+  "p_original": {
+    "message": "Оригинал"
+  },
+  "p_sinYoutube": {
+    "message": "Открой видео на YouTube"
+  },
+  "p_sinVideo": {
+    "message": "На этой странице нет видео"
+  },
+  "p_rechazado": {
+    "message": "Звук этого видео занят другим расширением"
+  },
+  "p_apagado": {
+    "message": "Frisson выключен"
+  },
+  "p_cambiar": {
+    "message": "Переключить"
+  },
+  "p_activada": {
+    "message": "Вкл."
+  },
+  "p_efecto": {
+    "message": "Эффект"
+  },
+  "p_pista": {
+    "message": "Нажми Q на видео и подстраивай прямо на ходу."
+  },
+  "p_serie": {
+    "message": "Сбросить"
+  },
+  "p_volumen": {
+    "message": "Громкость эффекта"
+  },
+  "p_igual": {
+    "message": "как оригинал"
+  },
+  "p_mas": {
+    "message": "Ещё настройки"
+  },
+  "p_transicion": {
+    "message": "Переход от одного к другому"
+  },
+  "p_t_apertura": {
+    "message": "Раскрывается"
+  },
+  "p_t_fundido": {
+    "message": "Кроссфейд"
+  },
+  "p_t_corte": {
+    "message": "Сразу"
+  },
+  "p_duracion": {
+    "message": "Длится"
+  },
+  "p_visual": {
+    "message": "Визуализация поверх видео"
+  },
+  "p_v_no": {
+    "message": "Выкл."
+  },
+  "p_v_barras": {
+    "message": "Столбики"
+  },
+  "p_v_montana": {
+    "message": "Гора"
+  },
+  "p_v_circulo": {
+    "message": "Круг"
+  },
+  "p_visual_nota": {
+    "message": "Серая и тусклая, пока идёт эффект; когда возвращается оригинал, вспыхивает цветом. Пока она включена, Frisson берёт на себя звук каждого видео, и другие аудиорасширения (эквалайзеры, усилители громкости) не могут им пользоваться одновременно."
+  },
+  "p_empezar": {
+    "message": "Начинать каждое видео с эффектом"
+  },
+  "p_seguir": {
+    "message": "Когда YouTube сам включает следующее видео, оставлять эффект"
+  },
+  "p_avisos": {
+    "message": "Уведомления поверх видео"
+  },
+  "p_boton": {
+    "message": "Круглая кнопка на странице (открывает эту панель)"
+  },
+  "b_abrir": {
+    "message": "Открыть Frisson"
+  }
+}

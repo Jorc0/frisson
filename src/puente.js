@@ -1,13 +1,21 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Jorc0
 // Corre en el mundo aislado de la extensión: lee y guarda en chrome.storage, se lo pasa a src/pagina.js
 // y le lleva las órdenes del panel. Los datos viajan como texto JSON porque los objetos no cruzan bien entre mundos.
 (function () {
   'use strict';
+  const L = YFR_logica;
   let datos = null;
 
   const enviar = () => document.dispatchEvent(new CustomEvent('yfr:datos', { detail: JSON.stringify(datos) }));
 
+  // La página no tiene chrome.i18n: se le pasan ya traducidos los textos que enseña.
   chrome.storage.sync.get('ajustes').then(s => {
-    datos = { ajustes: { ...YFR_AJUSTES_BASE, ...s.ajustes } };
+    datos = {
+      ajustes: { ...YFR_AJUSTES_BASE, ...s.ajustes },
+      textos: Object.fromEntries(L.clavesPagina().map(k => [k, chrome.i18n.getMessage(k)])),
+      idioma: chrome.i18n.getUILanguage(),
+    };
     enviar();
     aplicarBoton();
   });
@@ -53,17 +61,20 @@
     :host([hidden]) { display: none !important; }
     button {
       position: fixed; left: 20px; bottom: 20px; z-index: 2147483000;
-      width: 46px; height: 46px; padding: 0; border-radius: 50%; cursor: pointer;
+      width: 44px; height: 44px; padding: 0; border-radius: 50%; cursor: pointer;
       display: grid; place-items: center;
-      background: #16161c; border: 1.5px solid #ffcf40; color: #ffcf40;
-      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.5); opacity: 0.85; transition: transform 0.15s, opacity 0.15s;
+      background: #0e0d0c; border: 1px solid rgba(255, 207, 64, 0.45); color: #ffcf40;
+      box-shadow: 0 3px 14px rgba(0, 0, 0, 0.55); opacity: 0.8; transition: opacity 0.2s, border-color 0.2s;
     }
-    button:hover, button[aria-expanded="true"] { opacity: 1; transform: scale(1.08); }
-    button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+    button path { transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.4); transform-origin: 50% 85%; transform-box: fill-box; }
+    button:not(:hover):not([aria-expanded="true"]) path.vello { transform: rotate(50deg) scaleY(0.8); }
+    button:hover, button[aria-expanded="true"] { opacity: 1; border-color: #ffcf40; }
+    button:focus-visible { outline: 2px solid #ece5d8; outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) { button path { transition: none; } }
     iframe {
-      position: fixed; left: 20px; bottom: 78px; z-index: 2147483000;
-      width: 372px; height: min(640px, calc(100vh - 110px)); border: 1px solid #3a3a46; border-radius: 10px;
-      background: #16161c; color-scheme: dark; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+      position: fixed; left: 20px; bottom: 76px; z-index: 2147483000;
+      width: 372px; height: min(640px, calc(100vh - 108px)); border: 1px solid #2b2824; border-radius: 14px;
+      background: #0e0d0c; color-scheme: dark; box-shadow: 0 10px 34px rgba(0, 0, 0, 0.65);
     }`;
   let anfitrion = null;
   let boton = null;
@@ -85,22 +96,30 @@
     estilo.textContent = ESTILO;
     boton = document.createElement('button');
     boton.type = 'button';
-    boton.title = 'Frisson para YouTube';
-    boton.setAttribute('aria-label', 'Abrir Frisson para YouTube');
+    boton.title = L.t('n_nombre');
+    boton.setAttribute('aria-label', L.t('b_abrir'));
     boton.setAttribute('aria-expanded', 'false');
-    // Una onda pequeña que de golpe se hace grande: el paso a la calidad original.
+    // Tres vellos sobre la piel: tumbados en reposo, se ponen de punta al pasar por encima.
     const svg = document.createElementNS(SVG, 'svg');
     svg.setAttribute('viewBox', '0 0 24 24');
     svg.setAttribute('width', '24');
     svg.setAttribute('height', '24');
-    const onda = document.createElementNS(SVG, 'path');
-    onda.setAttribute('d', 'M2 12c1.2 0 1.2-1.5 2.4-1.5S5.6 12 6.8 12s1.2-1.5 2.4-1.5S10.4 12 11 12c.8 0 1.2-8 2.6-8s1.6 16 3 16 1.6-12 3-12 1.2 4 2.4 4');
-    onda.setAttribute('fill', 'none');
-    onda.setAttribute('stroke', 'currentColor');
-    onda.setAttribute('stroke-width', '2');
-    onda.setAttribute('stroke-linecap', 'round');
-    onda.setAttribute('stroke-linejoin', 'round');
-    svg.append(onda);
+    const trazos = [
+      ['M3.5 19.5c3-1.4 14-1.4 17 0', 'piel'],
+      ['M8.2 18.6c-.5-2.6.6-5.2-.4-8.2', 'vello'],
+      ['M12 18.3c.2-3.6-.6-7.4.3-11.3', 'vello'],
+      ['M15.8 18.6c.4-2.4-.5-5 .5-8', 'vello'],
+    ];
+    for (const [d, clase] of trazos) {
+      const p = document.createElementNS(SVG, 'path');
+      p.setAttribute('d', d);
+      p.setAttribute('class', clase);
+      p.setAttribute('fill', 'none');
+      p.setAttribute('stroke', 'currentColor');
+      p.setAttribute('stroke-width', clase === 'piel' ? '1.6' : '1.8');
+      p.setAttribute('stroke-linecap', 'round');
+      svg.append(p);
+    }
     boton.append(svg);
     boton.addEventListener('click', () => (marco ? cerrarPanel() : abrirPanel()));
     raiz.append(estilo, boton);
@@ -118,7 +137,7 @@
     if (marco || !anfitrion) return;
     marco = document.createElement('iframe');
     marco.src = chrome.runtime.getURL('popup/popup.html?incrustado');
-    marco.title = 'Frisson para YouTube';
+    marco.title = L.t('n_nombre');
     anfitrion.shadowRoot.append(marco);
     boton.setAttribute('aria-expanded', 'true');
   }

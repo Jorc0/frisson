@@ -1,8 +1,17 @@
 {
   "manifest_version": 3,
-  "name": "Frisson para YouTube",
-  "version": "0.5.0",
-  "description": "Con la Q, el audio de YouTube pasa de un efecto (vídeo comprimido, la habitación de al lado, un vinilo viejo…) a la calidad original sin cortes, con un visualizador sobre el vídeo.",
+  "name": "__MSG_n_nombre__",
+  "version": "0.6.0",
+  "description": "__MSG_n_desc__",
+  "default_locale": "en",
+  "homepage_url": "https://github.com/Jorc0/frisson",
+  "icons": {
+    "16": "iconos/16.png",
+    "32": "iconos/32.png",
+    "48": "iconos/48.png",
+    "96": "iconos/96.png",
+    "128": "iconos/128.png"
+  },
   "permissions": ["storage"],
   "host_permissions": ["https://www.youtube.com/*", "https://music.youtube.com/*", "https://m.youtube.com/*"],
   "browser_specific_settings": {
@@ -14,8 +23,13 @@
   },
   "background": { "scripts": ["src/fondo.js"] },
   "action": {
-    "default_title": "Frisson para YouTube",
-    "default_popup": "popup/popup.html"
+    "default_title": "__MSG_n_nombre__",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "iconos/16.png",
+      "32": "iconos/32.png",
+      "48": "iconos/48.png"
+    }
   },
   "content_scripts": [
     {
@@ -26,7 +40,7 @@
     },
     {
       "matches": ["https://www.youtube.com/*", "https://music.youtube.com/*", "https://m.youtube.com/*"],
-      "js": ["src/ajustes.js", "src/puente.js"],
+      "js": ["src/logica.js", "src/ajustes.js", "src/puente.js"],
       "run_at": "document_start"
     }
   ],

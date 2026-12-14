@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 Jorc0
 // Al dar permiso para YouTube, los scripts solo entran en las páginas que se carguen después:
 // recarga las pestañas de YouTube que ya estaban abiertas.
 chrome.permissions.onAdded.addListener(async ({ origins = [] }) => {

@@ -1,0 +1,33 @@
+# Changelog
+
+## 0.6.0
+
+- New name: **Frisson**.
+- New panel: each effect name looks the way it sounds, and a row of hair stands up when the sound opens.
+- Translated into Spanish, Portuguese (Brazil), French, German, Italian, Russian, Hindi, Japanese, Korean and Simplified Chinese. The panel follows the browser language.
+- New option, off by default: keep the effect on when YouTube autoplays the next video. Picking another video by hand still starts in full quality.
+- New icon, without YouTube colours.
+
+## 0.5.0
+
+- Switching is by hand only: the automatic mode that looked for drops is gone.
+- 15 effects in three groups (through a device, far away or through something, from another era), each with its own sliders.
+- Visualizer over the video (bars, mountain or circle), grey with the effect and in colour when the sound opens.
+
+## 0.4.0
+
+- Sliders for each sound, named after real things (wall thickness, distance, depth…).
+- Round button on the YouTube page that opens the panel over the video.
+- Room echo, radio static and swell for the underwater effect.
+
+## 0.3.0
+
+- Automatic mode that found the drops by itself (removed in 0.5).
+
+## 0.2.0
+
+- The panel asks for permission to work on YouTube.
+
+## 0.1.0
+
+- First version: low and original quality on YouTube, switching with no cut.
