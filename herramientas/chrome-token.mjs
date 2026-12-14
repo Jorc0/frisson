@@ -3,8 +3,9 @@
 // Saca una vez el refresh token de la Chrome Web Store y lo guarda como CWS_REFRESH_TOKEN en
 // <secretos>/chrome-frisson.env (<secretos> es FRISSON_SECRETOS o B:/Apps/config/secretos).
 // Abre el navegador para iniciar sesión con la cuenta dueña de Frisson en la tienda y recoge la respuesta en
-// http://localhost:8765/ (si el cliente OAuth es de tipo «Aplicación web», esa dirección tiene que estar en sus
-// «URI de redireccionamiento autorizados»; los de tipo «Escritorio» la aceptan sin más).
+// http://localhost:8779/ (si el cliente OAuth es de tipo «Aplicación web», esa dirección tiene que estar en sus
+// «URI de redireccionamiento autorizados»; los de tipo «Escritorio» la aceptan sin más). No 8765: Windows puede
+// reservar puertos sueltos (netsh interface ipv4 show excludedportrange protocol=tcp) y entonces no deja escuchar.
 // Uso: node herramientas/chrome-token.mjs
 import { execFile } from 'node:child_process';
 import crypto from 'node:crypto';
@@ -13,7 +14,7 @@ import http from 'node:http';
 import path from 'node:path';
 
 const ARCHIVO = path.join(process.env.FRISSON_SECRETOS ?? 'B:/Apps/config/secretos', 'chrome-frisson.env');
-const PUERTO = 8765;
+const PUERTO = 8779;
 const VUELTA = `http://localhost:${PUERTO}/`;
 
 const texto = fs.readFileSync(ARCHIVO, 'utf8');
@@ -40,7 +41,8 @@ const codigo = await new Promise((resolver, fallar) => {
     else fallar(new Error(`Google respondió ${q.get('error') ?? 'con un estado distinto'}`));
   }).listen(PUERTO, host));
   console.log(`Abre esto si el navegador no se abre solo:\n${url}`);
-  execFile('explorer.exe', [url]);
+  // explorer.exe no abre direcciones tan largas con «&», y «start» de cmd las corta en el primer «&».
+  execFile('rundll32.exe', ['url.dll,FileProtocolHandler', url]);
 });
 
 const r = await fetch('https://oauth2.googleapis.com/token', {
