@@ -734,6 +734,9 @@
   "p_visual_siempre": {
     "message": "Also without the effect"
   },
+  "p_visual_color": {
+    "message": "In color"
+  },
   "p_visual_musica": {
     "message": "Only on YouTube Music"
   },
@@ -742,6 +745,12 @@
   },
   "p_seguir": {
     "message": "Keep the effect when the next video autoplays"
+  },
+  "p_auto": {
+    "message": "Automatic Q at the drop (experimental)"
+  },
+  "p_auto_t": {
+    "message": "Listens to the song: when it calms down, the effect comes in on its own; when the drop hits, the original comes back. Only in music videos. It can miss a drop or fire early, and the sound runs a hair behind the picture."
   },
   "p_avisos": {
     "message": "Notices over the video"
@@ -766,6 +775,12 @@
   },
   "p_aviso_novedad": {
     "message": "Frisson has been updated: see what’s new"
+  },
+  "p_actualizar": {
+    "message": "Update"
+  },
+  "p_aviso_version": {
+    "message": "Frisson {v} is out. This copy doesn’t update itself: download the new one from GitHub."
   },
   "p_version": {
     "message": "Version {v}"
@@ -815,6 +830,9 @@
   "b_asa": {
     "message": "Resize the panel (double-click: usual size)"
   },
+  "nv_0_8_2": {
+    "message": "New in Settings, automatic Q (experimental): in songs, the effect comes in by itself when the music calms down, and the original comes back at the drop.\nThe visualizer can be in colour or in greys.\n«Warp» in Vinyl is now really noticeable.\nTidier settings, with no scrollbars in sight.\nFor Firefox there is now a file that installs and updates itself; copies that don’t update themselves tell you when there is a new version."
+  },
   "nv_0_8_0": {
     "message": "Settings open in a small window beside the panel, so they never cover the effects.\nThe palette at the top switches design (and colour, in Device) in a moment.\nThis list shows what each version brings, with a discreet notice when there is something new.\nOn YouTube, put the panel in any corner or wherever you like, and change its size.\nShorter, easier texts.\nEasier to use with the keyboard and screen readers, and the Q key can be turned off.\nNew effect «Your own»: you shape the sound with four controls (bass, brightness, grit, wobble).\nEffects sound a little cleaner right where they cut: a small unwanted bump is gone.\nTwo new colours for Device: Bubblegum and Executive."
   },
@@ -844,6 +862,9 @@
   },
   "p_teclaQ": {
     "message": "Switch with the Q key"
+  },
+  "p_al_ver": {
+    "message": "While watching"
   },
   "p_tamano": {
     "message": "Size"

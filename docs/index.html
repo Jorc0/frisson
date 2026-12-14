@@ -175,12 +175,11 @@
             <dt>Firefox</dt>
             <dd><a href="https://addons.mozilla.org/firefox/addon/frisson/">addons.mozilla.org</a> <span class="pronto">— coming soon</span></dd>
 
-            <dt>From source<small>Firefox 140 or later, Zen, LibreWolf, Floorp…</small></dt>
+            <dt>From GitHub<small>Firefox 140 or later, Zen, LibreWolf, Floorp…</small></dt>
             <dd>
               <ol class="lista">
-                <li>Download the source from the <a href="https://github.com/Jorc0/frisson/releases/latest">latest release</a> and unzip it, or clone the repository.</li>
-                <li>Open <code>about:debugging#/runtime/this-firefox</code> and choose <b>Load Temporary Add-on…</b></li>
-                <li>Select <code>manifest.json</code>.</li>
+                <li>Download <code>frisson-&lt;version&gt;-firefox.xpi</code> from the <a href="https://github.com/Jorc0/frisson/releases/latest">latest release</a>.</li>
+                <li>Open it with Firefox (or drag it onto a Firefox window) and accept. Mozilla signs it, and it updates itself.</li>
               </ol>
               <p class="nota">The first time, the panel asks for permission to work on YouTube; without it the extension does nothing.</p>
             </dd>
@@ -189,6 +188,7 @@
             <dd>
               <p><a href="https://chromewebstore.google.com/detail/frisson/pgjnffjmejdnnkjgbpmlblbfhjnigajd"><img src="images/chrome-web-store.png" width="206" height="58" alt="Available in the Chrome Web Store"></a></p>
               <p class="nota">In Edge, accept “Allow extensions from other stores” when it asks.</p>
+              <p class="nota">Or from the <a href="https://github.com/Jorc0/frisson/releases/latest">latest release</a>: unzip <code>frisson-&lt;version&gt;-chromium.zip</code>, turn on Developer mode in <code>chrome://extensions</code> and choose <b>Load unpacked</b>. This copy doesn’t update itself; the panel tells you when there’s a new version.</p>
             </dd>
           </dl>
         </div>

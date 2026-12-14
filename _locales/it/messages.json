@@ -602,6 +602,9 @@
   "p_visual_siempre": {
     "message": "Anche senza l'effetto"
   },
+  "p_visual_color": {
+    "message": "A colori"
+  },
   "p_visual_musica": {
     "message": "Solo su YouTube Music"
   },
@@ -610,6 +613,12 @@
   },
   "p_seguir": {
     "message": "Mantieni l'effetto se il video successivo parte da solo"
+  },
+  "p_auto": {
+    "message": "Q automatica sul drop (sperimentale)"
+  },
+  "p_auto_t": {
+    "message": "Ascolta la canzone: quando si calma, l’effetto entra da solo; quando arriva il drop, torna l’originale. Solo nei video musicali. Può perdere un drop o anticiparlo, e l’audio va un filo dietro l’immagine."
   },
   "p_avisos": {
     "message": "Avvisi sul video"
@@ -634,6 +643,12 @@
   },
   "p_aviso_novedad": {
     "message": "Frisson è stato aggiornato: guarda le novità"
+  },
+  "p_actualizar": {
+    "message": "Aggiorna"
+  },
+  "p_aviso_version": {
+    "message": "È uscito Frisson {v}. Questa copia non si aggiorna da sola: scarica quella nuova da GitHub."
   },
   "p_version": {
     "message": "Versione {v}"
@@ -683,6 +698,9 @@
   "b_asa": {
     "message": "Ridimensiona il pannello (doppio clic: dimensione abituale)"
   },
+  "nv_0_8_2": {
+    "message": "Novità nelle impostazioni, Q automatica (sperimentale): nelle canzoni l’effetto entra da solo quando la musica si calma, e l’originale torna sul drop.\nIl visualizzatore può essere a colori o in grigi.\n«Disco imbarcato», in Vinile, ora si sente davvero.\nImpostazioni più ordinate e senza barre di scorrimento in vista.\nPer Firefox c’è ora un file che si installa e si aggiorna da solo; le copie che non si aggiornano da sole avvisano quando c’è una nuova versione."
+  },
   "nv_0_8_0": {
     "message": "Le impostazioni si aprono in una finestrella accanto al pannello: non coprono più gli effetti.\nCon la tavolozza in alto cambi design (e colore, in Apparecchio) in un attimo.\nQui vedi le novità di ogni versione, con un avviso discreto quando c’è qualcosa.\nSu YouTube puoi portare il pannello in qualsiasi angolo o dove vuoi, e cambiarne la dimensione.\nTesti più brevi e facili da leggere.\nPiù facile da usare con tastiera e lettore di schermo, e il tasto Q si può disattivare.\nNuovo effetto «A modo tuo»: dai forma al suono con quattro comandi (bassi, brillantezza, sporco, tremolio).\nGli effetti suonano un po’ più puliti proprio dove tagliano: è sparito un piccolo rinforzo di troppo.\nDue nuovi colori per l’Apparecchio: Rosa confetto e Dirigente."
   },
@@ -712,6 +730,9 @@
   },
   "p_teclaQ": {
     "message": "Cambia con il tasto Q"
+  },
+  "p_al_ver": {
+    "message": "Durante la visione"
   },
   "p_tamano": {
     "message": "Dimensione"

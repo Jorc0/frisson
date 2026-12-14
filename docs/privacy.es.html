@@ -31,7 +31,8 @@
         <div class="prosa">
           <p>Frisson no recoge, guarda ni envía ningún dato personal.</p>
           <ul>
-            <li><b>Sin conexiones.</b> La extensión no contacta con ningún servidor: ni estadísticas, ni telemetría, ni anuncios, ni código remoto. Todo lo que ejecuta va dentro del paquete.</li>
+            <li><b>No envía datos.</b> La extensión no envía nada sobre ti a ningún sitio: ni estadísticas, ni telemetría, ni anuncios, ni código remoto. Todo lo que ejecuta va dentro del paquete.</li>
+            <li><b>Actualizaciones.</b> Instalada desde una tienda, no hace ninguna conexión por su cuenta. Una copia de GitHub que no se actualiza sola (una carpeta descomprimida en Chrome, un complemento temporal en Firefox) pregunta a GitHub una vez al día cuál es la última versión (<code>api.github.com/repos/Jorc0/frisson/releases/latest</code>), para enseñar un botón «Actualizar»; no envía nada más que esa pregunta. El archivo firmado de Firefox que está en GitHub lo actualiza el propio Firefox, que lee <code>jorc0.github.io/frisson/updates.json</code> como hace con cualquier complemento.</li>
             <li><b>El sonido no sale de tu navegador.</b> El audio del vídeo se procesa en tu equipo con la Web Audio API y nunca se graba ni se sube.</li>
             <li><b>Los ajustes</b> (efecto elegido, posición de los deslizadores, opciones) se guardan en el área <code>storage.sync</code> del navegador. Si usas la sincronización del propio navegador (por ejemplo, una cuenta de Firefox o de Google), el navegador puede copiarlos a tus otros dispositivos; Frisson nunca los ve ni los envía.</li>
             <li><b>Permisos:</b>

@@ -12,9 +12,13 @@ var YFR_AJUSTES_BASE = {
   duracion: 1.5, // s que tarda el paso (no cuenta en 'corte')
   visual: 'barras', // visualizador sobre el vídeo: 'no' | 'barras' | 'montana' | 'circulo'
   visualSiempre: false, // también sin el efecto (si no, sale con la Q y se va al volver a la original)
+  visualColor: true, // en color (si no, en grises)
   visualSoloMusica: false, // visualizador solo en music.youtube.com
   empezarEnBaja: false,
   seguirEnAutoplay: false, // si YouTube pasa solo al siguiente vídeo, seguir con el efecto
+  // Experimental: la Q sola (efecto cuando la canción se calma, original en el drop), solo en música. No se llama
+  // «automatico» porque así se llamaba el modo automático de la 0.4, y migrar() quita ese ajuste viejo.
+  qAutomatica: false,
   teclaQ: true, // la Q cambia entre el efecto y la original (en YouTube y con el panel delante)
   avisos: true,
   boton: true, // botón redondo en la página de YouTube que abre el panel

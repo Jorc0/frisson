@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.8.2
+
+- New experimental setting, off by default: **Automatic Q at the drop**. In songs (YouTube Music, or videos in the Music category), the effect comes in by itself when the music calms down and the original comes back right at the drop. While it is on, the sound runs about 0.1 s late so the drop can be heard coming.
+- The visualizer can be in colour or in greys (Settings → «In color»).
+- «Warp» in *Vinyl* swings the pitch about twice as much, so it is actually audible.
+- Firefox: a signed `.xpi` in each GitHub release that installs for good and updates itself. Copies that can't update themselves (an unzipped folder in Chrome, a temporary add-on) show an «Update» button when there is a new version; they ask GitHub once a day.
+- Settings drawer, tidier: no visible scrollbars (it still scrolls, also with the keyboard), Small / Normal / Large as a proper choice, options that wrap whole instead of mid-word, help texts lined up under their option, and a heading for the last group.
+- Known issue: with McAfee WebAdvisor on, some people see no round button and no effect (Brave). Turning WebAdvisor off brings Frisson back.
+
 ## 0.8.1
 
 - The new dark colour for *Device* is now simply called «Executive».

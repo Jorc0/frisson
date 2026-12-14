@@ -602,6 +602,9 @@
   "p_visual_siempre": {
     "message": "Também sem o efeito"
   },
+  "p_visual_color": {
+    "message": "Em cores"
+  },
   "p_visual_musica": {
     "message": "Só no YouTube Music"
   },
@@ -610,6 +613,12 @@
   },
   "p_seguir": {
     "message": "Manter o efeito se o próximo vídeo começar sozinho"
+  },
+  "p_auto": {
+    "message": "Q automático no drop (experimental)"
+  },
+  "p_auto_t": {
+    "message": "Ouve a música: quando ela se acalma, o efeito entra sozinho; quando vem o drop, o original volta. Só em vídeos de música. Pode perder um drop ou se adiantar, e o som fica um tiquinho atrás da imagem."
   },
   "p_avisos": {
     "message": "Avisos sobre o vídeo"
@@ -634,6 +643,12 @@
   },
   "p_aviso_novedad": {
     "message": "O Frisson foi atualizado: veja as novidades"
+  },
+  "p_actualizar": {
+    "message": "Atualizar"
+  },
+  "p_aviso_version": {
+    "message": "Saiu o Frisson {v}. Esta cópia não se atualiza sozinha: baixe a nova no GitHub."
   },
   "p_version": {
     "message": "Versão {v}"
@@ -683,6 +698,9 @@
   "b_asa": {
     "message": "Mudar o tamanho do painel (clique duplo: tamanho padrão)"
   },
+  "nv_0_8_2": {
+    "message": "Novo em Ajustes, Q automático (experimental): nas músicas, o efeito entra sozinho quando a música se acalma, e o original volta no drop.\nO visualizador pode ser colorido ou em tons de cinza.\n«Disco empenado», em Vinil, agora dá para notar de verdade.\nAjustes mais organizados e sem barras de rolagem à vista.\nPara o Firefox há um arquivo que se instala e se atualiza sozinho; as cópias que não se atualizam sozinhas avisam quando há versão nova."
+  },
   "nv_0_8_0": {
     "message": "As configurações abrem numa janelinha ao lado do painel: não cobrem mais os efeitos.\nCom a paleta lá em cima você troca de design (e de cor, no Aparelho) num instante.\nAqui você vê o que cada versão traz, com um aviso discreto quando há novidade.\nNo YouTube, leve o painel para qualquer canto ou para onde quiser, e mude o tamanho.\nTextos mais curtos e fáceis de ler.\nMais fácil de usar com teclado e leitor de tela, e a tecla Q pode ser desativada.\nEfeito novo «Do seu jeito»: você dá forma ao som com quatro controles (graves, brilho, sujeira, tremor).\nOs efeitos soam um pouco mais limpos bem onde cortam: sumiu um pequeno reforço que sobrava.\nDuas cores novas para o Aparelho: Rosa chiclete e Executivo."
   },
@@ -712,6 +730,9 @@
   },
   "p_teclaQ": {
     "message": "Alternar com a tecla Q"
+  },
+  "p_al_ver": {
+    "message": "Ao assistir"
   },
   "p_tamano": {
     "message": "Tamanho"

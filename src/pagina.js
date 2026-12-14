@@ -13,6 +13,14 @@
   const ESTABLE = { alta: { seco: 1, mojado: 0 }, baja: { seco: 0, mojado: 1 } };
   const CORTE = 0.01; // s: hasta el corte seco lleva una rampa mínima para que no chasquee
   const EVENTOS = ['play', 'playing', 'pause', 'waiting', 'seeked', 'emptied', 'volumechange'];
+  // Q automática (experimental): el análisis va RETRASO s por delante de lo que se oye (el audio sale con ese
+  // retraso), así la apertura del drop cae en el golpe aunque se detecte unos milisegundos después.
+  const RETRASO = 0.09;
+  const FFT = 1024; // ventana de análisis: ~21 ms a 48 kHz
+  const CADA = 20; // ms entre análisis
+  const CIERRE = 2.5; // s que tarda en cerrarse el sonido cuando la canción se calma
+  const ABRE_DROP = 0.35; // s de la apertura en un drop
+  const CATEGORIA_MUSICA = /^(music|música|musica|musique|musik|muziek|muzyka)$/i;
 
   let ajustes = null; // llega del puente; hasta entonces no se hace nada
   let calidadAplicada = null; // la cadena puesta en el grafo, como texto, para no rehacerla si no cambia
@@ -30,6 +38,10 @@
   let inicioPendiente = false; // «empezar en baja» en cuanto se pueda
   let fin = null; // { t, estado }: cuándo se acabó el último vídeo y cómo sonaba
   let lengua = 'en'; // la de los textos (para los avisos sobre el vídeo)
+  const detector = L.crearDetector();
+  let escuchando = 0; // intervalo del análisis de la Q automática
+  let espectro = null;
+  let musica = { id: undefined, si: false };
 
   document.addEventListener('yfr:datos', e => {
     let d;
@@ -39,6 +51,7 @@
     if (d.idioma) lengua = d.idioma;
     ajustes = L.migrar(d.ajustes);
     if (grafo && calidadAplicada !== JSON.stringify(calidadActual())) aplicarCalidad(grafo);
+    if (grafo) aplicarRetraso(grafo);
     planificar();
   });
   document.dispatchEvent(new CustomEvent('yfr:pedir'));
@@ -86,8 +99,10 @@
     planificar();
   }
 
-  function alEvento() {
+  function alEvento(e) {
     if (grafo) ajustarRuido(grafo);
+    // Tras un salto, lo de antes ya no sirve para comparar.
+    if (e.type === 'seeked') detector.reiniciar();
     planificar();
   }
 
@@ -100,6 +115,21 @@
     if (!src || src.startsWith('blob:')) return false;
     try { return new URL(src, location.href).origin !== location.origin; } catch { return true; }
   }
+
+  // La Q automática solo escucha música: en una charla o un vlog, las voces sin graves parecerían
+  // una calma eterna. En YouTube Music todo es música; en YouTube se mira la categoría del vídeo.
+  function esMusica() {
+    if (location.hostname === 'music.youtube.com') return true;
+    if (musica.id === idVideo && musica.si) return true;
+    let r = null;
+    try { r = document.getElementById('movie_player')?.getPlayerResponse?.(); } catch {}
+    // Tras cambiar de vídeo, la respuesta del reproductor puede ser aún la del anterior.
+    const si = !!r && r.videoDetails?.videoId === idVideo
+      && CATEGORIA_MUSICA.test(r.microformat?.playerMicroformatRenderer?.category || '');
+    musica = { id: idVideo, si };
+    return si;
+  }
+  const autoPedido = () => !!ajustes && ajustes.activado && !!ajustes.qAutomatica && !!video && esMusica();
 
   // ── Web Audio ───────────────────────────────────────────────────────────────────────────────────
 
@@ -151,12 +181,13 @@
     window.addEventListener('keydown', listo, true);
   }
 
-  // fuente → seco ───────────────────────────────────────────────────────────────────────┐
-  // fuente → temblor (retardo que se mece: el tono de una cinta) → graves → agudos (dos filtros = corte
-  //   más brusco) → ola → resonancia → mono → escalones/saturación → compensación                      │
+  // fuente → retraso → seco ────────────────────────────────────────────────────────────────────────────┐
+  // fuente → retraso → temblor (retardo que se mece: el tono de una cinta) → graves → agudos (dos filtros =
+  //   corte más brusco) → ola → resonancia → mono → escalones/saturación → compensación                  │
   //      → directo ───────────────┬→ mojado ──────────────────────────────────────────────────────────┴→ mezcla → altavoces
   //      → sala → eco ────────────┤                                                                       → visor
   //      → repetición ⟲ → nivel ──┘
+  // fuente → escucha (la Q automática analiza aquí, antes del retraso, que solo lo hay con ella)
   // La estática y los crujidos entran antes de los filtros (suenan por el mismo aparato).
   function construir(fuente) {
     const filtro = (tipo, q) => {
@@ -184,6 +215,8 @@
       return s;
     };
     const g = {
+      retardo: ctx.createDelay(0.5),
+      escucha: ctx.createAnalyser(),
       temblor: ctx.createDelay(0.05),
       hp: filtro('highpass', L.Q_CORTE.hp),
       lp1: filtro('lowpass', L.Q_CORTE.lp1), // Butterworth de 4.º orden en dos etapas
@@ -220,9 +253,14 @@
     g.visor.smoothingTimeConstant = 0.72;
     g.visor.minDecibels = -85;
     g.visor.maxDecibels = -20;
+    g.escucha.fftSize = FFT;
+    g.escucha.smoothingTimeConstant = 0;
+    g.retardo.delayTime.value = retrasoQuerido();
 
-    fuente.connect(g.seco).connect(g.mezcla);
-    fuente.connect(g.temblor).connect(g.hp).connect(g.lp1).connect(g.lp2).connect(g.ola).connect(g.cuerpo)
+    fuente.connect(g.escucha);
+    fuente.connect(g.retardo);
+    g.retardo.connect(g.seco).connect(g.mezcla);
+    g.retardo.connect(g.temblor).connect(g.hp).connect(g.lp1).connect(g.lp2).connect(g.ola).connect(g.cuerpo)
       .connect(g.mono).connect(g.forma).connect(g.compensa);
     g.compensa.connect(g.directo).connect(g.mojado);
     g.compensa.connect(g.sala).connect(g.eco).connect(g.mojado);
@@ -338,6 +376,21 @@
     suave(g.crujidoNivel.gain, 0.5 * c.crujido * f);
   }
 
+  // Con la Q automática el audio sale RETRASO s tarde; sin ella, sin retraso. El cambio va en medio segundo
+  // (un salto sonaría a corte).
+  const retrasoQuerido = () => (ajustes && ajustes.activado && ajustes.qAutomatica ? RETRASO : 0);
+  // Lo que va retrasado lo que se oye respecto a lo analizado: los cambios del detector se programan con ese desfase.
+  const retraso = () => (grafo ? grafo.retardo.delayTime.value : 0);
+  function aplicarRetraso(g) {
+    const p = g.retardo.delayTime;
+    const v = retrasoQuerido();
+    if (Math.abs(p.value - v) < 1e-4) return;
+    const t = ctx.currentTime;
+    p.cancelScheduledValues(t);
+    p.setValueAtTime(p.value, t);
+    p.linearRampToValueAtTime(v, t + 0.5);
+  }
+
   // Lleva un parámetro a 'hacia' entre t0 y t0+dur, saliendo del valor que tenga ahora (o de 'desde').
   // Se apunta la rampa para saber el valor en cualquier instante (Firefox no tiene cancelAndHoldAtTime):
   // así un cambio a mitad de otro sale de donde iba, sin saltos.
@@ -359,17 +412,18 @@
     g.rampas.set(nombre, { t0, t1: t0 + dur, v0, v1: hacia, exp });
   }
 
-  // Pasa a 'hacia' ('alta' o 'baja').
+  // Pasa a 'hacia' ('alta' o 'baja'), ahora o en el instante 'cuando' del reloj del audio.
   //   corte: de golpe. fundido: un camino baja mientras el otro sube.
   //   apertura: los filtros se abren (o se cierran) poco a poco y al final se cambia de camino.
-  function cambiar(hacia, { modo = ajustes.transicion, dur = ajustes.duracion } = {}) {
+  function cambiar(hacia, { modo = ajustes.transicion, dur = ajustes.duracion, cuando = 0 } = {}) {
     const g = grafo;
     if (!g) return;
     const c = calidadActual();
     const abierto = L.abiertoLp(ctx.sampleRate);
     const lp = c.lp || abierto;
     const hp = c.hp || L.ABIERTO_HP;
-    const t0 = ctx.currentTime;
+    const t0 = Math.max(ctx.currentTime, cuando);
+    const espera = (t0 - ctx.currentTime) * 1000;
     const e = ESTABLE[hacia];
     if (!(dur > 0)) modo = 'corte';
 
@@ -393,8 +447,8 @@
       mover(g, 'seco', e.seco, t0, d);
       mover(g, 'mojado', e.mojado, t0, d);
     }
-    if (hacia === 'alta' && estado === 'baja') destello = performance.now() + (modo === 'apertura' ? dur * 600 : 0);
-    if (hacia === 'baja' && estado !== 'baja') visorDesde = performance.now();
+    if (hacia === 'alta' && estado === 'baja') destello = performance.now() + espera + (modo === 'apertura' ? dur * 600 : 0);
+    if (hacia === 'baja' && estado !== 'baja') visorDesde = performance.now() + espera;
     if (hacia === 'alta') visorHasta = 0;
     estado = hacia;
   }
@@ -411,13 +465,15 @@
     if (!video) return;
     if (!ajustes.activado) {
       inicioPendiente = false;
+      escuchar(false);
       if (grafo && estado === 'baja') cambiar('alta', { modo: 'fundido', dur: 0.3 });
       pintarVisor();
       return;
     }
-    // Para empezar en baja o para dibujar siempre, el audio tiene que pasar ya por Frisson.
+    // Para empezar en baja, para dibujar siempre o para la Q automática, el audio tiene que pasar ya por Frisson.
     // Si no, no se toca hasta la primera Q.
-    if (!grafo && (inicioPendiente || (ajustes.visualSiempre && visorPedido() && !video.paused))) {
+    const auto = autoPedido();
+    if (!grafo && (inicioPendiente || ((auto || (ajustes.visualSiempre && visorPedido())) && !video.paused))) {
       enganchar().then(ok => { if (ok) planificar(); });
       return;
     }
@@ -425,14 +481,51 @@
       inicioPendiente = false;
       if (estado !== 'baja') cambiar('baja', { modo: 'corte' });
     }
+    escuchar(auto && !!grafo && !video.paused);
     pintarVisor();
   }
 
   function nuevoVideo() {
     visorHasta = 0;
+    detector.reiniciar(true);
     inicioPendiente = !!idVideo && ajustes.activado && (ajustes.empezarEnBaja || seguirConEfecto());
     fin = null; // sirve para un solo cambio de vídeo
     if (!inicioPendiente && grafo && estado === 'baja') cambiar('alta', { modo: 'corte' });
+  }
+
+  // ── Q automática (experimental) ─────────────────────────────────────────────────────────────────
+  // Mientras suena música, cada CADA ms mira los graves: cuando la canción se calma entra el efecto (cerrándose
+  // poco a poco) y en el drop se abre en el golpe. La Q a mano sigue mandando; el detector solo actúa en sus
+  // momentos.
+  function escuchar(debe) {
+    if (debe && !escuchando) {
+      espectro ||= new Float32Array(FFT / 2);
+      escuchando = setInterval(oir, CADA);
+    } else if (!debe && escuchando) {
+      clearInterval(escuchando);
+      escuchando = 0;
+      detector.reiniciar();
+    }
+  }
+
+  function oir() {
+    const g = grafo;
+    if (!g) return;
+    g.escucha.getFloatFrequencyData(espectro);
+    const n = L.niveles(espectro, ctx.sampleRate / FFT);
+    // Lo analizado es la última ventana: su centro quedó media ventana atrás.
+    const ev = detector.paso(ctx.currentTime - FFT / ctx.sampleRate / 2, n.graves, n.total);
+    if (!ev) return;
+    const nombre = calidadActual().nombre;
+    if (ev.tipo === 'calma' && estado === 'alta') {
+      cambiar('baja', { modo: 'apertura', dur: CIERRE });
+      avisar(L.t('a_efecto', { nombre }));
+    } else if (ev.tipo === 'drop' && estado === 'baja') {
+      cambiar('alta', { cuando: ev.t + retraso(), modo: 'apertura', dur: ABRE_DROP });
+      visorHasta = destello + VISOR_QUEDA;
+      avisar(L.t('a_original', { nombre }));
+    }
+    pintarVisor();
   }
 
   // ── Acciones ────────────────────────────────────────────────────────────────────────────────────
@@ -560,15 +653,18 @@
     // 0 = efecto, 1 = original: lo que va del cruce de caminos.
     const abierto = Math.min(1, Math.max(0, L.valorEn(grafo.rampas.get('seco'), ctx.currentTime)));
     const brillo = ahora < destello ? 0 : Math.max(0, 1 - (ahora - destello) / 900);
+    // Sin color (ajuste visualColor), en grises: lo mismo con la saturación a cero y un destello blanco.
+    const enColor = ajustes.visualColor !== false;
     const color = (i, alfa = 1) => {
       const tono = (45 - 85 * (i / BARRAS) + 360) % 360;
-      return `hsla(${tono}, ${12 + 78 * abierto}%, ${58 + 18 * brillo}%, ${(0.38 + 0.4 * abierto + 0.2 * brillo) * alfa})`;
+      const sat = enColor ? 12 + 78 * abierto : 0;
+      return `hsla(${tono}, ${sat}%, ${58 + 18 * brillo}%, ${(0.38 + 0.4 * abierto + 0.2 * brillo) * alfa})`;
     };
     pincel.shadowBlur = 24 * brillo * r;
     // Siempre a la vista, sin fundidos; si no, entra con el efecto y sale tras volver a la original.
     pincel.globalAlpha = ajustes.visualSiempre ? 1 : Math.max(0, Math.min(1, (ahora - visorDesde) / VISOR_ENTRA,
       estado === 'baja' ? 1 : (visorHasta - ahora) / VISOR_SALE));
-    pincel.shadowColor = 'rgba(255, 207, 64, 0.9)';
+    pincel.shadowColor = enColor ? 'rgba(255, 207, 64, 0.9)' : 'rgba(255, 255, 255, 0.8)';
     const estilo = ajustes.visual;
     if (estilo === 'circulo') dibujarCirculo(alturas, w, h, r, color);
     else if (estilo === 'montana') dibujarMontana(alturas, w, h, color);

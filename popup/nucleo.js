@@ -8,7 +8,7 @@
 //   estado(e)       lo que suena: { aviso (texto o null), baja (con el efecto), alta (la original), clave, dur, puede }
 //   cambio(ev)      tras cualquier cambio de ajustes (ev es null al cargar y al volver a los de serie)
 const L = YFR_logica;
-const { t } = L;
+const { t, comparar } = L;
 const form = document.getElementById('ajustes');
 const quieto = matchMedia('(prefers-reduced-motion: reduce)');
 // Abierto con el botón de la página: va en un marco encima de YouTube, y se cierra con la × o Esc.
@@ -200,7 +200,7 @@ function abrirCajon(id, desde) {
   if (id === 'cajon-novedades') pintarNovedades();
   if (id === 'cajon-acerca') pintarAcerca();
   cajon.hidden = false;
-  cajon.querySelector('.cajon-cuerpo').scrollTop = 0;
+  cajon.scrollTop = 0;
   document.body.classList.add('con-cajon');
   btnEngranaje.setAttribute('aria-expanded', String(id === 'cajon-ajustes'));
   if (incrustado) parent.postMessage({ yfr: 'cajon', abierto: true }, '*');
@@ -244,12 +244,14 @@ for (const s of ['si', 'sd', 'ii', 'id', 'libre']) {
 otroSitio.append(Object.assign(document.createElement('p'), { className: 'nota', textContent: t('p_sitio_nota') }));
 const filaSitio = Object.assign(document.createElement('div'), { className: 'sitio-fila' });
 filaSitio.append(mapa, otroSitio);
-// El tamaño, también sin tirar del asa: de un clic o con el teclado.
+// El tamaño, también sin tirar del asa: de un clic o con el teclado, con los mismos botones que los demás grupos
+// de opciones del diseño (.opciones), debajo de su nombre.
 const TAMANOS = { p: [340, 520], m: [372, 640], g: [460, 780] };
 const filaTamano = Object.assign(document.createElement('div'), { className: 'sitio-tamano' });
-filaTamano.setAttribute('role', 'radiogroup');
-filaTamano.setAttribute('aria-labelledby', 'tamano-t');
-filaTamano.append(Object.assign(document.createElement('span'), { id: 'tamano-t', textContent: t('p_tamano') }));
+const opcionesTamano = Object.assign(document.createElement('div'), { className: 'opciones' });
+opcionesTamano.setAttribute('role', 'radiogroup');
+opcionesTamano.setAttribute('aria-labelledby', 'tamano-t');
+filaTamano.append(Object.assign(document.createElement('span'), { id: 'tamano-t', textContent: t('p_tamano') }), opcionesTamano);
 const radiosTamano = {};
 for (const k of Object.keys(TAMANOS)) {
   const label = document.createElement('label');
@@ -257,7 +259,7 @@ for (const k of Object.keys(TAMANOS)) {
   r.setAttribute('form', 'sin-formulario');
   label.append(r, Object.assign(document.createElement('span'), { textContent: t(`p_tamano_${k}`) }));
   radiosTamano[k] = r;
-  filaTamano.append(label);
+  opcionesTamano.append(label);
 }
 campoSitio.append(filaSitio, filaTamano);
 campoSitio.addEventListener('input', e => {
@@ -311,14 +313,8 @@ if (incrustado) {
 
 // ── Novedades ────────────────────────────────────────────────────────────────────────────────────────────
 // Lo que trae cada versión, en palabras de todos los días (textos nv_*). Las técnicas no salen.
-const NOVEDADES = ['0.8.0', '0.7.0', '0.6.2', '0.6.1', '0.6.0', '0.5.0', '0.4.0', '0.1.0'];
+const NOVEDADES = ['0.8.2', '0.8.0', '0.7.0', '0.6.2', '0.6.1', '0.6.0', '0.5.0', '0.4.0', '0.1.0'];
 const VERSION = chrome.runtime.getManifest().version;
-function comparar(a, b) {
-  const x = a.split('.').map(Number);
-  const y = b.split('.').map(Number);
-  for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0);
-  return 0;
-}
 // Tras una actualización, src/fondo.js apunta desde qué versión venía; hasta que se miran las novedades,
 // una pastilla junto al nombre lo dice (sin tapar nada ni abrirse sola).
 let nuevas = [];
@@ -332,6 +328,17 @@ chrome.storage.local.get('novedadesDesde').then(({ novedadesDesde: desde }) => {
   nuevas = NOVEDADES.filter(v => comparar(v, desde) > 0 && comparar(v, VERSION) <= 0);
   if (nuevas.length) avisoNovedad.hidden = false;
   else chrome.storage.local.remove('novedadesDesde');
+});
+// Una copia que no viene de una tienda (zip descomprimido, complemento temporal) no se actualiza sola: el fondo
+// mira en GitHub si hay una versión más nueva (src/fondo.js) y aquí sale una pastilla que lleva a descargarla.
+chrome.runtime.sendMessage('yfr:version').then(nueva => {
+  if (!nueva) return;
+  const a = Object.assign(document.createElement('a'), {
+    className: 'aviso-novedad', href: nueva.url, target: '_blank', rel: 'noopener', textContent: t('p_actualizar'),
+  });
+  a.title = t('p_aviso_version', { v: nueva.v });
+  a.setAttribute('aria-label', a.title);
+  avisoNovedad.after(a);
 });
 function pintarNovedades() {
   avisoNovedad.hidden = true;
@@ -477,7 +484,7 @@ function pintarDetalles() {
   salidaDuracion.textContent = L.unidad('s')(Number(form.elements.duracion.value));
   decir(form.elements.duracion, salidaDuracion.textContent);
   form.elements.duracion.disabled = form.elements.transicion.value === 'corte';
-  for (const n of ['visualSiempre', 'visualSoloMusica']) form.elements[n].disabled = form.elements.visual.value === 'no';
+  for (const n of ['visualSiempre', 'visualColor', 'visualSoloMusica']) form.elements[n].disabled = form.elements.visual.value === 'no';
   const vol = Number(form.elements.volumenBaja.value);
   salidaVolumen.textContent = vol === 0 ? t('p_igual') : `${vol > 0 ? '+' : '−'}${t('u_db', { v: L.numero(Math.abs(vol)) })}`;
   decir(form.elements.volumenBaja, salidaVolumen.textContent);

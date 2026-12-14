@@ -31,7 +31,8 @@
         <div class="prosa">
           <p>Frisson does not collect, store or send any personal data.</p>
           <ul>
-            <li><b>No network requests.</b> The extension does not contact any server: no analytics, no telemetry, no ads, no remote code. Everything it runs ships inside the package.</li>
+            <li><b>No data sent.</b> The extension sends nothing about you anywhere: no analytics, no telemetry, no ads, no remote code. Everything it runs ships inside the package.</li>
+            <li><b>Update checks.</b> Store installs make no network requests of their own. A copy installed from GitHub that can’t update itself (an unzipped folder in Chrome, a temporary add-on in Firefox) asks GitHub once a day which is the latest version (<code>api.github.com/repos/Jorc0/frisson/releases/latest</code>), to show an «Update» button; it sends nothing but that request. The signed Firefox file from GitHub is updated by Firefox itself, which reads <code>jorc0.github.io/frisson/updates.json</code> like it does for any add-on.</li>
             <li><b>Audio stays in your browser.</b> The sound of the video is processed on your device with the Web Audio API and is never recorded or uploaded.</li>
             <li><b>Settings</b> (chosen effect, slider positions, options) are saved with the browser’s <code>storage.sync</code> area. If you use your browser’s own sync (for example a Firefox or Google account), the browser may copy them to your other devices; Frisson itself never sees or sends them.</li>
             <li><b>Permissions:</b>

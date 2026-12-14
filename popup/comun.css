@@ -4,6 +4,11 @@
    derecha sin tapar los efectos, el menú rápido del diseño y el aviso de novedades. Cada diseño pone sus colores:
    --c-fondo, --c-texto, --c-tenue, --c-linea, --c-acento y --c-hover. */
 :root { --ancho-cajon: 312px; }
+/* Sin barras de desplazamiento a la vista en ningún sitio del panel (en la barra, incrustado en YouTube, en los
+   cajones y en la lista de Curva): se sigue desplazando con la rueda, el dedo y el teclado. Así tampoco se comen
+   ancho y el contenido no se sale por la derecha (antes asomaba una barra horizontal en el panel incrustado). */
+* { scrollbar-width: none; }
+::-webkit-scrollbar { display: none; }
 
 /* En la barra, el panel se ensancha a la derecha para el cajón. En la página de YouTube lo hace el marco
    (src/puente.js), que dice cuánto mide el panel y hacia qué lado crece: si crece hacia la izquierda, el panel
@@ -20,8 +25,12 @@ header.agarre:active { cursor: grabbing; }
 
 /* Solo para lectores de pantalla. */
 .solo-lector { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-/* La ayuda de una casilla, debajo de ella y solo cuando está marcada. */
-.ayuda { margin: 0 0 6px; color: var(--c-tenue); font-size: 11.5px; line-height: 1.4; }
+/* La ayuda de una casilla, debajo de ella y solo cuando está marcada, alineada con su texto (cada diseño dice
+   cuánto sangrar: --casilla-izq, y --casilla-dcha si el interruptor va a la derecha). */
+.ayuda {
+  margin: -2px 0 6px; padding: 0 var(--casilla-dcha, 0) 0 var(--casilla-izq, 0);
+  color: var(--c-tenue); font-size: 11.5px; line-height: 1.4;
+}
 .casilla:not(:has(input:checked)) + .ayuda { display: none; }
 
 header > .marca { margin-right: auto; }
@@ -35,6 +44,7 @@ header .icono[aria-expanded='true'] { color: var(--c-texto); background: var(--c
   font-size: 11px; font-weight: 500; line-height: 1; white-space: nowrap;
 }
 .aviso-novedad[hidden] { display: none; }
+a.aviso-novedad { text-decoration: none; }
 .aviso-novedad::before {
   content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--c-acento);
   animation: latido 2.4s ease-in-out 3;
@@ -67,9 +77,11 @@ header .icono[aria-expanded='true'] { color: var(--c-texto); background: var(--c
 .menu-rapido [data-tema='ejecutivo']::after { background: #111112; }
 
 /* ── Los cajones ── */
+/* El cajón entero se desplaza (con la cabecera fija arriba): así, al abrirlo con el foco en él, las flechas y
+   Av Pág lo mueven sin tener que entrar antes en un control. */
 .cajon {
   position: fixed; top: 0; right: 0; bottom: 0; z-index: 20; width: var(--ancho-cajon);
-  display: flex; flex-direction: column;
+  display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain;
   border-left: 1px solid var(--c-linea); background: var(--c-fondo); color: var(--c-texto);
   box-shadow: -10px 0 28px rgba(0, 0, 0, 0.16);
   transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s ease-out;
@@ -77,8 +89,8 @@ header .icono[aria-expanded='true'] { color: var(--c-texto); background: var(--c
 @starting-style { .cajon { transform: translateX(28px); opacity: 0; } }
 .cajon[hidden] { display: none; }
 .cajon-cab {
-  flex: none; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 8px 0 16px;
-  border-bottom: 1px solid var(--c-linea); font-weight: 600;
+  position: sticky; top: 0; z-index: 1; flex: none; display: flex; align-items: center; gap: 8px; height: 44px;
+  padding: 0 8px 0 16px; border-bottom: 1px solid var(--c-linea); background: var(--c-fondo); font-weight: 600;
 }
 .cajon-cab span { flex: 1; }
 .cajon-cab button {
@@ -86,11 +98,12 @@ header .icono[aria-expanded='true'] { color: var(--c-texto); background: var(--c
   background: none; color: var(--c-tenue);
 }
 .cajon-cab button:hover { color: var(--c-texto); background: var(--c-hover); }
-.cajon-cuerpo { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 4px 16px 16px; scrollbar-width: thin; }
+.cajon-cuerpo { flex: 1 0 auto; padding: 4px 16px 16px; }
 .cajon:focus { outline: none; }
 .cajon-cuerpo > fieldset:nth-last-child(2) { border-bottom: 0; }
 
-/* Sitio del panel en YouTube: una pantalla pequeña con sus cuatro esquinas, y «libre». */
+/* Sitio del panel en YouTube: una pantalla pequeña con sus cuatro esquinas, y «libre». Debajo, el tamaño, con los
+   mismos botones que los demás grupos de opciones de cada diseño (.opciones). */
 .sitio-fila { display: flex; gap: 14px; align-items: flex-start; }
 .sitio label { position: relative; cursor: pointer; }
 .sitio input { position: absolute; opacity: 0; pointer-events: none; }
@@ -106,20 +119,19 @@ header .icono[aria-expanded='true'] { color: var(--c-texto); background: var(--c
 }
 .sitio .mapa label:hover span { border-color: var(--c-texto); }
 /* Lo marcado, con un aro del color del texto: el del acento solo no se distingue bien en todos los temas. */
-.sitio .mapa input:checked + span { background: var(--c-acento); border-color: var(--c-acento); box-shadow: 0 0 0 2px var(--c-fondo), 0 0 0 3px var(--c-texto); }
-.sitio-libre { flex: 1; }
-.sitio-libre label, .sitio-tamano label { display: inline-flex; align-items: center; gap: 6px; }
-.sitio-libre span::before, .sitio-tamano label span::before {
-  content: ''; display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -2px;
-  border-radius: 50%; border: 1px solid var(--c-tenue);
-}
-.sitio-libre input:checked + span::before, .sitio-tamano input:checked + span::before {
+.sitio .mapa input:checked + span, .sitio-libre input:checked + span::before {
   background: var(--c-acento); border-color: var(--c-acento); box-shadow: 0 0 0 2px var(--c-fondo), 0 0 0 3px var(--c-texto);
 }
-.sitio input:focus-visible + span { outline: 2px solid var(--c-texto); outline-offset: 2px; }
+.sitio-libre { flex: 1; min-width: 0; }
+.sitio-libre span::before {
+  content: ''; flex: none; width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--c-tenue);
+}
+.sitio-libre span { display: inline-flex; align-items: center; gap: 8px; }
+.sitio-libre label:hover span::before { border-color: var(--c-texto); }
+.sitio .mapa input:focus-visible + span, .sitio-libre input:focus-visible + span { outline: 2px solid var(--c-texto); outline-offset: 2px; }
 .sitio .nota { margin: 4px 0 0; color: var(--c-tenue); font-size: 11.5px; line-height: 1.4; }
-.sitio-tamano { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 12px; }
-.sitio-tamano > span { color: var(--c-tenue); font-size: 12px; }
+.sitio-tamano { margin-top: 14px; }
+.sitio-tamano > span { display: block; margin-bottom: 6px; }
 .cajon-pie { display: flex; gap: 16px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--c-linea); }
 .cajon-pie button, .cajon a {
   padding: 0; border: 0; background: none; color: var(--c-tenue); font-size: 12px;

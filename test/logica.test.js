@@ -55,8 +55,8 @@ test('todas las calidades dan una cadena que se puede montar en cualquier posici
       expect(c.crujido >= 0 && c.crujido <= 1, donde).toBe(true);
       if (c.eco) expect(c.sala, donde).toBeGreaterThan(0.1);
       expect(Math.abs(c.ganancia), donde).toBeLessThan(15);
-      // El temblor cabe en el retardo de 50 ms y no desafina más de un cuarto de tono.
-      expect(c.wow + c.flutter, donde).toBeLessThan(0.005);
+      // El temblor cabe de sobra en el retardo de 50 ms y no desafina más de un cuarto de tono.
+      expect(c.wow + c.flutter, donde).toBeLessThan(0.02);
       expect(c.wow * 2 * Math.PI * 0.55 + c.flutter * 2 * Math.PI * 7.5, donde).toBeLessThan(0.03);
       // La repetición cabe en su retardo y se apaga sola.
       if (c.repNivel) expect(c.rep > 0.02 && c.rep < 2 && c.repVuelta < 0.8, donde).toBe(true);
@@ -167,6 +167,8 @@ test('el vinilo: más desgaste, más crujidos; más viejo, banda más estrecha; 
   expect(viejo.lp / viejo.hp).toBeLessThan(nuevo.lp / nuevo.hp / 4);
   expect(L.calidad('vinilo', { alabeo: 0 }).wow).toBe(0);
   expect(L.calidad('vinilo', { alabeo: 100 }).wow).toBeGreaterThan(0.002);
+  // De serie (30 %) el disco ya se nota: el tono sube y baja más de un 0,6 % (unos 10 cents).
+  expect(L.calidad('vinilo', {}).wow * 2 * Math.PI * 0.55).toBeGreaterThan(0.006);
 });
 
 test('sin temblor ni repetición, esos caminos quedan a cero', () => {
@@ -230,4 +232,74 @@ test('logica.js entra en los dos mundos con nombres distintos', () => {
   expect(nombres.length).toBe(2);
   expect(new Set(nombres).size).toBe(2);
   for (const n of nombres) expect(path.normalize(n)).toBe(path.normalize('src/logica.js'));
+});
+
+test('las versiones se comparan por números, y la cuarta cifra del .xpi de GitHub no cuenta', () => {
+  expect(L.comparar('0.10.0', '0.9.9')).toBeGreaterThan(0);
+  expect(L.comparar('0.8.1', '0.8.2')).toBeLessThan(0);
+  expect(L.comparar('1.0', '1.0.0')).toBe(0);
+  expect(L.comparar('0.8.2.1', '0.8.2')).toBe(0);
+  expect(L.comparar('0.8.2.1', '0.8.3')).toBeLessThan(0);
+});
+
+// ── Q automática (experimental) ──
+test('los niveles separan los graves del resto', () => {
+  const espectro = new Float32Array(512).fill(-Infinity);
+  espectro[0] = 0; // la continua no cuenta
+  espectro[2] = -10; // 94 Hz con bandas de 47 Hz
+  espectro[100] = -10;
+  const n = L.niveles(espectro, 46.875);
+  expect(n.graves).toBeCloseTo(-10);
+  expect(n.total).toBeCloseTo(-10 + 10 * Math.log10(2));
+  expect(L.niveles(new Float32Array(512).fill(-Infinity), 46.875).total).toBe(-Infinity);
+});
+
+// Una canción de mentira a 50 análisis por segundo: tramos de [hasta, graves, total] en dB.
+function escuchar(tramos, detector = L.crearDetector()) {
+  const eventos = [];
+  for (let t = 0; t < tramos[tramos.length - 1][0]; t += 0.02) {
+    const [, graves, total] = tramos.find(([hasta]) => t < hasta);
+    const ev = detector.paso(t, graves, total);
+    if (ev) eventos.push({ ...ev, alAvisar: t });
+  }
+  return eventos;
+}
+
+test('una intro sin bajo es calma y el primer drop se encuentra en su sitio', () => {
+  const ev = escuchar([[6, -45, -20], [16, -12, -10], [24, -38, -18], [32, -12, -10]]);
+  expect(ev.map(e => e.tipo)).toEqual(['calma', 'drop', 'calma', 'drop']);
+  expect(ev[0].t).toBeCloseTo(0, 1);
+  expect(ev[0].alAvisar).toBeGreaterThanOrEqual(2.5);
+  expect(ev[1].t).toBeCloseTo(6, 1);
+  expect(ev[1].alAvisar - ev[1].t).toBeLessThan(0.07); // se sabe enseguida: cabe en el retraso del audio
+  expect(Math.abs(ev[2].t - 16)).toBeLessThan(0.75); // la calma se decide con la media de 0,75 s
+  expect(ev[3].t).toBeCloseTo(24, 1);
+});
+
+test('un bombo que entra en la subida no es el drop: el drop es cuando los graves mandan', () => {
+  const ev = escuchar([[6, -45, -20], [10, -30, -25], [16, -12, -10]]);
+  expect(ev.map(e => e.tipo)).toEqual(['calma', 'drop']);
+  expect(ev[1].t).toBeCloseTo(10, 1);
+});
+
+test('una canción con bajo todo el rato no hace nada', () => {
+  expect(escuchar([[10, -12, -10], [20, -14, -11], [30, -11, -9], [40, -13, -10]])).toEqual([]);
+});
+
+test('un hueco corto en los graves no es una calma', () => {
+  expect(escuchar([[10, -12, -10], [11.5, -40, -18], [20, -12, -10]])).toEqual([]);
+});
+
+test('el silencio no cuenta como calma', () => {
+  expect(escuchar([[10, -12, -10], [20, -200, -200], [30, -12, -10]])).toEqual([]);
+});
+
+test('tras pausar o saltar se olvida la historia pero sigue en calma', () => {
+  const d = L.crearDetector();
+  escuchar([[6, -45, -20]], d);
+  expect(d.fase).toBe('calma');
+  d.reiniciar();
+  expect(d.fase).toBe('calma');
+  d.reiniciar(true);
+  expect(d.fase).toBe('alto');
 });

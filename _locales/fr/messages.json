@@ -602,6 +602,9 @@
   "p_visual_siempre": {
     "message": "Aussi sans l'effet"
   },
+  "p_visual_color": {
+    "message": "En couleur"
+  },
   "p_visual_musica": {
     "message": "Seulement sur YouTube Music"
   },
@@ -610,6 +613,12 @@
   },
   "p_seguir": {
     "message": "Garder l'effet quand la vidéo suivante démarre seule"
+  },
+  "p_auto": {
+    "message": "Q automatique au drop (expérimental)"
+  },
+  "p_auto_t": {
+    "message": "Écoute le morceau : quand il se calme, l’effet arrive tout seul ; quand le drop tombe, l’original revient. Seulement dans les vidéos de musique. Il peut rater un drop ou partir trop tôt, et le son a un poil de retard sur l’image."
   },
   "p_avisos": {
     "message": "Notifications sur la vidéo"
@@ -634,6 +643,12 @@
   },
   "p_aviso_novedad": {
     "message": "Frisson a été mis à jour : voir les nouveautés"
+  },
+  "p_actualizar": {
+    "message": "Mettre à jour"
+  },
+  "p_aviso_version": {
+    "message": "Frisson {v} est sorti. Cette copie ne se met pas à jour toute seule : téléchargez la nouvelle sur GitHub."
   },
   "p_version": {
     "message": "Version {v}"
@@ -683,6 +698,9 @@
   "b_asa": {
     "message": "Redimensionner le panneau (double-clic : taille habituelle)"
   },
+  "nv_0_8_2": {
+    "message": "Nouveau dans les réglages, Q automatique (expérimental) : dans les morceaux, l’effet arrive tout seul quand la musique se calme, et l’original revient au drop.\nLe visualiseur peut être en couleur ou en gris.\n« Disque voilé », dans Vinyle, s’entend vraiment maintenant.\nRéglages mieux rangés, sans barres de défilement visibles.\nPour Firefox, il y a maintenant un fichier qui s’installe et se met à jour tout seul ; les copies qui ne se mettent pas à jour seules préviennent quand une nouvelle version sort."
+  },
   "nv_0_8_0": {
     "message": "Les réglages s’ouvrent dans une petite fenêtre à côté du panneau : ils ne cachent plus les effets.\nLa palette en haut change de design (et de couleur, pour Appareil) en un instant.\nIci, vous voyez ce qu’apporte chaque version, avec un avis discret quand il y a du nouveau.\nSur YouTube, placez le panneau dans un coin ou où vous voulez, et changez sa taille.\nDes textes plus courts et plus faciles à lire.\nPlus facile à utiliser au clavier et avec un lecteur d’écran, et la touche Q peut être désactivée.\nNouvel effet « À votre façon » : vous façonnez le son avec quatre réglages (basses, brillance, saleté, tremblement).\nLes effets sonnent un peu plus nets juste à la coupure : une petite bosse en trop a disparu.\nDeux nouvelles couleurs pour l’Appareil : Rose bonbon et Exécutif."
   },
@@ -712,6 +730,9 @@
   },
   "p_teclaQ": {
     "message": "Basculer avec la touche Q"
+  },
+  "p_al_ver": {
+    "message": "Pendant la lecture"
   },
   "p_tamano": {
     "message": "Taille"

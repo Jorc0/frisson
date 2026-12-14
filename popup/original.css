@@ -25,7 +25,6 @@ body {
   background: var(--fondo);
 }
 body.incrustado { width: auto; }
-html { scrollbar-width: thin; scrollbar-color: var(--linea) transparent; }
 .filtros { position: absolute; width: 0; height: 0; overflow: hidden; }
 button { font: inherit; color: inherit; cursor: pointer; }
 :focus-visible { outline: 1px solid var(--oro); outline-offset: 3px; }
@@ -124,27 +123,33 @@ input[type='range']::-webkit-slider-thumb {
 }
 
 /* ── Cajones (comun.css) ─────────────────────────────────────────────────────────────────────── */
-:root { --c-fondo: var(--fondo); --c-texto: var(--papel); --c-tenue: var(--tenue); --c-linea: var(--linea); --c-acento: var(--oro); --c-hover: rgba(255, 255, 255, 0.06); }
+:root { --c-fondo: var(--fondo); --c-texto: var(--papel); --c-tenue: var(--tenue); --c-linea: var(--linea); --c-acento: var(--oro); --c-hover: rgba(255, 255, 255, 0.06); --casilla-izq: 18px; }
 .cajon-cab span { font: italic 21px/1 var(--serif); }
-fieldset { margin: 14px 0 0; padding: 0; border: 0; }
-legend { padding: 0; margin-bottom: 4px; }
-.opciones { display: flex; gap: 14px; flex-wrap: wrap; }
-.opciones label { position: relative; cursor: pointer; color: var(--tenue); }
+/* Cada grupo con su rótulo como los de la lista de efectos (versalitas pequeñas y tenues), para que no se confunda
+   con las opciones. */
+fieldset { margin: 18px 0 0; padding: 0; border: 0; }
+legend { padding: 0; margin-bottom: 6px; color: var(--tenue); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; }
+.visuales .opciones { margin-bottom: 4px; }
+/* Si en un idioma no caben en una fila, pasa a la siguiente una opción entera, no media. */
+.opciones { display: flex; gap: 6px 14px; flex-wrap: wrap; }
+.opciones label { position: relative; cursor: pointer; color: var(--tenue); white-space: nowrap; }
 .opciones input { position: absolute; opacity: 0; pointer-events: none; }
 .opciones label:hover { color: var(--papel); }
 .opciones label:has(:checked) { color: var(--papel); }
 .opciones label:has(:focus-visible) { outline: 1px solid var(--oro); outline-offset: 3px; }
-.segmentos .opciones label { padding-bottom: 2px; border-bottom: 1px solid transparent; }
-.segmentos .opciones label:has(:checked) { border-bottom-color: var(--oro); }
+.segmentos .opciones label, .sitio-tamano .opciones label { padding-bottom: 2px; border-bottom: 1px solid transparent; }
+.segmentos .opciones label:has(:checked), .sitio-tamano .opciones label:has(:checked) { border-bottom-color: var(--oro); }
 .visuales .opciones label { display: grid; justify-items: center; gap: 2px; font-size: 11px; }
 .visuales svg { width: 40px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
 .visuales label:has(:checked) svg { stroke: var(--oro); }
 
-/* Casillas: un vello tumbado que se pone de punta. */
+/* Casillas: un vello tumbado que se pone de punta. Si el texto ocupa dos líneas, la segunda va bajo la primera,
+   no bajo el vello. */
 .casilla { position: relative; display: flex; gap: 10px; align-items: baseline; padding: 5px 0; cursor: pointer; }
 .casilla input { position: absolute; opacity: 0; pointer-events: none; }
+.casilla span { position: relative; padding-left: 18px; }
 .casilla span::before {
-  content: ''; display: inline-block; width: 1.5px; height: 13px; margin: 0 12px -1px 4px;
+  content: ''; position: absolute; left: 4px; top: 2px; width: 1.5px; height: 13px;
   background: var(--tenue); transform-origin: 50% 100%; transform: rotate(62deg); transition: transform 0.35s, background 0.35s;
 }
 .casilla input:checked + span::before { transform: none; background: var(--oro); }

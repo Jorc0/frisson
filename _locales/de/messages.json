@@ -477,7 +477,7 @@
     "message": "Höhen"
   },
   "p_tema": {
-    "message": "Design"
+    "message": "Farben"
   },
   "p_tema_aluminio": {
     "message": "Aluminium"
@@ -602,6 +602,9 @@
   "p_visual_siempre": {
     "message": "Auch ohne Effekt"
   },
+  "p_visual_color": {
+    "message": "In Farbe"
+  },
   "p_visual_musica": {
     "message": "Nur auf YouTube Music"
   },
@@ -610,6 +613,12 @@
   },
   "p_seguir": {
     "message": "Effekt behalten, wenn das nächste Video von selbst startet"
+  },
+  "p_auto": {
+    "message": "Automatische Q beim Drop (experimentell)"
+  },
+  "p_auto_t": {
+    "message": "Hört dem Song zu: Wird er ruhig, setzt der Effekt von selbst ein; kommt der Drop, kehrt das Original zurück. Nur bei Musikvideos. Er kann einen Drop verpassen oder zu früh auslösen, und der Ton liegt einen Hauch hinter dem Bild."
   },
   "p_avisos": {
     "message": "Hinweise über dem Video"
@@ -634,6 +643,12 @@
   },
   "p_aviso_novedad": {
     "message": "Frisson wurde aktualisiert: sieh dir die Neuigkeiten an"
+  },
+  "p_actualizar": {
+    "message": "Aktualisieren"
+  },
+  "p_aviso_version": {
+    "message": "Frisson {v} ist da. Diese Kopie aktualisiert sich nicht selbst: Lade die neue von GitHub herunter."
   },
   "p_version": {
     "message": "Version {v}"
@@ -683,6 +698,9 @@
   "b_asa": {
     "message": "Größe des Panels ändern (Doppelklick: Standardgröße)"
   },
+  "nv_0_8_2": {
+    "message": "Neu in den Einstellungen, automatische Q (experimentell): In Songs setzt der Effekt von selbst ein, wenn die Musik ruhig wird, und beim Drop kommt das Original zurück.\nDer Visualizer kann farbig oder grau sein.\n„Wellige Platte“ bei Schallplatte ist jetzt wirklich zu hören.\nAufgeräumtere Einstellungen, ohne sichtbare Bildlaufleisten.\nFür Firefox gibt es jetzt eine Datei, die sich selbst installiert und aktualisiert; Kopien, die sich nicht selbst aktualisieren, melden eine neue Version."
+  },
   "nv_0_8_0": {
     "message": "Die Einstellungen öffnen sich in einem kleinen Fenster neben dem Panel und verdecken die Effekte nicht mehr.\nMit der Palette oben wechselst du schnell das Design (und bei Gerät die Farbe).\nHier siehst du, was jede Version bringt, mit einem dezenten Hinweis, wenn es Neues gibt.\nAuf YouTube kannst du das Panel in jede Ecke oder an jeden Platz schieben und seine Größe ändern.\nKürzere, leichter lesbare Texte.\nEinfacher mit Tastatur und Screenreader zu bedienen, und die Taste Q lässt sich abschalten.\nNeuer Effekt „Dein Klang“: Du formst den Klang mit vier Reglern (Bässe, Helligkeit, Dreck, Zittern).\nDie Effekte klingen genau an ihrer Grenze etwas sauberer: Eine kleine, ungewollte Anhebung ist weg.\nZwei neue Farben für das Gerät: Kaugummirosa und Business."
   },
@@ -712,6 +730,9 @@
   },
   "p_teclaQ": {
     "message": "Mit der Taste Q umschalten"
+  },
+  "p_al_ver": {
+    "message": "Beim Anschauen"
   },
   "p_tamano": {
     "message": "Größe"

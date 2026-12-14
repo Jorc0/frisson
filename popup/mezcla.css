@@ -145,8 +145,6 @@
   --pantalla-texto: #efe6d8;
   --pantalla-tenue: #948a7e;
   --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
-  scrollbar-width: thin;
-  scrollbar-color: var(--linea) transparent;
   background: var(--textura), var(--cuerpo);
 }
 * { box-sizing: border-box; }
@@ -163,7 +161,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 header { display: flex; align-items: center; gap: 12px; height: 40px; }
 .marca { font-weight: 700; font-size: 15px; letter-spacing: 0.02em; }
 /* Colores de los cajones y del menú rápido (comun.css). */
-:root { --c-fondo: var(--textura), var(--cuerpo); --c-texto: var(--tinta); --c-tenue: var(--tinta-2); --c-linea: var(--linea); --c-acento: var(--led); --c-hover: var(--tecla-hundida); }
+:root { --c-fondo: var(--textura), var(--cuerpo); --c-texto: var(--tinta); --c-tenue: var(--tinta-2); --c-linea: var(--linea); --c-acento: var(--led); --c-hover: var(--tecla-hundida); --casilla-izq: 38px; }
 .icono { display: grid; place-items: center; width: 28px; height: 28px; margin-right: -6px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--tinta-2); }
 .icono:hover { color: var(--tinta); background: var(--tecla-hundida); }
 /* La chincheta: tumbada, el panel se cierra al pulsar fuera; clavada, se queda abierto. */
@@ -239,7 +237,8 @@ body[data-suena='efecto'] .led { background: var(--led); box-shadow: 0 0 6px var
 .serie:disabled { display: none; }
 .control.con-perilla { --g: -135deg; position: relative; display: grid; justify-items: center; align-content: start; width: 25%; text-align: center; }
 .control.con-perilla .cab { display: contents; }
-.control.con-perilla .cab span { order: 3; font-size: 11px; font-weight: 500; line-height: 1.2; }
+/* Una palabra larga («Effektlautstärke») se parte con guion en vez de salirse del panel. */
+.control.con-perilla .cab span { order: 3; max-width: 100%; font-size: 11px; font-weight: 500; line-height: 1.2; hyphens: auto; overflow-wrap: anywhere; }
 .control.con-perilla output { order: 2; margin-top: 3px; font-size: 11px; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
 .control.con-perilla input { position: absolute; top: 0; width: 1px; height: 1px; opacity: 0; }
 .volumen.con-perilla { margin-left: auto; padding-left: 6px; border-left: 1px solid var(--linea); }
@@ -266,10 +265,12 @@ body[data-suena='efecto'] .led { background: var(--led); box-shadow: 0 0 6px var
 fieldset { margin: 12px 0 0; padding: 0 0 12px; border: 0; border-bottom: 1px solid var(--linea); }
 fieldset:last-child { border-bottom: 0; }
 legend { padding: 0; margin-bottom: 6px; font-weight: 500; }
-.opciones { display: flex; gap: 6px; }
-.opciones label { flex: 1; position: relative; cursor: pointer; }
+/* Las opciones, a partes iguales en una fila; si en un idioma no caben enteras, pasan a otra fila en vez de partir
+   una palabra. */
+.opciones { display: flex; flex-wrap: wrap; gap: 8px 6px; }
+.opciones label { flex: 1 1 0; min-width: max-content; position: relative; cursor: pointer; }
 .opciones input { position: absolute; opacity: 0; pointer-events: none; }
-.opciones span { display: block; padding: 6px 4px; text-align: center; font-size: 12px; border-radius: 6px; background: var(--tecla); box-shadow: 0 2px 0 var(--tecla-sombra); }
+.opciones span { display: block; padding: 6px 8px; text-align: center; white-space: nowrap; font-size: 12px; border-radius: 6px; background: var(--tecla); box-shadow: 0 2px 0 var(--tecla-sombra); }
 .opciones input:checked + span { transform: translateY(2px); box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2); background: var(--tecla-hundida); font-weight: 600; }
 .opciones input:focus-visible + span { outline: 2px solid var(--foco); outline-offset: 2px; }
 .opciones input:disabled + span { opacity: 0.45; cursor: default; }
@@ -281,8 +282,7 @@ legend { padding: 0; margin-bottom: 6px; font-weight: 500; }
 .temas input[value='rosa'] + span::before { background: linear-gradient(135deg, #f8d3e3 55%, #e0146c 55%); }
 .temas input[value='ejecutivo'] + span::before { background: linear-gradient(135deg, #111112 55%, #f4f1ea 55%); }
 /* Cinco no caben en una fila: tres y dos. */
-.opciones.temas { flex-wrap: wrap; row-gap: 8px; }
-.temas label { flex: 1 1 28%; }
+.temas label { flex-basis: 28%; }
 .control.fila { margin-top: 10px; }
 .control.fila .cab { display: flex; justify-content: space-between; }
 .control.fila output { font-variant-numeric: tabular-nums; }
@@ -298,7 +298,6 @@ legend { padding: 0; margin-bottom: 6px; font-weight: 500; }
 .casilla input:checked + span::before { background: linear-gradient(90deg, var(--carril) 0 16px, var(--carril-on) 16px); }
 .casilla input:focus-visible + span { outline: 2px solid var(--foco); outline-offset: 2px; }
 .casilla:has(:disabled) { opacity: 0.45; cursor: default; }
-.nota { margin: 6px 0 0; color: var(--tinta-2); font-size: 11.5px; }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }

@@ -8,7 +8,7 @@
 
 <a href="https://chromewebstore.google.com/detail/frisson/pgjnffjmejdnnkjgbpmlblbfhjnigajd"><img src="docs/images/chrome-web-store.png" width="206" height="58" alt="Available in the Chrome Web Store"></a>
 
-<sub>Firefox: coming soon on addons.mozilla.org · until then, <a href="#install">install it from source</a></sub>
+<sub>Firefox: coming soon on addons.mozilla.org · until then, <a href="#install">install the signed file from GitHub</a></sub>
 
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-ffcf40?labelColor=0e0d0c)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/Jorc0/frisson?color=ffcf40&labelColor=0e0d0c)](https://github.com/Jorc0/frisson/releases/latest)
@@ -56,9 +56,10 @@ Every effect has its own sliders, named after what you would change in real life
 ## More settings
 
 - **Transition:** opens up (the sound blooms over a second or two), crossfade, or instant; duration from a fraction of a second to several seconds.
-- **Visualizer over the video:** bars, mountain or circle. It appears with the effect, grey, bursts into colour when the sound opens and fades out a few seconds later. Optionally, also without the effect (always on), and only on YouTube Music.
+- **Visualizer over the video:** bars, mountain or circle. It appears with the effect, grey, bursts into colour when the sound opens and fades out a few seconds later. Optionally, also without the effect (always on), only on YouTube Music, and without colour.
 - **Start every video with the effect**, so the next song is already "before".
 - **Keep the effect when YouTube autoplays the next video** (off by default). Only applies when a video ends on its own; picking another video by hand always starts in full quality.
+- **Automatic Q at the drop (experimental, off by default):** in songs, the effect comes in by itself when the music calms down and the original comes back at the drop. It listens to the bass a split second ahead, so the sound is delayed by about 0.1 s while it is on. Q still works by hand.
 - Effect volume, short notices over the video, and the round on-page button can be adjusted or turned off. The panel opened from that button closes when you click outside it, unless you pin it open.
 - **Place on YouTube:** the round button and its panel can sit in any corner (the panel opens towards the middle) or anywhere you drag them, by the button or by the panel's top. Pull the panel's free corner to make it bigger or smaller.
 - **Design:** four panels to choose from: *Device* (keys and knobs, in aluminum, graphite, walnut, bubblegum or executive), *Classic* (each effect written the way it sounds), *Curve* (a graph of what the effect takes away from the sound) and *Pedal* (a guitar pedal with its footswitch). The palette button at the top of the panel switches between them in one click.
@@ -69,17 +70,18 @@ Available in English, Español, Português (Brasil), Français, Deutsch, Italian
 
 ## Install
 
-**Firefox** (and Zen, LibreWolf, Floorp…): *coming soon on addons.mozilla.org*. Until then, from source:
+**Firefox** (and Zen, LibreWolf, Floorp…): *coming soon on addons.mozilla.org*. Until then, the file signed by Mozilla:
 
-1. Download `frisson-<version>-firefox.zip` from the [latest release](https://github.com/Jorc0/frisson/releases/latest), or clone this repository.
-2. Open `about:debugging#/runtime/this-firefox` and choose **Load Temporary Add-on…**.
-3. Select the zip (or `manifest.json` in the cloned folder). Firefox forgets temporary add-ons when it closes; the store version stays.
+1. Download `frisson-<version>-firefox.xpi` from the [latest release](https://github.com/Jorc0/frisson/releases/latest).
+2. Open it with Firefox (or drag it onto a Firefox window) and accept. It stays installed and updates itself.
+
+Or for a quick try: open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on…** and select `frisson-<version>-firefox.zip` (or `manifest.json` in a clone of this repository). Firefox forgets temporary add-ons when it closes.
 
 **Chrome, Brave, Edge** (version 121 or later). In Edge, accept "Allow extensions from other stores" when it asks.
 
 <a href="https://chromewebstore.google.com/detail/frisson/pgjnffjmejdnnkjgbpmlblbfhjnigajd"><img src="docs/images/chrome-web-store.png" width="206" height="58" alt="Available in the Chrome Web Store"></a>
 
-Or from source: download `frisson-<version>-chromium.zip` from the [latest release](https://github.com/Jorc0/frisson/releases/latest) and unzip it, open `chrome://extensions` (`edge://extensions` in Edge), turn on **Developer mode**, choose **Load unpacked** and select the folder that holds `manifest.json`.
+Or from source: download `frisson-<version>-chromium.zip` from the [latest release](https://github.com/Jorc0/frisson/releases/latest) and unzip it, open `chrome://extensions` (`edge://extensions` in Edge), turn on **Developer mode**, choose **Load unpacked** and select the folder that holds `manifest.json`. This copy doesn't update itself: when there is a new version, the panel shows an «Update» button.
 
 The first time, the panel asks for permission to work on YouTube; without it the extension does nothing.
 
@@ -104,6 +106,8 @@ Nothing is downloaded, re-encoded or uploaded: the video itself is not changed, 
 **Does it work outside YouTube?** Only YouTube's own pages (`www`, `m` and `music.youtube.com`). Videos embedded in other sites are not processed.
 
 **The sound went silent or doubled.** Another extension that also processes YouTube audio (an equalizer, a volume booster) is probably clashing with Frisson. Turn one of them off for YouTube.
+
+**Nothing happens with McAfee WebAdvisor.** Some people see no round button and no effect while McAfee WebAdvisor is on, and Frisson works again once it is removed. We are still looking into it; meanwhile, the way around it is to turn WebAdvisor off while you use Frisson. If it happens to you, please [open an issue](https://github.com/Jorc0/frisson/issues) with your browser and what the console shows.
 
 **Q does nothing.** Q is ignored while you type in a text box, and with Shift, Ctrl, Alt or Cmd held. With the Frisson panel in front, Q works too.
 

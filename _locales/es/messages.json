@@ -558,7 +558,7 @@
     "message": "Efecto"
   },
   "p_serie": {
-    "message": "Valores de serie"
+    "message": "Por defecto"
   },
   "p_volumen": {
     "message": "Volumen del efecto"
@@ -602,6 +602,9 @@
   "p_visual_siempre": {
     "message": "También sin el efecto"
   },
+  "p_visual_color": {
+    "message": "En color"
+  },
   "p_visual_musica": {
     "message": "Solo en YouTube Music"
   },
@@ -610,6 +613,12 @@
   },
   "p_seguir": {
     "message": "Mantener el efecto si el siguiente vídeo empieza solo"
+  },
+  "p_auto": {
+    "message": "Q automática en el drop (experimental)"
+  },
+  "p_auto_t": {
+    "message": "Escucha la canción: cuando se calma, entra el efecto solo; cuando llega el drop, vuelve la original. Solo en vídeos de música. Puede saltarse un drop o adelantarse, y el sonido va un pelín por detrás de la imagen."
   },
   "p_avisos": {
     "message": "Avisos sobre el vídeo"
@@ -634,6 +643,12 @@
   },
   "p_aviso_novedad": {
     "message": "Frisson se ha actualizado: mira qué hay de nuevo"
+  },
+  "p_actualizar": {
+    "message": "Actualizar"
+  },
+  "p_aviso_version": {
+    "message": "Ya está Frisson {v}. Esta copia no se actualiza sola: descarga la nueva en GitHub."
   },
   "p_version": {
     "message": "Versión {v}"
@@ -683,6 +698,9 @@
   "b_asa": {
     "message": "Cambiar el tamaño del panel (doble clic: el de siempre)"
   },
+  "nv_0_8_2": {
+    "message": "Nuevo en Ajustes, Q automática (experimental): en las canciones, el efecto entra solo cuando la música se calma y la original vuelve en el drop.\nEl visualizador puede ir en color o en grises.\n«Disco ondulado», en Vinilo, ahora se nota de verdad.\nAjustes más ordenados y sin barras de desplazamiento a la vista.\nPara Firefox hay un archivo que se instala y se actualiza solo; las copias que no se actualizan solas avisan cuando hay una versión nueva."
+  },
   "nv_0_8_0": {
     "message": "Los ajustes se abren en una ventanita al lado del panel: ya no tapan los efectos.\nCon la paleta de arriba cambias de diseño (y de color, en Aparato) en un momento.\nAquí ves lo nuevo de cada versión, con un aviso discreto cuando hay algo.\nEn YouTube puedes llevar el panel a cualquier esquina o donde quieras, y cambiar su tamaño.\nTextos más cortos y fáciles de leer.\nMás fácil de usar con teclado y lector de pantalla, y la tecla Q se puede desactivar.\nEfecto nuevo «A tu manera»: tú das la forma al sonido con cuatro mandos (graves, brillo, suciedad, temblor).\nLos efectos suenan un poco más limpios justo donde cortan: sobraba un pequeño realce.\nDos colores nuevos para Aparato: Rosa chicle y Ejecutivo."
   },
@@ -712,6 +730,9 @@
   },
   "p_teclaQ": {
     "message": "Cambiar con la tecla Q"
+  },
+  "p_al_ver": {
+    "message": "Al ver vídeos"
   },
   "p_tamano": {
     "message": "Tamaño"

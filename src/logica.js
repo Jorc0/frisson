@@ -250,7 +250,7 @@
         const drive = 0.4 + 1.2 * (1 - e);
         return {
           hp: geo(300, 40, e), lp: geo(3500, 12000, e), mono: e < 0.6, drive, ganancia: -1 + 4 * (1 - e) - 0.3 * drive,
-          crujido: d, ruido: 0.03 + 0.12 * d, wow: 0.0035 * (v.alabeo / 100),
+          crujido: d, ruido: 0.03 + 0.12 * d, wow: 0.0075 * (v.alabeo / 100),
         };
       },
     },
@@ -437,9 +437,132 @@
     return m ? m[1] : null;
   }
 
+  // ── Q automática (experimental) ─────────────────────────────────────────────────────────────────
+  // Energía de los graves (por debajo de 'corte' Hz) y de todo el sonido, en dB, a partir del espectro
+  // de un AnalyserNode (dB por banda; la banda 0, la continua, no cuenta).
+  function niveles(espectro, anchoBanda, corte = 150) {
+    let graves = 0;
+    let total = 0;
+    for (let i = 1; i < espectro.length; i++) {
+      const p = 10 ** (espectro[i] / 10);
+      total += p;
+      if (i * anchoBanda < corte) graves += p;
+    }
+    return { graves: 10 * Math.log10(graves), total: 10 * Math.log10(total) };
+  }
+
+  // Detector de drops. Se le pasa, cada pocos milisegundos, el instante y los niveles de graves y total (dB).
+  // Devuelve:
+  //   { tipo: 'calma', t }: la música se ha calmado (los graves caen muy por debajo de lo que venían
+  //     sonando, o quedan muy por debajo del resto del sonido) durante 'calmaSeg' s; t = cuándo empezó.
+  //   { tipo: 'drop', t }: estando en calma, los graves saltan de golpe por encima de lo de los últimos
+  //     segundos y vuelven cerca de lo más fuerte; t = el primer instante del salto.
+  // Lo que es casi silencio no cuenta.
+  function crearDetector(opciones = {}) {
+    const c = {
+      silencio: -75, // dB del total por debajo de los cuales no se mira
+      calmaDb: 10, // graves tantos dB por debajo de la referencia = calma
+      ratioCalma: -15, // graves tantos dB por debajo del total = calma (pasajes sin bajo ni bombo)
+      calmaSeg: 2.5,
+      media: 0.75, // s sobre los que se promedia para decidir si hay calma (cada análisis suelto va a saltos)
+      salto: 8, // dB que tienen que subir los graves sobre los segundos anteriores
+      cerca: 6, // y quedarse a menos de estos dB de lo más fuerte
+      dominio: -3, // y mandar en el sonido (a menos de estos dB del total): un bombo que entra en la subida no basta
+      ventana: 2.5, // s de historia con los que se compara el salto
+      hueco: 0.25, // s justo antes que no entran en la comparación
+      confirmar: 0.03, // s que tiene que durar el salto
+      descanso: 6, // s tras un drop sin buscar otra calma
+      decae: 0.3, // dB/s que olvida la referencia de lo más fuerte
+      ...opciones,
+    };
+    let fase = 'alto';
+    let ref = null;
+    let ultimo = null;
+    let hist = [];
+    let calmaDesde = null;
+    let candidato = null;
+    let ultimoDrop = -Infinity;
+
+    // 'todo' = vídeo nuevo; sin él (pausa, salto) se olvida la historia pero no la fase ni la referencia.
+    function reiniciar(todo = false) {
+      hist = [];
+      calmaDesde = null;
+      candidato = null;
+      ultimo = null;
+      if (todo) {
+        fase = 'alto';
+        ref = null;
+        ultimoDrop = -Infinity;
+      }
+    }
+
+    function paso(t, graves, total) {
+      if (!(total > c.silencio)) {
+        candidato = null;
+        return null;
+      }
+      const dt = ultimo == null ? 0 : Math.max(0, t - ultimo);
+      ultimo = t;
+      ref = ref == null ? graves : Math.max(graves, ref - c.decae * dt);
+      hist.push({ t, p: 10 ** (graves / 10), q: 10 ** (total / 10) });
+      while (hist.length && hist[0].t < t - c.ventana) hist.shift();
+
+      if (fase !== 'calma') {
+        // Graves y total de los últimos 'media' s: los golpes y huecos de cada análisis se compensan.
+        let p = 0;
+        let q = 0;
+        let n = 0;
+        for (let i = hist.length - 1; i >= 0 && hist[i].t >= t - c.media; i--, n++) {
+          p += hist[i].p;
+          q += hist[i].q;
+        }
+        const gMedia = 10 * Math.log10(p / n);
+        const calmado = gMedia < ref - c.calmaDb || gMedia - 10 * Math.log10(q / n) < c.ratioCalma;
+        if (!calmado || t - ultimoDrop < c.descanso) {
+          calmaDesde = null;
+          return null;
+        }
+        if (calmaDesde == null) calmaDesde = t;
+        if (t - calmaDesde < c.calmaSeg) return null;
+        fase = 'calma';
+        candidato = null;
+        return { tipo: 'calma', t: calmaDesde };
+      }
+
+      const previos = hist.filter(h => h.t <= t - c.hueco);
+      if (previos.length < 5) return null;
+      const base = 10 * Math.log10(previos.reduce((s, h) => s + h.p, 0) / previos.length);
+      const salta = graves - base >= c.salto && graves >= ref - c.cerca && graves - total >= c.dominio;
+      if (!salta) {
+        candidato = null;
+        return null;
+      }
+      if (!candidato) candidato = t;
+      if (t - candidato < c.confirmar) return null;
+      const tDrop = candidato;
+      fase = 'alto';
+      ultimoDrop = tDrop;
+      calmaDesde = null;
+      candidato = null;
+      return { tipo: 'drop', t: tDrop };
+    }
+
+    return { paso, reiniciar, get fase() { return fase; } };
+  }
+
+  // Orden de dos versiones «x.y.z» (< 0, 0, > 0). Una cuarta cifra no cuenta: es la del .xpi de GitHub
+  // (0.8.2.1 es la 0.8.2 firmada aparte, porque AMO no deja repetir el número de la tienda).
+  function comparar(a, b) {
+    const x = a.split('.').map(Number);
+    const y = b.split('.').map(Number);
+    for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0);
+    return 0;
+  }
+
   const api = {
     GRUPOS, CALIDADES, CALIDAD_BASE, ABIERTO_HP, Q_CORTE, t, usarTextos, numero, unidad, clavesPagina, clavesTexto, nombreDe, descDe,
-    rotulos, abiertoLp, lpDeKbps, perdidaOido, valoresDe, calidad, migrar, curvaForma, valorEn, bandasVisor, idDeUrl,
+    rotulos, abiertoLp, lpDeKbps, perdidaOido, valoresDe, calidad, migrar, curvaForma, valorEn, bandasVisor, idDeUrl, comparar,
+    niveles, crearDetector,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else raiz.YFR_logica = api;
