@@ -82,6 +82,8 @@ body[data-suena='nada'] .relleno { fill: rgba(255, 255, 255, 0.03); }
 .control .cab span { color: var(--sec); }
 .control .extremos { display: flex; justify-content: space-between; color: var(--tenue); font-size: 11px; line-height: 1.2; margin-top: -4px; }
 .volumen { margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--linea); }
+/* Con cuatro mandos (A tu manera), en dos columnas: así el panel no pasa del alto de la barra. */
+#controles:has(> :nth-child(4)) { display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px; }
 input[type='range'] {
   --p: 50%;
   width: 100%; height: 20px; margin: 0; padding: 0; background: none; cursor: pointer; appearance: none; -webkit-appearance: none;

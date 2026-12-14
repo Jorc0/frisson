@@ -684,7 +684,7 @@
     "message": "Ridimensiona il pannello (doppio clic: dimensione abituale)"
   },
   "nv_0_8_0": {
-    "message": "Le impostazioni si aprono in una finestrella accanto al pannello: non coprono più gli effetti.\nCon la tavolozza in alto cambi design (e colore, in Apparecchio) in un attimo.\nQui vedi le novità di ogni versione, con un avviso discreto quando c’è qualcosa.\nSu YouTube puoi portare il pannello in qualsiasi angolo o dove vuoi, e cambiarne la dimensione.\nTesti più brevi e facili da leggere.\nPiù facile da usare con tastiera e lettore di schermo, e il tasto Q si può disattivare."
+    "message": "Le impostazioni si aprono in una finestrella accanto al pannello: non coprono più gli effetti.\nCon la tavolozza in alto cambi design (e colore, in Apparecchio) in un attimo.\nQui vedi le novità di ogni versione, con un avviso discreto quando c’è qualcosa.\nSu YouTube puoi portare il pannello in qualsiasi angolo o dove vuoi, e cambiarne la dimensione.\nTesti più brevi e facili da leggere.\nPiù facile da usare con tastiera e lettore di schermo, e il tasto Q si può disattivare.\nNuovo effetto «A modo tuo»: dai forma al suono con quattro comandi (bassi, brillantezza, sporco, tremolio).\nGli effetti suonano un po’ più puliti proprio dove tagliano: è sparito un piccolo rinforzo di troppo.\nDue nuovi colori per l’Apparecchio: Rosa confetto e Dirigente stoico."
   },
   "nv_0_7_0": {
     "message": "Nuovo pannello, come un piccolo apparecchio: un tasto illustrato per ogni effetto, manopole per regolarlo e uno schermo che fa da interruttore.\nTre colori: alluminio, grafite e noce.\nAltri design tra cui scegliere: Classico, Curva e Pedale.\nSu YouTube il pannello esce dal pulsante rotondo e ci rientra. La puntina lo tiene aperto."
@@ -724,5 +724,56 @@
   },
   "p_tamano_g": {
     "message": "Grande"
+  },
+  "g_tu": {
+    "message": "Tuo"
+  },
+  "e_manual": {
+    "message": "A modo tuo"
+  },
+  "e_manual_d": {
+    "message": "Dai tu la forma al suono: togli bassi e acuti, sporcalo, fallo tremare."
+  },
+  "c_manual_graves": {
+    "message": "Bassi"
+  },
+  "c_manual_graves_a": {
+    "message": "pochi"
+  },
+  "c_manual_graves_b": {
+    "message": "tutti"
+  },
+  "c_manual_brillo": {
+    "message": "Brillantezza"
+  },
+  "c_manual_brillo_a": {
+    "message": "spento"
+  },
+  "c_manual_brillo_b": {
+    "message": "vivo"
+  },
+  "c_manual_suciedad": {
+    "message": "Sporco"
+  },
+  "c_manual_suciedad_a": {
+    "message": "pulito"
+  },
+  "c_manual_suciedad_b": {
+    "message": "rotto"
+  },
+  "c_manual_temblor": {
+    "message": "Tremolio"
+  },
+  "c_manual_temblor_a": {
+    "message": "fermo"
+  },
+  "c_manual_temblor_b": {
+    "message": "mal di mare"
+  },
+  "p_tema_rosa": {
+    "message": "Rosa confetto"
+  },
+  "p_tema_ejecutivo": {
+    "message": "Dirigente stoico"
   }
 }

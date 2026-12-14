@@ -63,6 +63,8 @@ header .icono[aria-expanded='true'] { color: var(--c-texto); background: var(--c
 .menu-rapido [data-tema='aluminio']::after { background: #d6d5cf; }
 .menu-rapido [data-tema='grafito']::after { background: #1d1f22; }
 .menu-rapido [data-tema='nogal']::after { background: #3a2a1f; }
+.menu-rapido [data-tema='rosa']::after { background: #f8d3e3; }
+.menu-rapido [data-tema='ejecutivo']::after { background: #111112; }
 
 /* ── Los cajones ── */
 .cajon {

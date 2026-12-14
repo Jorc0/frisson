@@ -54,7 +54,26 @@
     return KBPS_LP[KBPS_LP.length - 1][1];
   }
 
-  const GRUPOS = ['aparatos', 'lejos', 'viejos'];
+  // Cuánto más bajo se oye (dB) un sonido corriente al cortarle los graves por debajo de 'hp' y los agudos por
+  // encima de 'lp', con los mismos cortes que la página: un ruido rosa (lo que suele traer la música), pesado
+  // como lo oye el oído (curva A: los graves y los agudos de arriba cuentan menos).
+  function perdidaOido(hp, lp) {
+    const a = f => {
+      const f2 = f * f;
+      return ((12194 ** 2 * f2 * f2) / ((f2 + 20.6 ** 2) * Math.sqrt((f2 + 107.7 ** 2) * (f2 + 737.9 ** 2)) * (f2 + 12194 ** 2))) ** 2;
+    };
+    let queda = 0;
+    let total = 0;
+    for (let i = 0; i < 96; i++) {
+      const f = geo(20, 20000, (i + 0.5) / 96);
+      const w = a(f);
+      total += w;
+      queda += w / (1 + (hp / f) ** 4) / (1 + (f / lp) ** 8);
+    }
+    return -10 * Math.log10(queda / total);
+  }
+
+  const GRUPOS = ['aparatos', 'lejos', 'viejos', 'tu'];
 
   const CALIDADES = {
     comprimido: {
@@ -259,6 +278,29 @@
       ],
       params: v => ({ lp: geo(3000, 12000, v.brillo / 100), mono: true, bits: v.bits }),
     },
+    // El que hace cada uno. Con todo al máximo sigue sonando a aparato (mono, sin los graves hondos ni los agudos
+    // de arriba), para que Q siempre se note. El volumen se compensa solo, y por lo bajo: la original tiene que
+    // ganar al volver, pero por cómo suena, no por sonar más fuerte.
+    manual: {
+      grupo: 'tu',
+      controles: [
+        { clave: 'graves', min: 0, max: 100, paso: 5, defecto: 40, texto: pct },
+        { clave: 'brillo', min: 0, max: 100, paso: 5, defecto: 35, texto: pct },
+        { clave: 'suciedad', min: 0, max: 100, paso: 5, defecto: 25, texto: pct },
+        { clave: 'temblor', min: 0, max: 100, paso: 5, defecto: 15, texto: pct },
+      ],
+      params: v => {
+        const hp = geo(700, 60, v.graves / 100);
+        const lp = geo(1500, 8000, v.brillo / 100); // al menos una octava por encima de hp: si no, se cruzan
+        const s = v.suciedad / 100;
+        const drive = 6 * s;
+        const wow = 0.003 * (v.temblor / 100);
+        return {
+          hp, lp, mono: true, drive, ruido: 0.12 * s, wow, flutter: wow / 8,
+          ganancia: Math.min(6, 0.6 * perdidaOido(hp, lp)) - 0.5 * drive,
+        };
+      },
+    },
   };
   const CALIDAD_BASE = 'comprimido';
 
@@ -287,6 +329,13 @@
   // Frecuencias de los filtros cuando no deben cortar nada.
   const ABIERTO_HP = 10;
   const abiertoLp = muestreo => Math.min(20000, muestreo / 2);
+
+  // La Q de los filtros que cortan graves (highpass) y agudos (lowpass). Ahí Web Audio no la toma como la Q de
+  // siempre sino en dB: lo que sube o baja el sonido justo en el corte. Un Butterworth (sin joroba antes del
+  // corte) es −3 dB; el de 4.º orden de los agudos va en dos etapas, de Q 0,541 y 1,307. En 'peaking' (el
+  // cuerpo) la Q sí es la de siempre.
+  const qDb = q => 20 * Math.log10(q);
+  const Q_CORTE = { hp: qDb(Math.SQRT1_2), lp1: qDb(0.541), lp2: qDb(1.307), ola: qDb(Math.SQRT1_2) };
 
   // Los controles de un efecto con lo guardado encima de sus valores de serie (lo que no encaja, fuera).
   function valoresDe(clave, guardados) {
@@ -389,8 +438,8 @@
   }
 
   const api = {
-    GRUPOS, CALIDADES, CALIDAD_BASE, ABIERTO_HP, t, usarTextos, numero, unidad, clavesPagina, clavesTexto, nombreDe, descDe, rotulos,
-    abiertoLp, lpDeKbps, valoresDe, calidad, migrar, curvaForma, valorEn, bandasVisor, idDeUrl,
+    GRUPOS, CALIDADES, CALIDAD_BASE, ABIERTO_HP, Q_CORTE, t, usarTextos, numero, unidad, clavesPagina, clavesTexto, nombreDe, descDe,
+    rotulos, abiertoLp, lpDeKbps, perdidaOido, valoresDe, calidad, migrar, curvaForma, valorEn, bandasVisor, idDeUrl,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else raiz.YFR_logica = api;

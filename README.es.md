@@ -47,11 +47,11 @@ El sonido estropeado es a propósito: es el «antes» que hace que el «después
 | Vídeo comprimido | En la habitación de al lado | Disco de vinilo viejo |
 | Altavoz de móvil | Auriculares de otro | Cinta de casete gastada |
 | Llamada de teléfono | Coche con el bajo a tope | Consola de 8 bits |
-| Walkie-talkie | Concierto desde fuera | |
-| Radio AM | Cueva o catedral | |
+| Walkie-talkie | Concierto desde fuera | **Tú** |
+| Radio AM | Cueva o catedral | A tu manera |
 | Megafonía de estación | Bajo el agua | |
 
-Cada efecto tiene sus deslizadores, con el nombre de lo que cambiarías en la vida real: lo gruesa que es la pared, lo lejos del escenario que estás, lo hondo que estás bajo el agua, de qué década es el disco, lo gastada que está la cinta. Los cambios se oyen mientras suena el vídeo.
+Cada efecto tiene sus deslizadores, con el nombre de lo que cambiarías en la vida real: lo gruesa que es la pared, lo lejos del escenario que estás, lo hondo que estás bajo el agua, de qué década es el disco, lo gastada que está la cinta. *A tu manera* es el libre: graves, brillo, suciedad y temblor, mezclados como quieras. Los cambios se oyen mientras suena el vídeo.
 
 ## Más ajustes
 
@@ -61,7 +61,7 @@ Cada efecto tiene sus deslizadores, con el nombre de lo que cambiarías en la vi
 - **Seguir con el efecto cuando YouTube pasa solo al siguiente vídeo** (desactivado de serie). Solo cuenta cuando el vídeo se acaba solo; si eliges otro a mano, empieza en calidad original.
 - El volumen del efecto, los avisos sobre el vídeo y el botón redondo de la página se pueden ajustar o quitar. El panel que abre ese botón se cierra al pulsar fuera, salvo que lo claves con la chincheta.
 - **Sitio en YouTube:** el botón redondo y su panel pueden ir en cualquier esquina (el panel se abre hacia el centro) o donde los arrastres, por el botón o por la parte de arriba del panel. Tirando de la esquina libre del panel lo haces más grande o más pequeño.
-- **Diseño:** cuatro paneles para elegir: *Aparato* (teclas y perillas, en aluminio, grafito o nogal), *Clásico* (cada efecto escrito como suena), *Curva* (una gráfica de lo que el efecto le quita al sonido) y *Pedal* (un pedal de guitarra con su pulsador). El botón de la paleta, arriba en el panel, cambia de uno a otro con un clic.
+- **Diseño:** cuatro paneles para elegir: *Aparato* (teclas y perillas, en aluminio, grafito, nogal, rosa chicle o ejecutivo estoico), *Clásico* (cada efecto escrito como suena), *Curva* (una gráfica de lo que el efecto le quita al sonido) y *Pedal* (un pedal de guitarra con su pulsador). El botón de la paleta, arriba en el panel, cambia de uno a otro con un clic.
 
 Los ajustes se abren en un cajón al lado del panel (la rueda dentada de arriba), junto a *Novedades* y *Acerca de*. Tras una actualización, una etiqueta «Nuevo» junto al nombre avisa de lo que ha cambiado.
 

@@ -17,7 +17,7 @@ arrancar({
   lista(caja) {
     for (const grupo of L.GRUPOS) {
       const fila = document.createElement('div');
-      fila.className = 'fila-teclas';
+      fila.className = 'bloque';
       const titulo = Object.assign(document.createElement('p'), { className: 'grupo', textContent: t(`g_${grupo}`) });
       const teclas = Object.assign(document.createElement('div'), { className: 'teclas' });
       for (const [clave, c] of Object.entries(L.CALIDADES)) {
@@ -34,6 +34,7 @@ arrancar({
         etiqueta.addEventListener('pointerleave', () => pintarLetrero(elegida()));
         teclas.append(etiqueta);
       }
+      fila.style.setProperty('--n', teclas.childElementCount);
       fila.append(titulo, teclas);
       caja.append(fila);
     }

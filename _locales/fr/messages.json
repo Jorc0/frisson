@@ -684,7 +684,7 @@
     "message": "Redimensionner le panneau (double-clic : taille habituelle)"
   },
   "nv_0_8_0": {
-    "message": "Les réglages s’ouvrent dans une petite fenêtre à côté du panneau : ils ne cachent plus les effets.\nLa palette en haut change de design (et de couleur, pour Appareil) en un instant.\nIci, vous voyez ce qu’apporte chaque version, avec un avis discret quand il y a du nouveau.\nSur YouTube, placez le panneau dans un coin ou où vous voulez, et changez sa taille.\nDes textes plus courts et plus faciles à lire.\nPlus facile à utiliser au clavier et avec un lecteur d’écran, et la touche Q peut être désactivée."
+    "message": "Les réglages s’ouvrent dans une petite fenêtre à côté du panneau : ils ne cachent plus les effets.\nLa palette en haut change de design (et de couleur, pour Appareil) en un instant.\nIci, vous voyez ce qu’apporte chaque version, avec un avis discret quand il y a du nouveau.\nSur YouTube, placez le panneau dans un coin ou où vous voulez, et changez sa taille.\nDes textes plus courts et plus faciles à lire.\nPlus facile à utiliser au clavier et avec un lecteur d’écran, et la touche Q peut être désactivée.\nNouvel effet « À votre façon » : vous façonnez le son avec quatre réglages (basses, brillance, saleté, tremblement).\nLes effets sonnent un peu plus nets juste à la coupure : une petite bosse en trop a disparu.\nDeux nouvelles couleurs pour l’Appareil : Rose bonbon et Cadre stoïque."
   },
   "nv_0_7_0": {
     "message": "Nouveau panneau, comme un petit appareil : une touche illustrée pour chaque effet, des boutons pour le régler et un écran qui sert d’interrupteur.\nTrois couleurs : aluminium, graphite et noyer.\nD’autres designs au choix : Classique, Courbe et Pédale.\nSur YouTube, le panneau sort du bouton rond et y retourne. L’épingle le garde ouvert."
@@ -724,5 +724,56 @@
   },
   "p_tamano_g": {
     "message": "Grand"
+  },
+  "g_tu": {
+    "message": "À vous"
+  },
+  "e_manual": {
+    "message": "À votre façon"
+  },
+  "e_manual_d": {
+    "message": "Donnez-lui votre forme : retirez basses et aigus, salissez-le, faites-le trembler."
+  },
+  "c_manual_graves": {
+    "message": "Basses"
+  },
+  "c_manual_graves_a": {
+    "message": "peu"
+  },
+  "c_manual_graves_b": {
+    "message": "toutes"
+  },
+  "c_manual_brillo": {
+    "message": "Brillance"
+  },
+  "c_manual_brillo_a": {
+    "message": "étouffé"
+  },
+  "c_manual_brillo_b": {
+    "message": "vif"
+  },
+  "c_manual_suciedad": {
+    "message": "Saleté"
+  },
+  "c_manual_suciedad_a": {
+    "message": "propre"
+  },
+  "c_manual_suciedad_b": {
+    "message": "cassé"
+  },
+  "c_manual_temblor": {
+    "message": "Tremblement"
+  },
+  "c_manual_temblor_a": {
+    "message": "stable"
+  },
+  "c_manual_temblor_b": {
+    "message": "mal de mer"
+  },
+  "p_tema_rosa": {
+    "message": "Rose bonbon"
+  },
+  "p_tema_ejecutivo": {
+    "message": "Cadre stoïque"
   }
 }

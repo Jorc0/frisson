@@ -108,6 +108,24 @@ test('cada efecto está en un grupo del menú', () => {
   for (const [clave, c] of Object.entries(L.CALIDADES)) expect(L.GRUPOS, clave).toContain(c.grupo);
 });
 
+test('«A tu manera» con todo abierto sigue estropeando, y su volumen sube poco', () => {
+  const abierto = L.calidad('manual', { graves: 100, brillo: 100, suciedad: 0, temblor: 0 });
+  expect(abierto.mono).toBe(true);
+  expect(abierto.lp).toBeLessThanOrEqual(8000);
+  expect(abierto.hp).toBeGreaterThanOrEqual(60);
+  for (const v of combinaciones('manual')) expect(L.calidad('manual', v).ganancia, JSON.stringify(v)).toBeLessThanOrEqual(6);
+  // Cuanto más se estrecha, más se compensa (sin saturar, que eso ya sube el volumen).
+  const estrecho = L.calidad('manual', { graves: 0, brillo: 0, suciedad: 0 });
+  expect(estrecho.ganancia).toBeGreaterThan(abierto.ganancia);
+});
+
+test('los cortes de graves y agudos no hacen joroba: Q en dB de Butterworth', () => {
+  // En lowpass/highpass Web Audio da, justo en el corte, Q dB: −3 dB entre las dos etapas de los agudos y en los graves.
+  expect(L.Q_CORTE.lp1 + L.Q_CORTE.lp2).toBeCloseTo(-3.01, 1);
+  expect(L.Q_CORTE.hp).toBeCloseTo(-3.01, 1);
+  expect(L.Q_CORTE.ola).toBeCloseTo(-3.01, 1);
+});
+
 // Cada idioma tiene todas las claves del inglés (el de serie), ninguna de más, y con los mismos huecos.
 const fs = require('node:fs');
 const path = require('node:path');

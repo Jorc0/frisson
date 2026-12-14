@@ -684,7 +684,7 @@
     "message": "Cambiar el tamaño del panel (doble clic: el de siempre)"
   },
   "nv_0_8_0": {
-    "message": "Los ajustes se abren en una ventanita al lado del panel: ya no tapan los efectos.\nCon la paleta de arriba cambias de diseño (y de color, en Aparato) en un momento.\nAquí ves lo nuevo de cada versión, con un aviso discreto cuando hay algo.\nEn YouTube puedes llevar el panel a cualquier esquina o donde quieras, y cambiar su tamaño.\nTextos más cortos y fáciles de leer.\nMás fácil de usar con teclado y lector de pantalla, y la tecla Q se puede desactivar."
+    "message": "Los ajustes se abren en una ventanita al lado del panel: ya no tapan los efectos.\nCon la paleta de arriba cambias de diseño (y de color, en Aparato) en un momento.\nAquí ves lo nuevo de cada versión, con un aviso discreto cuando hay algo.\nEn YouTube puedes llevar el panel a cualquier esquina o donde quieras, y cambiar su tamaño.\nTextos más cortos y fáciles de leer.\nMás fácil de usar con teclado y lector de pantalla, y la tecla Q se puede desactivar.\nEfecto nuevo «A tu manera»: tú das la forma al sonido con cuatro mandos (graves, brillo, suciedad, temblor).\nLos efectos suenan un poco más limpios justo donde cortan: sobraba un pequeño realce.\nDos colores nuevos para Aparato: Rosa chicle y Ejecutivo estoico."
   },
   "nv_0_7_0": {
     "message": "Panel nuevo, como un aparato: una tecla con dibujo para cada efecto, ruedas para ajustarlo y una pantalla que hace de botón.\nTres colores para él: aluminio, grafito y nogal.\nOtros diseños a elegir: Clásico, Curva y Pedal.\nEn YouTube el panel sale del botón redondo y vuelve a él. La chincheta lo deja abierto."
@@ -724,5 +724,56 @@
   },
   "p_tamano_g": {
     "message": "Grande"
+  },
+  "g_tu": {
+    "message": "Tú"
+  },
+  "e_manual": {
+    "message": "A tu manera"
+  },
+  "e_manual_d": {
+    "message": "Dale tú la forma: quítale graves y agudos, ensúcialo, hazlo temblar."
+  },
+  "c_manual_graves": {
+    "message": "Graves"
+  },
+  "c_manual_graves_a": {
+    "message": "pocos"
+  },
+  "c_manual_graves_b": {
+    "message": "todos"
+  },
+  "c_manual_brillo": {
+    "message": "Brillo"
+  },
+  "c_manual_brillo_a": {
+    "message": "apagado"
+  },
+  "c_manual_brillo_b": {
+    "message": "vivo"
+  },
+  "c_manual_suciedad": {
+    "message": "Suciedad"
+  },
+  "c_manual_suciedad_a": {
+    "message": "limpio"
+  },
+  "c_manual_suciedad_b": {
+    "message": "roto"
+  },
+  "c_manual_temblor": {
+    "message": "Temblor"
+  },
+  "c_manual_temblor_a": {
+    "message": "firme"
+  },
+  "c_manual_temblor_b": {
+    "message": "mareado"
+  },
+  "p_tema_rosa": {
+    "message": "Rosa chicle"
+  },
+  "p_tema_ejecutivo": {
+    "message": "Ejecutivo estoico"
   }
 }

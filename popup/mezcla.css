@@ -2,7 +2,7 @@
    Copyright (C) 2026 Jorc0 */
 /* Un aparato: cuerpo con teclas y perillas, y una pantalla oscura empotrada donde se ve lo que suena (cada efecto
    escrito como suena) y los vellos, que se ponen de punta al volver a la calidad original.
-   Tres temas (Ajustes): solo cambian los colores de :root; la pantalla es oscura en todos. */
+   Cinco temas (Ajustes): solo cambian los colores de :root; la pantalla es oscura en todos. */
 @font-face { font-family: 'Archivo'; src: url('fuentes/Archivo.woff2') format('woff2'); font-weight: 400 700; }
 @font-face { font-family: 'Instrument Serif'; src: url('fuentes/InstrumentSerif-Regular.ttf'); font-style: normal; }
 @font-face { font-family: 'Instrument Serif'; src: url('fuentes/InstrumentSerif-Italic.ttf'); font-style: italic; }
@@ -85,6 +85,60 @@
   --foco: #ffcf40;
   color-scheme: dark;
 }
+/* Rosa chicle: cuerpo rosa con purpurina, tinta ciruela y un led fucsia. */
+[data-tema='rosa'] {
+  --cuerpo: #f8d3e3;
+  --textura: radial-gradient(circle, rgba(255, 255, 255, 0.6) 0 0.7px, transparent 1.2px) 0 0 / 9px 9px;
+  --linea: #e7a9c5;
+  --tinta: #4a1430;
+  --tinta-2: #853a5f;
+  --tecla: #fde6f0;
+  --tecla-alta: #fbdceb;
+  --tecla-hundida: #f1bfd6;
+  --tecla-sombra: #d68fb2;
+  --tecla-brillo: #fff;
+  --led: #e0146c;
+  --led-off: #c48aa6;
+  --led-tecla: #ebb4cd;
+  --pantalla: #2b0c1c;
+  --pantalla-brillo: rgba(255, 255, 255, 0.6);
+  --perilla: #b03a72;
+  --perilla-fondo: #4a1430;
+  --escala: #853a5f;
+  --sucio-cuerpo: #6f4560;
+  --muesca: #fff6fa;
+  --carril: #d99ab8;
+  --carril-on: #4a1430;
+  --foco: #4a1430;
+  color-scheme: light;
+}
+/* Ejecutivo estoico: negro mate con raya diplomática, marfil y nada de color. */
+[data-tema='ejecutivo'] {
+  --cuerpo: #111112;
+  --textura: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.045) 0 1px, transparent 1px 10px);
+  --linea: #2a2a2c;
+  --tinta: #f4f1ea;
+  --tinta-2: #a29d93;
+  --tecla: #1a1a1c;
+  --tecla-alta: #212124;
+  --tecla-hundida: #08080a;
+  --tecla-sombra: #000;
+  --tecla-brillo: rgba(255, 255, 255, 0.07);
+  --led: #f4f1ea;
+  --led-off: #3c3c3e;
+  --led-tecla: #333336;
+  --pantalla: #050505;
+  --pantalla-brillo: rgba(255, 255, 255, 0.05);
+  --perilla: #3a3a3d;
+  --perilla-fondo: #0d0d0e;
+  --escala: #8a8780;
+  --sucio-cuerpo: #9aa3ad;
+  --muesca: #f4f1ea;
+  --carril: #333336;
+  --carril-on: #f4f1ea;
+  --foco: #f4f1ea;
+  color-scheme: dark;
+}
 :root {
   --oro: #ffcf40;
   --sucio: #8fa3b8;
@@ -155,7 +209,11 @@ body[data-suena='efecto'] .led { background: var(--led); box-shadow: 0 0 6px var
 
 /* ── Las teclas ── */
 .grupo { margin: 7px 0 4px; font-size: 11px; font-weight: 500; color: var(--tinta-2); }
-.teclas { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.teclas { display: grid; grid-template-columns: repeat(var(--n, 6), 1fr); gap: 6px; }
+/* Los grupos cortos comparten fila (De otra época y Tú), con las teclas en las mismas columnas que las de arriba. */
+#efectos { display: flex; flex-wrap: wrap; column-gap: 6px; }
+.bloque { flex: none; width: calc((100% - 30px) / 6 * var(--n) + 6px * (var(--n) - 1)); }
+.bloque .grupo { white-space: nowrap; }
 .tecla {
   position: relative; display: grid; place-items: center; height: 36px; cursor: pointer; border-radius: 8px; color: var(--tinta-2);
   background: linear-gradient(var(--tecla-alta), var(--tecla));
@@ -185,6 +243,8 @@ body[data-suena='efecto'] .led { background: var(--led); box-shadow: 0 0 6px var
 .control.con-perilla output { order: 2; margin-top: 3px; font-size: 11px; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
 .control.con-perilla input { position: absolute; top: 0; width: 1px; height: 1px; opacity: 0; }
 .volumen.con-perilla { margin-left: auto; padding-left: 6px; border-left: 1px solid var(--linea); }
+/* Con cuatro mandos (A tu manera) y el volumen, cinco en la fila. */
+.perillas:has(#controles > :nth-child(4)) .control.con-perilla { width: 20%; }
 .perilla {
   order: 1; position: relative; width: 40px; height: 40px; border-radius: 50%; cursor: ns-resize; touch-action: none;
   background: radial-gradient(circle at 50% 38%, var(--perilla), var(--perilla-fondo) 70%);
@@ -218,6 +278,11 @@ legend { padding: 0; margin-bottom: 6px; font-weight: 500; }
 .temas input[value='aluminio'] + span::before { background: linear-gradient(135deg, #d6d5cf 55%, #171513 55%); }
 .temas input[value='grafito'] + span::before { background: linear-gradient(135deg, #2c2f34 55%, #0f1012 55%); }
 .temas input[value='nogal'] + span::before { background: linear-gradient(135deg, #3a2c21 55%, #0f0b09 55%); }
+.temas input[value='rosa'] + span::before { background: linear-gradient(135deg, #f8d3e3 55%, #e0146c 55%); }
+.temas input[value='ejecutivo'] + span::before { background: linear-gradient(135deg, #111112 55%, #f4f1ea 55%); }
+/* Cinco no caben en una fila: tres y dos. */
+.opciones.temas { flex-wrap: wrap; row-gap: 8px; }
+.temas label { flex: 1 1 28%; }
 .control.fila { margin-top: 10px; }
 .control.fila .cab { display: flex; justify-content: space-between; }
 .control.fila output { font-variant-numeric: tabular-nums; }

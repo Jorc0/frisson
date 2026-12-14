@@ -684,7 +684,7 @@
     "message": "调整面板大小（双击：恢复默认）"
   },
   "nv_0_8_0": {
-    "message": "设置在面板旁边的小窗口里打开，不再挡住效果。\n用顶部的调色板可以马上切换设计（在“设备”里还能换颜色）。\n这里可以看到每个版本的新内容，有新东西时会低调地提醒你。\n在 YouTube 上，可以把面板放到任意角落或任何位置，还能调整大小。\n文字更短，更好读。\n用键盘和读屏软件更方便了，Q 键也可以关闭。"
+    "message": "设置在面板旁边的小窗口里打开，不再挡住效果。\n用顶部的调色板可以马上切换设计（在“设备”里还能换颜色）。\n这里可以看到每个版本的新内容，有新东西时会低调地提醒你。\n在 YouTube 上，可以把面板放到任意角落或任何位置，还能调整大小。\n文字更短，更好读。\n用键盘和读屏软件更方便了，Q 键也可以关闭。\n新效果「随你心意」：用四个旋钮（低音、明亮、脏、晃动）自己捏出声音的样子。\n各个效果在截止处听起来更干净一点：多出来的一个小鼓包没了。\n「设备」新增两种颜色：泡泡糖粉和冷静总裁。"
   },
   "nv_0_7_0": {
     "message": "新面板像一台小设备：每个效果一个带图案的按键，用旋钮调节，屏幕就是开关。\n三种颜色：铝、石墨和胡桃木。\n还有其他设计可选：经典、曲线和踏板。\n在 YouTube 上，面板从圆形按钮里展开，关闭时缩回去。图钉可以让它保持打开。"
@@ -724,5 +724,56 @@
   },
   "p_tamano_g": {
     "message": "大"
+  },
+  "g_tu": {
+    "message": "你的"
+  },
+  "e_manual": {
+    "message": "随你心意"
+  },
+  "e_manual_d": {
+    "message": "自己捏出声音的样子：削掉低音和高音，弄脏它，让它晃动。"
+  },
+  "c_manual_graves": {
+    "message": "低音"
+  },
+  "c_manual_graves_a": {
+    "message": "少"
+  },
+  "c_manual_graves_b": {
+    "message": "全部"
+  },
+  "c_manual_brillo": {
+    "message": "明亮"
+  },
+  "c_manual_brillo_a": {
+    "message": "闷"
+  },
+  "c_manual_brillo_b": {
+    "message": "亮"
+  },
+  "c_manual_suciedad": {
+    "message": "脏"
+  },
+  "c_manual_suciedad_a": {
+    "message": "干净"
+  },
+  "c_manual_suciedad_b": {
+    "message": "破碎"
+  },
+  "c_manual_temblor": {
+    "message": "晃动"
+  },
+  "c_manual_temblor_a": {
+    "message": "平稳"
+  },
+  "c_manual_temblor_b": {
+    "message": "晕船"
+  },
+  "p_tema_rosa": {
+    "message": "泡泡糖粉"
+  },
+  "p_tema_ejecutivo": {
+    "message": "冷静总裁"
   }
 }

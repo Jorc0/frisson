@@ -143,7 +143,7 @@ btnOriginal.addEventListener('click', () => { if (document.body.dataset.suena ==
 
 arrancar({
   perillas: true,
-  // Los efectos: una fila de teclas por grupo, cada una con su dibujo.
+  // Los efectos: una fila de teclas por grupo, cada una con su dibujo. Los grupos cortos comparten fila (mezcla.css).
   lista(caja) {
     for (const grupo of L.GRUPOS) {
       const titulo = document.createElement('p');
@@ -165,7 +165,11 @@ arrancar({
         etiqueta.addEventListener('pointerleave', () => letrero(elegida()));
         teclas.append(etiqueta);
       }
-      caja.append(titulo, teclas);
+      const bloque = document.createElement('div');
+      bloque.className = 'bloque';
+      bloque.style.setProperty('--n', teclas.childElementCount);
+      bloque.append(titulo, teclas);
+      caja.append(bloque);
     }
   },
   detalle: letrero,

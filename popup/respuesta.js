@@ -11,7 +11,8 @@ const filtros = (() => {
     n.Q.value = q;
     return n;
   };
-  return { hp: f('highpass', Math.SQRT1_2), lp1: f('lowpass', 0.541), lp2: f('lowpass', 1.307), ola: f('lowpass', Math.SQRT1_2), cuerpo: f('peaking', 1) };
+  const q = L.Q_CORTE;
+  return { hp: f('highpass', q.hp), lp1: f('lowpass', q.lp1), lp2: f('lowpass', q.lp2), ola: f('lowpass', q.ola), cuerpo: f('peaking', 1) };
 })();
 // dB en cada frecuencia de FREC, y la calidad con sus valores (c).
 function respuesta(clave, guardados) {

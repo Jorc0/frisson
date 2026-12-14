@@ -43,7 +43,11 @@ form { flex: 1; padding: 0 16px; }
 
 /* ── Las teclas: una fila por grupo ── */
 .grupo { margin: 10px 0 6px; font-size: 11px; font-weight: 500; font-stretch: 112%; color: var(--tinta-2); }
-.teclas { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.teclas { display: grid; grid-template-columns: repeat(var(--n, 6), 1fr); gap: 6px; }
+/* Los grupos cortos comparten fila (De otra época y Tú), con las teclas en las mismas columnas que las de arriba. */
+#efectos { display: flex; flex-wrap: wrap; column-gap: 6px; }
+.bloque { flex: none; width: calc((100% - 30px) / 6 * var(--n) + 6px * (var(--n) - 1)); }
+.bloque .grupo { white-space: nowrap; }
 .tecla {
   position: relative; display: grid; place-items: center; aspect-ratio: 1; cursor: pointer;
   border-radius: 8px; color: var(--tinta-2);
@@ -76,6 +80,13 @@ form { flex: 1; padding: 0 16px; }
 .control.con-perilla input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .control.con-perilla .extremos { display: none; }
 .volumen.con-perilla { margin-left: auto; padding-left: 6px; border-left: 1px solid var(--linea); }
+/* Con cuatro mandos (A tu manera) y el volumen, cinco en la fila, algo más pequeños. */
+.perillas:has(#controles > :nth-child(4)) .control.con-perilla { width: 20%; }
+.perillas:has(#controles > :nth-child(4)) .perilla { width: 44px; height: 44px; }
+.perillas:has(#controles > :nth-child(4)) .perilla::before {
+  -webkit-mask: radial-gradient(circle, transparent 26px, #000 26.5px 27.5px, transparent 28px);
+  mask: radial-gradient(circle, transparent 26px, #000 26.5px 27.5px, transparent 28px);
+}
 .perilla {
   order: 1; position: relative; width: 52px; height: 52px; border-radius: 50%; cursor: ns-resize; touch-action: none;
   background: radial-gradient(circle at 50% 38%, #3a3a37, #161615 70%);

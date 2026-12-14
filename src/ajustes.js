@@ -6,7 +6,7 @@ var YFR_AJUSTES_BASE = {
   calidad: 'comprimido', // clave de CALIDADES en src/logica.js (el efecto)
   controles: {}, // { calidad: { control: valor } }: lo que se ha movido de cada efecto (lo demás, de serie)
   diseno: 'mezcla', // cómo es el panel: 'mezcla' (el aparato) | 'original' | 'curva' | 'pedal' (popup/arranque.js)
-  tema: 'aluminio', // colores del aparato: 'aluminio' | 'grafito' | 'nogal'
+  tema: 'aluminio', // colores del aparato: 'aluminio' | 'grafito' | 'nogal' | 'rosa' | 'ejecutivo'
   volumenBaja: 0, // dB de más o de menos para el efecto
   transicion: 'apertura', // 'corte' | 'fundido' | 'apertura'
   duracion: 1.5, // s que tarda el paso (no cuenta en 'corte')

@@ -2,6 +2,9 @@
 
 ## 0.8.0
 
+- New effect «Your own», in its own group: four controls (bass, brightness, grit, wobble) to shape the sound yourself. Even fully open it still sounds like a device, so Q always makes a difference, and its volume adjusts itself.
+- Two new colours for *Device*: Bubblegum and Stoic executive.
+- The bass and treble cuts no longer add a small bump just before the cut (about 2–3 dB), so every effect sounds a little cleaner there. The line in the panel shows it too.
 - Settings open in a drawer beside the panel instead of replacing it, so the effects stay in view. The gear at the top opens it in every design.
 - Palette button at the top: switch design (and, in Device, its colour) without going into settings.
 - What's new and About, in the same drawer. After an update, a discreet «New» pill appears next to the name until you look.

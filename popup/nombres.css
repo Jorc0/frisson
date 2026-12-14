@@ -29,6 +29,7 @@
 .fx-vinilo { filter: url(#f-grano) blur(0.3px); color: #b9a483; }
 .fx-casete { filter: blur(0.5px); animation: cinta 2.6s ease-in-out 2; }
 .fx-8bits { font: bold 0.78em/1.65 ui-monospace, Consolas, monospace; letter-spacing: 0.02em; filter: url(#f-bloques2); }
+.fx-manual { filter: url(#f-grano) blur(0.5px); transform: scaleX(0.86); }
 @keyframes bombo { 0% { translate: 0 1.5px; } 30%, 100% { translate: 0 0; } }
 @keyframes cinta {
   0%, 100% { translate: 0 0; skew: 0deg; }

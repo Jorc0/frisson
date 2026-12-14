@@ -185,10 +185,10 @@
     };
     const g = {
       temblor: ctx.createDelay(0.05),
-      hp: filtro('highpass', Math.SQRT1_2),
-      lp1: filtro('lowpass', 0.541), // Butterworth de 4.º orden en dos etapas
-      lp2: filtro('lowpass', 1.307),
-      ola: filtro('lowpass', Math.SQRT1_2), // el del oleaje (agua); abierto en los demás
+      hp: filtro('highpass', L.Q_CORTE.hp),
+      lp1: filtro('lowpass', L.Q_CORTE.lp1), // Butterworth de 4.º orden en dos etapas
+      lp2: filtro('lowpass', L.Q_CORTE.lp2),
+      ola: filtro('lowpass', L.Q_CORTE.ola), // el del oleaje (agua); abierto en los demás
       cuerpo: filtro('peaking', 1),
       mono: ctx.createGain(),
       forma: ctx.createWaveShaper(),
