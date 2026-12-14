@@ -455,11 +455,38 @@
   "p_cerrar": {
     "message": "Fechar"
   },
-  "p_ahora": {
-    "message": "Tocando agora"
-  },
   "p_original": {
     "message": "Original"
+  },
+  "p_con": {
+    "message": "Com efeito"
+  },
+  "p_efectos": {
+    "message": "Efeitos"
+  },
+  "p_ajustes": {
+    "message": "Ajustes"
+  },
+  "p_graves": {
+    "message": "Graves"
+  },
+  "p_medios": {
+    "message": "Médios"
+  },
+  "p_agudos": {
+    "message": "Agudos"
+  },
+  "p_tema": {
+    "message": "Tema"
+  },
+  "p_tema_aluminio": {
+    "message": "Alumínio"
+  },
+  "p_tema_grafito": {
+    "message": "Grafite"
+  },
+  "p_tema_nogal": {
+    "message": "Nogueira"
   },
   "p_sinYoutube": {
     "message": "Abra um vídeo do YouTube"
@@ -482,9 +509,6 @@
   "p_efecto": {
     "message": "Efeito"
   },
-  "p_pista": {
-    "message": "Aperte Q no vídeo e vá ajustando enquanto toca."
-  },
   "p_serie": {
     "message": "Restaurar padrão"
   },
@@ -493,9 +517,6 @@
   },
   "p_igual": {
     "message": "igual"
-  },
-  "p_mas": {
-    "message": "Mais ajustes"
   },
   "p_transicion": {
     "message": "Passagem de um para o outro"

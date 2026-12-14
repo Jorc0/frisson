@@ -455,11 +455,38 @@
   "p_cerrar": {
     "message": "关闭"
   },
-  "p_ahora": {
-    "message": "正在播放"
-  },
   "p_original": {
     "message": "原声"
+  },
+  "p_con": {
+    "message": "加效果"
+  },
+  "p_efectos": {
+    "message": "效果"
+  },
+  "p_ajustes": {
+    "message": "设置"
+  },
+  "p_graves": {
+    "message": "低音"
+  },
+  "p_medios": {
+    "message": "中音"
+  },
+  "p_agudos": {
+    "message": "高音"
+  },
+  "p_tema": {
+    "message": "主题"
+  },
+  "p_tema_aluminio": {
+    "message": "铝"
+  },
+  "p_tema_grafito": {
+    "message": "石墨"
+  },
+  "p_tema_nogal": {
+    "message": "胡桃木"
   },
   "p_sinYoutube": {
     "message": "打开一个 YouTube 视频"
@@ -482,9 +509,6 @@
   "p_efecto": {
     "message": "效果"
   },
-  "p_pista": {
-    "message": "在视频上按 Q，边听边调。"
-  },
   "p_serie": {
     "message": "恢复默认"
   },
@@ -493,9 +517,6 @@
   },
   "p_igual": {
     "message": "相同"
-  },
-  "p_mas": {
-    "message": "更多设置"
   },
   "p_transicion": {
     "message": "切换方式"

@@ -455,11 +455,38 @@
   "p_cerrar": {
     "message": "閉じる"
   },
-  "p_ahora": {
-    "message": "再生中"
-  },
   "p_original": {
     "message": "原音"
+  },
+  "p_con": {
+    "message": "エフェクトあり"
+  },
+  "p_efectos": {
+    "message": "エフェクト"
+  },
+  "p_ajustes": {
+    "message": "設定"
+  },
+  "p_graves": {
+    "message": "低音"
+  },
+  "p_medios": {
+    "message": "中音"
+  },
+  "p_agudos": {
+    "message": "高音"
+  },
+  "p_tema": {
+    "message": "テーマ"
+  },
+  "p_tema_aluminio": {
+    "message": "アルミ"
+  },
+  "p_tema_grafito": {
+    "message": "グラファイト"
+  },
+  "p_tema_nogal": {
+    "message": "ウォルナット"
   },
   "p_sinYoutube": {
     "message": "YouTubeの動画を開いてください"
@@ -482,9 +509,6 @@
   "p_efecto": {
     "message": "エフェクト"
   },
-  "p_pista": {
-    "message": "動画の上でQを押して、聴きながら調整してみて。"
-  },
   "p_serie": {
     "message": "初期値に戻す"
   },
@@ -493,9 +517,6 @@
   },
   "p_igual": {
     "message": "同じ"
-  },
-  "p_mas": {
-    "message": "詳細設定"
   },
   "p_transicion": {
     "message": "切り替わり方"

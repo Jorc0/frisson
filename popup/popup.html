@@ -1,9 +1,10 @@
 <!doctype html>
 <!-- SPDX-License-Identifier: GPL-3.0-only
      Copyright (C) 2026 Jorc0 -->
-<html lang="en">
+<html lang="en" data-tema="aluminio">
 <head>
   <meta charset="utf-8">
+  <script src="tema.js"></script>
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
@@ -36,7 +37,11 @@
 
   <header>
     <span class="marca" data-i18n="n_nombre">Frisson</span>
-    <button id="cerrar" type="button" hidden data-i18n-label="p_cerrar">✕</button>
+    <div class="pestanas" role="tablist">
+      <button type="button" role="tab" id="p-efectos" aria-selected="true" aria-controls="t-efectos" data-i18n="p_efectos"></button>
+      <button type="button" role="tab" id="p-ajustes" aria-selected="false" aria-controls="t-ajustes" tabindex="-1" data-i18n="p_ajustes"></button>
+    </div>
+    <button id="cerrar" type="button" class="icono" hidden data-i18n-label="p_cerrar"></button>
   </header>
 
   <section id="permiso" hidden>
@@ -44,71 +49,83 @@
     <button id="permitir" type="button" data-i18n="p_permitir"></button>
   </section>
 
-  <section id="ahora" class="sin-video">
+  <!-- La pantalla: lo que suena, los vellos (tumbados con el efecto, de punta con la original) y encima la línea
+       de lo que deja pasar el efecto (graves a la izquierda, agudos a la derecha). Toda ella es el botón de cambiar. -->
+  <button id="cambiar" type="button" class="pantalla" disabled data-i18n-label="p_cambiar">
+    <span id="estado" aria-live="polite"><span class="nombre"><span class="sucio"></span><span class="limpio"></span></span></span>
+    <kbd aria-hidden="true">Q</kbd>
     <canvas id="vello" aria-hidden="true"></canvas>
-    <p class="rotulo" data-i18n="p_ahora"></p>
-    <p id="estado" aria-live="polite"><span class="nombre"><span class="sucio"></span><span class="limpio"></span></span></p>
-    <button id="cambiar" type="button" disabled><span data-i18n="p_cambiar"></span><kbd>Q</kbd></button>
-  </section>
+    <span class="bandas" aria-hidden="true"><span data-i18n="p_graves"></span><span data-i18n="p_medios"></span><span data-i18n="p_agudos"></span></span>
+  </button>
+
+  <div class="interruptor">
+    <button type="button" id="s-efecto" aria-pressed="false" disabled><span class="led" aria-hidden="true"></span><span data-i18n="p_con"></span></button>
+    <button type="button" id="s-original" aria-pressed="false" disabled data-i18n="p_original"></button>
+  </div>
 
   <form id="ajustes">
-    <label class="casilla interruptor"><input type="checkbox" name="activado"><span data-i18n="p_activada"></span></label>
+    <section id="t-efectos" role="tabpanel" aria-labelledby="p-efectos">
+      <div id="efectos" role="radiogroup" data-i18n-label="p_efecto"></div>
+      <!-- El efecto elegido (o por el que pasa el ratón), con su sonido, y sus perillas. -->
+      <div id="detalle" hidden>
+        <p id="elegido"></p>
+        <p id="desc"></p>
+        <div class="perillas">
+          <div id="controles"></div>
+          <div class="control volumen">
+            <div class="cab"><span data-i18n="p_volumen"></span><output id="volumen-txt"></output></div>
+            <input type="range" name="volumenBaja" min="-12" max="6" step="1" data-i18n-label="p_volumen">
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <div id="efectos" role="radiogroup" data-i18n-label="p_efecto"></div>
-    <!-- El detalle del efecto elegido: se mete debajo de su nombre. -->
-    <div id="detalle" hidden>
-      <p id="desc"></p>
-      <div id="controles"></div>
-      <p class="nota" data-i18n="p_pista"></p>
-    </div>
-
-    <div class="control">
-      <div class="cab"><span data-i18n="p_volumen"></span><output id="volumen-txt"></output></div>
-      <input type="range" name="volumenBaja" min="-12" max="6" step="1" data-i18n-label="p_volumen">
-    </div>
-
-    <details id="mas">
-      <summary data-i18n="p_mas"></summary>
-
-      <fieldset class="segmentos">
+    <section id="t-ajustes" role="tabpanel" aria-labelledby="p-ajustes" hidden>
+      <label class="casilla"><input type="checkbox" name="activado"><span data-i18n="p_activada"></span></label>
+      <fieldset>
+        <legend data-i18n="p_tema"></legend>
+        <div class="opciones temas">
+          <label><input type="radio" name="tema" value="aluminio"><span data-i18n="p_tema_aluminio"></span></label>
+          <label><input type="radio" name="tema" value="grafito"><span data-i18n="p_tema_grafito"></span></label>
+          <label><input type="radio" name="tema" value="nogal"><span data-i18n="p_tema_nogal"></span></label>
+        </div>
+      </fieldset>
+      <fieldset>
         <legend data-i18n="p_transicion"></legend>
         <div class="opciones">
           <label><input type="radio" name="transicion" value="apertura"><span data-i18n="p_t_apertura"></span></label>
           <label><input type="radio" name="transicion" value="fundido"><span data-i18n="p_t_fundido"></span></label>
           <label><input type="radio" name="transicion" value="corte"><span data-i18n="p_t_corte"></span></label>
         </div>
-        <div class="control">
+        <div class="control fila">
           <div class="cab"><span data-i18n="p_duracion"></span><output id="duracion-txt"></output></div>
           <input type="range" name="duracion" min="0.2" max="4" step="0.1" data-i18n-label="p_duracion">
         </div>
       </fieldset>
-
-      <fieldset class="visuales">
+      <fieldset>
         <legend data-i18n="p_visual"></legend>
         <div class="opciones">
-          <label><input type="radio" name="visual" value="no">
-            <svg viewBox="0 0 40 24" aria-hidden="true"><path d="M6 18h28"/></svg><span data-i18n="p_v_no"></span></label>
-          <label><input type="radio" name="visual" value="barras">
-            <svg viewBox="0 0 40 24" aria-hidden="true"><path d="M7 20v-6M12 20V9M17 20V5M22 20v-9M27 20v-4M32 20v-7"/></svg><span data-i18n="p_v_barras"></span></label>
-          <label><input type="radio" name="visual" value="montana">
-            <svg viewBox="0 0 40 24" aria-hidden="true"><path d="M4 20c4 0 5-9 9-9s4 5 7 5 4-12 8-12 4 16 8 16"/></svg><span data-i18n="p_v_montana"></span></label>
-          <label><input type="radio" name="visual" value="circulo">
-            <svg viewBox="0 0 40 24" aria-hidden="true"><circle cx="20" cy="12" r="6"/><path d="M20 3v3M20 18v3M11 12h3M26 12h3M13.6 5.6l2 2M24.4 16.4l2 2M13.6 18.4l2-2M24.4 7.6l2-2"/></svg><span data-i18n="p_v_circulo"></span></label>
+          <label><input type="radio" name="visual" value="no"><span data-i18n="p_v_no"></span></label>
+          <label><input type="radio" name="visual" value="barras"><span data-i18n="p_v_barras"></span></label>
+          <label><input type="radio" name="visual" value="montana"><span data-i18n="p_v_montana"></span></label>
+          <label><input type="radio" name="visual" value="circulo"><span data-i18n="p_v_circulo"></span></label>
         </div>
         <label class="casilla"><input type="checkbox" name="visualSiempre"><span data-i18n="p_visual_siempre"></span></label>
         <label class="casilla"><input type="checkbox" name="visualSoloMusica"><span data-i18n="p_visual_musica"></span></label>
         <p class="nota" data-i18n="p_visual_nota"></p>
       </fieldset>
-
-      <label class="casilla"><input type="checkbox" name="empezarEnBaja"><span data-i18n="p_empezar"></span></label>
-      <label class="casilla"><input type="checkbox" name="seguirEnAutoplay"><span data-i18n="p_seguir"></span></label>
-      <label class="casilla"><input type="checkbox" name="avisos"><span data-i18n="p_avisos"></span></label>
-      <label class="casilla"><input type="checkbox" name="boton"><span data-i18n="p_boton"></span></label>
-    </details>
+      <fieldset>
+        <label class="casilla"><input type="checkbox" name="empezarEnBaja"><span data-i18n="p_empezar"></span></label>
+        <label class="casilla"><input type="checkbox" name="seguirEnAutoplay"><span data-i18n="p_seguir"></span></label>
+        <label class="casilla"><input type="checkbox" name="avisos"><span data-i18n="p_avisos"></span></label>
+        <label class="casilla"><input type="checkbox" name="boton"><span data-i18n="p_boton"></span></label>
+      </fieldset>
+    </section>
   </form>
 
   <script src="../src/logica.js"></script>
   <script src="../src/ajustes.js"></script>
+  <script src="iconos.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

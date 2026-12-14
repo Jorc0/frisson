@@ -455,11 +455,38 @@
   "p_cerrar": {
     "message": "बंद करें"
   },
-  "p_ahora": {
-    "message": "अभी बज रहा है"
-  },
   "p_original": {
     "message": "ओरिजिनल"
+  },
+  "p_con": {
+    "message": "इफ़ेक्ट के साथ"
+  },
+  "p_efectos": {
+    "message": "इफ़ेक्ट"
+  },
+  "p_ajustes": {
+    "message": "सेटिंग्स"
+  },
+  "p_graves": {
+    "message": "बेस"
+  },
+  "p_medios": {
+    "message": "मिड"
+  },
+  "p_agudos": {
+    "message": "ट्रेबल"
+  },
+  "p_tema": {
+    "message": "थीम"
+  },
+  "p_tema_aluminio": {
+    "message": "एल्युमिनियम"
+  },
+  "p_tema_grafito": {
+    "message": "ग्रेफ़ाइट"
+  },
+  "p_tema_nogal": {
+    "message": "अखरोट"
   },
   "p_sinYoutube": {
     "message": "YouTube का कोई वीडियो खोलें"
@@ -482,9 +509,6 @@
   "p_efecto": {
     "message": "इफ़ेक्ट"
   },
-  "p_pista": {
-    "message": "वीडियो पर Q दबाएँ और चलते-चलते इसे सेट करें।"
-  },
   "p_serie": {
     "message": "रीसेट"
   },
@@ -493,9 +517,6 @@
   },
   "p_igual": {
     "message": "बराबर"
-  },
-  "p_mas": {
-    "message": "और सेटिंग्स"
   },
   "p_transicion": {
     "message": "एक से दूसरे पर जाना"

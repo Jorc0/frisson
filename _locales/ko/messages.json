@@ -455,11 +455,38 @@
   "p_cerrar": {
     "message": "닫기"
   },
-  "p_ahora": {
-    "message": "지금 재생 중"
-  },
   "p_original": {
     "message": "원음"
+  },
+  "p_con": {
+    "message": "효과 적용"
+  },
+  "p_efectos": {
+    "message": "효과"
+  },
+  "p_ajustes": {
+    "message": "설정"
+  },
+  "p_graves": {
+    "message": "저음"
+  },
+  "p_medios": {
+    "message": "중음"
+  },
+  "p_agudos": {
+    "message": "고음"
+  },
+  "p_tema": {
+    "message": "테마"
+  },
+  "p_tema_aluminio": {
+    "message": "알루미늄"
+  },
+  "p_tema_grafito": {
+    "message": "그래파이트"
+  },
+  "p_tema_nogal": {
+    "message": "월넛"
   },
   "p_sinYoutube": {
     "message": "YouTube 영상을 열어 주세요"
@@ -482,9 +509,6 @@
   "p_efecto": {
     "message": "효과"
   },
-  "p_pista": {
-    "message": "영상에서 Q를 누르고, 들으면서 조절해 보세요."
-  },
   "p_serie": {
     "message": "기본값으로"
   },
@@ -493,9 +517,6 @@
   },
   "p_igual": {
     "message": "같음"
-  },
-  "p_mas": {
-    "message": "설정 더 보기"
   },
   "p_transicion": {
     "message": "전환 방식"

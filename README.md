@@ -56,6 +56,7 @@ Every effect has its own sliders, named after what you would change in real life
 - **Start every video with the effect**, so the next song is already "before".
 - **Keep the effect when YouTube autoplays the next video** (off by default). Only applies when a video ends on its own; picking another video by hand always starts in full quality.
 - Effect volume, short notices over the video, and the round on-page button can be adjusted or turned off.
+- **Theme:** the panel comes in aluminum, graphite or walnut.
 
 Available in English, Español, Português (Brasil), Français, Deutsch, Italiano, Русский, हिन्दी, 日本語, 한국어 and 简体中文. The panel follows the browser language.
 
@@ -137,6 +138,6 @@ A test checks every language has the same keys and placeholders as English. `nod
 
 Frisson is free software under the [GNU General Public License v3.0](LICENSE). Contributions are welcome under the terms in [CONTRIBUTING.md](CONTRIBUTING.md). The name and icon are covered in [TRADEMARKS.md](TRADEMARKS.md): forks are welcome, under a different name.
 
-The panel uses [Instrument Serif](https://github.com/Instrument/instrument-serif) under the SIL Open Font License (`popup/fuentes/OFL.txt`).
+The panel uses [Archivo](https://github.com/Omnibus-Type/Archivo) and [Instrument Serif](https://github.com/Instrument/instrument-serif) under the SIL Open Font License (`popup/fuentes/OFL.txt`), and icons from [Lucide](https://lucide.dev) under the ISC License (`popup/iconos.js`).
 
 Frisson is an independent project. It is not affiliated with, endorsed or sponsored by YouTube, Google or Mozilla. YouTube is a trademark of Google LLC.

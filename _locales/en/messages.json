@@ -581,13 +581,39 @@
   "p_cerrar": {
     "message": "Close"
   },
-  "p_ahora": {
-    "message": "Now playing",
-    "description": "Small label above the name of what is sounding now."
-  },
   "p_original": {
     "message": "Original",
     "description": "The video's own, untouched sound. One word if possible."
+  },
+  "p_con": {
+    "message": "With effect"
+  },
+  "p_efectos": {
+    "message": "Effects"
+  },
+  "p_ajustes": {
+    "message": "Settings"
+  },
+  "p_graves": {
+    "message": "Bass"
+  },
+  "p_medios": {
+    "message": "Mids"
+  },
+  "p_agudos": {
+    "message": "Treble"
+  },
+  "p_tema": {
+    "message": "Theme"
+  },
+  "p_tema_aluminio": {
+    "message": "Aluminum"
+  },
+  "p_tema_grafito": {
+    "message": "Graphite"
+  },
+  "p_tema_nogal": {
+    "message": "Walnut"
   },
   "p_sinYoutube": {
     "message": "Open a YouTube video"
@@ -611,9 +637,6 @@
   "p_efecto": {
     "message": "Effect"
   },
-  "p_pista": {
-    "message": "Press Q on the video and tweak it while it plays."
-  },
   "p_serie": {
     "message": "Reset"
   },
@@ -623,9 +646,6 @@
   "p_igual": {
     "message": "same",
     "description": "Effect volume equals the original."
-  },
-  "p_mas": {
-    "message": "More settings"
   },
   "p_transicion": {
     "message": "Switching from one to the other"

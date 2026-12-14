@@ -56,6 +56,7 @@ Cada efecto tiene sus deslizadores, con el nombre de lo que cambiarías en la vi
 - **Empezar cada vídeo con el efecto**, para que la siguiente canción ya sea «antes».
 - **Seguir con el efecto cuando YouTube pasa solo al siguiente vídeo** (desactivado de serie). Solo cuenta cuando el vídeo se acaba solo; si eliges otro a mano, empieza en calidad original.
 - El volumen del efecto, los avisos sobre el vídeo y el botón redondo de la página se pueden ajustar o quitar.
+- **Tema:** el panel viene en aluminio, grafito o nogal.
 
 En English, Español, Português (Brasil), Français, Deutsch, Italiano, Русский, हिन्दी, 日本語, 한국어 y 简体中文. El panel sale en el idioma del navegador.
 
@@ -137,6 +138,6 @@ Una prueba comprueba que todos los idiomas tengan las mismas claves y huecos que
 
 Frisson es software libre con licencia [GNU General Public License v3.0](LICENSE). Las contribuciones son bienvenidas con las condiciones de [CONTRIBUTING.md](CONTRIBUTING.md). El nombre y el icono se tratan en [TRADEMARKS.md](TRADEMARKS.md): se puede hacer un fork, con otro nombre.
 
-El panel usa [Instrument Serif](https://github.com/Instrument/instrument-serif), con licencia SIL Open Font License (`popup/fuentes/OFL.txt`).
+El panel usa [Archivo](https://github.com/Omnibus-Type/Archivo) e [Instrument Serif](https://github.com/Instrument/instrument-serif), con licencia SIL Open Font License (`popup/fuentes/OFL.txt`), y dibujos de [Lucide](https://lucide.dev), con licencia ISC (`popup/iconos.js`).
 
 Frisson es un proyecto independiente, sin relación con YouTube, Google ni Mozilla, que no lo patrocinan ni lo respaldan. YouTube es una marca de Google LLC.

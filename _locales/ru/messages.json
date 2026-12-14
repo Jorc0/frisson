@@ -455,11 +455,38 @@
   "p_cerrar": {
     "message": "Закрыть"
   },
-  "p_ahora": {
-    "message": "Сейчас звучит"
-  },
   "p_original": {
     "message": "Оригинал"
+  },
+  "p_con": {
+    "message": "С эффектом"
+  },
+  "p_efectos": {
+    "message": "Эффекты"
+  },
+  "p_ajustes": {
+    "message": "Настройки"
+  },
+  "p_graves": {
+    "message": "Низы"
+  },
+  "p_medios": {
+    "message": "Середина"
+  },
+  "p_agudos": {
+    "message": "Верха"
+  },
+  "p_tema": {
+    "message": "Тема"
+  },
+  "p_tema_aluminio": {
+    "message": "Алюминий"
+  },
+  "p_tema_grafito": {
+    "message": "Графит"
+  },
+  "p_tema_nogal": {
+    "message": "Орех"
   },
   "p_sinYoutube": {
     "message": "Открой видео на YouTube"
@@ -482,9 +509,6 @@
   "p_efecto": {
     "message": "Эффект"
   },
-  "p_pista": {
-    "message": "Нажми Q на видео и подстраивай прямо на ходу."
-  },
   "p_serie": {
     "message": "Сбросить"
   },
@@ -493,9 +517,6 @@
   },
   "p_igual": {
     "message": "как оригинал"
-  },
-  "p_mas": {
-    "message": "Ещё настройки"
   },
   "p_transicion": {
     "message": "Переход от одного к другому"

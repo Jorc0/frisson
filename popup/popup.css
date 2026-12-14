@@ -1,67 +1,237 @@
 /* SPDX-License-Identifier: GPL-3.0-only
    Copyright (C) 2026 Jorc0 */
-/* Piel: cada efecto se ve como suena (borroso tras la pared, a cuadros en 8 bits, con eco en la cueva…),
-   y al pasar a la calidad original los vellos se ponen de punta. */
+/* Un aparato: cuerpo con teclas y perillas, y una pantalla oscura empotrada donde se ve lo que suena (cada efecto
+   escrito como suena) y los vellos, que se ponen de punta al volver a la calidad original.
+   Tres temas (Ajustes): solo cambian los colores de :root; la pantalla es oscura en todos. */
+@font-face { font-family: 'Archivo'; src: url('fuentes/Archivo.woff2') format('woff2'); font-weight: 400 700; }
 @font-face { font-family: 'Instrument Serif'; src: url('fuentes/InstrumentSerif-Regular.ttf'); font-style: normal; }
 @font-face { font-family: 'Instrument Serif'; src: url('fuentes/InstrumentSerif-Italic.ttf'); font-style: italic; }
 
-:root {
-  --fondo: #0e0d0c;
-  --papel: #ece5d8;
-  --tenue: #8b857a;
-  --linea: #2b2824;
-  --sucio: #8fa3b8;
-  --oro: #ffcf40;
-  --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+:root, [data-tema='aluminio'] {
+  --cuerpo: #d6d5cf;
+  --textura: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.12) 0 1px, transparent 1px 3px);
+  --linea: #b4b3ad;
+  --tinta: #1c1c1a;
+  --tinta-2: #5b5a55;
+  --tecla: #ecebe6;
+  --tecla-alta: #e3e2dd;
+  --tecla-hundida: #d0cfc9;
+  --tecla-sombra: #a3a29c;
+  --tecla-brillo: #fff;
+  --led: #ff5a1f;
+  --led-off: #9c7a6c;
+  --led-tecla: #bdb6ac;
+  --pantalla: #171513;
+  --pantalla-brillo: rgba(255, 255, 255, 0.7);
+  --perilla: #3a3a37;
+  --perilla-fondo: #161615;
+  --escala: #5b5a55;
+  --sucio-cuerpo: #6d7d8f;
+  --muesca: #f2f1ec;
+  --carril: #8f8e89;
+  --carril-on: #1c1c1a;
+  --foco: #1c1c1a;
+  color-scheme: light;
+}
+[data-tema='grafito'] {
+  --cuerpo: #1d1f22;
+  --textura: none;
+  --linea: #33363b;
+  --tinta: #e8e9eb;
+  --tinta-2: #a3a7ae;
+  --tecla: #26292d;
+  --tecla-alta: #2c2f34;
+  --tecla-hundida: #17181b;
+  --tecla-sombra: #0c0d0f;
+  --tecla-brillo: rgba(255, 255, 255, 0.06);
+  --led: #ffcf40;
+  --led-off: #4d4a40;
+  --led-tecla: #3d4046;
+  --pantalla: #0f1012;
+  --pantalla-brillo: rgba(255, 255, 255, 0.06);
+  --perilla: #4a4d52;
+  --perilla-fondo: #202226;
+  --escala: #6c717a;
+  --sucio-cuerpo: #8fa3b8;
+  --muesca: #e8e9eb;
+  --carril: #3a3d42;
+  --carril-on: #ffcf40;
+  --foco: #ffcf40;
   color-scheme: dark;
+}
+[data-tema='nogal'] {
+  --cuerpo: #1f1915;
+  --textura: repeating-linear-gradient(90deg, rgba(255, 230, 200, 0.018) 0 2px, transparent 2px 7px);
+  --linea: #3a2f25;
+  --tinta: #efe6d8;
+  --tinta-2: #a3978a;
+  --tecla: #282019;
+  --tecla-alta: #2e251e;
+  --tecla-hundida: #17110d;
+  --tecla-sombra: #0b0806;
+  --tecla-brillo: rgba(255, 230, 200, 0.06);
+  --led: #ffcf40;
+  --led-off: #54442c;
+  --led-tecla: #45382c;
+  --pantalla: #0f0b09;
+  --pantalla-brillo: rgba(255, 230, 200, 0.06);
+  --perilla: #4a3c30;
+  --perilla-fondo: #1e1712;
+  --escala: #7d7064;
+  --sucio-cuerpo: #8fa3b8;
+  --muesca: #efe6d8;
+  --carril: #3f3328;
+  --carril-on: #ffcf40;
+  --foco: #ffcf40;
+  color-scheme: dark;
+}
+:root {
+  --oro: #ffcf40;
+  --sucio: #8fa3b8;
+  --pantalla-texto: #efe6d8;
+  --pantalla-tenue: #7d746a;
+  --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  scrollbar-width: thin;
+  scrollbar-color: var(--linea) transparent;
+  background: var(--textura), var(--cuerpo);
 }
 * { box-sizing: border-box; }
 body {
-  width: 340px;
-  margin: 0;
-  padding: 14px 18px 18px;
-  font: 13px/1.45 system-ui, sans-serif;
-  color: var(--papel);
-  background: var(--fondo);
+  width: 340px; margin: 0; padding: 0 16px 12px;
+  font: 400 13px/1.4 'Archivo', system-ui, sans-serif; color: var(--tinta);
 }
 body.incrustado { width: auto; }
-html { scrollbar-width: thin; scrollbar-color: var(--linea) transparent; }
 .filtros { position: absolute; width: 0; height: 0; overflow: hidden; }
 button { font: inherit; color: inherit; cursor: pointer; }
-:focus-visible { outline: 1px solid var(--oro); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
+[hidden] { display: none !important; }
 
-header { display: flex; justify-content: space-between; align-items: baseline; }
-.marca { font: italic 24px/1 var(--serif); letter-spacing: 0.01em; }
-#cerrar { border: 0; padding: 2px 4px; background: none; color: var(--tenue); font-size: 14px; }
-#cerrar:hover { color: var(--papel); }
+header { display: flex; align-items: center; gap: 12px; height: 40px; }
+.marca { font-weight: 700; font-size: 15px; letter-spacing: 0.02em; }
+.pestanas { flex: 1; display: flex; justify-content: flex-end; gap: 14px; }
+.pestanas button { padding: 4px 0; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--tinta-2); font-weight: 500; }
+.pestanas button:hover { color: var(--tinta); }
+.pestanas button[aria-selected='true'] { color: var(--tinta); border-bottom-color: var(--led); }
+.icono { display: grid; place-items: center; width: 28px; height: 28px; margin-right: -6px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--tinta-2); }
+.icono:hover { color: var(--tinta); background: var(--tecla-hundida); }
 
-#permiso { margin: 12px 0 0; padding: 10px 12px; border: 1px solid var(--oro); color: var(--oro); }
+#permiso { margin: 0 0 10px; padding: 10px 12px; border: 1px solid var(--led); border-radius: 8px; }
 #permiso p { margin: 0 0 8px; }
-#permitir { padding: 5px 10px; border: 1px solid var(--oro); background: none; color: var(--oro); }
+#permitir { padding: 5px 10px; border: 0; border-radius: 6px; background: var(--tecla); box-shadow: 0 2px 0 var(--tecla-sombra); font-weight: 600; }
 
-/* ── Lo que suena ahora ───────────────────────────────────────────────────────────────────────── */
-#ahora { display: flex; flex-direction: column; margin: 16px 0 6px; }
-.rotulo { order: 1; margin: 0; color: var(--tenue); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; }
-#estado { order: 2; margin: 4px 0 0; min-height: 40px; font: 36px/1.05 var(--serif); }
-#vello { order: 3; display: block; width: 100%; height: 52px; margin: 4px 0 10px; }
-#cambiar { order: 4; }
-#ahora:not(.sin-video) #estado .nombre > span { white-space: nowrap; }
-#ahora.alta #estado { color: var(--oro); }
-#ahora.alta #estado .sucio { opacity: 0; }
-#ahora.alta #estado .limpio { opacity: 1; }
-#ahora.sin-video .rotulo { visibility: hidden; }
-#ahora.sin-video #estado { font-size: 22px; font-style: italic; color: var(--tenue); }
-#ahora.sin-video #estado .sucio { opacity: 0; }
-#ahora.sin-video #estado .limpio { opacity: 1; }
-
-#cambiar {
-  display: flex; justify-content: space-between; align-items: center;
-  width: 100%; padding: 9px 12px; border: 1px solid var(--linea); background: none; text-align: left;
-  letter-spacing: 0.04em; transition: border-color 0.2s, color 0.2s;
+/* ── La pantalla (y botón de cambiar) ── */
+.pantalla {
+  position: relative; display: block; width: 100%; padding: 10px 12px 0; border: 0; border-radius: 12px; text-align: left; overflow: hidden;
+  background: var(--pantalla); color: var(--pantalla-texto);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6), 0 1px 0 var(--pantalla-brillo);
 }
-#cambiar:hover:not(:disabled) { border-color: var(--oro); color: var(--oro); }
-#cambiar:disabled { color: var(--tenue); cursor: default; }
-kbd { font: 11px ui-monospace, monospace; padding: 1px 6px; border: 1px solid currentColor; border-radius: 3px; opacity: 0.7; }
+.pantalla:disabled { cursor: default; }
+.pantalla:focus-visible { outline-offset: 3px; }
+#estado { display: block; min-height: 34px; padding-right: 32px; font: 30px/1.1 var(--serif); }
+#estado .nombre > span, #elegido .nombre > span { white-space: nowrap; }
+body[data-suena='original'] #estado { color: var(--oro); }
+body[data-suena='original'] #estado .sucio, body[data-suena='nada'] #estado .sucio { opacity: 0; }
+body[data-suena='original'] #estado .limpio, body[data-suena='nada'] #estado .limpio { opacity: 1; }
+body[data-suena='nada'] #estado { font-size: 19px; font-style: italic; color: var(--pantalla-tenue); }
+.pantalla kbd { position: absolute; top: 12px; right: 12px; padding: 1px 6px; font: 11px ui-monospace, monospace; color: var(--pantalla-tenue); border: 1px solid currentColor; border-radius: 3px; }
+.pantalla:disabled kbd { visibility: hidden; }
+#vello { display: block; width: calc(100% + 24px); height: 56px; margin: 2px -12px 0; }
+.bandas { display: flex; justify-content: space-between; padding: 2px 0 5px; font-size: 10.5px; color: var(--pantalla-tenue); }
+
+/* ── Con efecto | Original ── */
+.interruptor { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+.interruptor button {
+  display: flex; align-items: center; justify-content: center; gap: 8px; height: 32px; border: 0; border-radius: 8px;
+  background: linear-gradient(var(--tecla-alta), var(--tecla)); box-shadow: 0 2px 0 var(--tecla-sombra), inset 0 1px 0 var(--tecla-brillo);
+  color: var(--tinta-2); font-weight: 500; transition: transform 0.08s, box-shadow 0.08s;
+}
+.interruptor button[aria-pressed='true'] { transform: translateY(2px); box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.25); background: var(--tecla-hundida); color: var(--tinta); }
+.interruptor button:disabled { cursor: default; opacity: 0.55; }
+.led { width: 7px; height: 7px; border-radius: 50%; background: var(--led-off); }
+body[data-suena='efecto'] .led { background: var(--led); box-shadow: 0 0 6px var(--led); }
+
+/* ── Las teclas ── */
+.grupo { margin: 7px 0 4px; font-size: 11px; font-weight: 500; color: var(--tinta-2); }
+.teclas { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.tecla {
+  position: relative; display: grid; place-items: center; height: 36px; cursor: pointer; border-radius: 8px; color: var(--tinta-2);
+  background: linear-gradient(var(--tecla-alta), var(--tecla));
+  box-shadow: 0 2px 0 var(--tecla-sombra), 0 3px 4px rgba(0, 0, 0, 0.1), inset 0 1px 0 var(--tecla-brillo);
+  transition: transform 0.08s, box-shadow 0.08s, color 0.15s;
+}
+.tecla input { position: absolute; opacity: 0; pointer-events: none; }
+.tecla:hover { color: var(--tinta); }
+.tecla:has(:checked) { color: var(--tinta); transform: translateY(2px); box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.25); background: var(--tecla-hundida); }
+.tecla:has(:focus-visible) { outline: 2px solid var(--foco); outline-offset: 2px; }
+.led-tecla { position: absolute; top: 5px; right: 5px; width: 5px; height: 5px; border-radius: 50%; background: var(--led-tecla); }
+.tecla:has(:checked) .led-tecla { background: var(--led); box-shadow: 0 0 4px var(--led); }
+
+/* ── El elegido y sus perillas ── */
+#detalle { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--linea); }
+#elegido { --sucio: var(--sucio-cuerpo); margin: 0; font: 22px/1.15 var(--serif); }
+#elegido .sucio, #elegido.vista .limpio { opacity: 0; }
+#elegido .limpio, #elegido.vista .sucio { opacity: 1; }
+#desc { margin: 2px 0 0; color: var(--tinta-2); font-size: 12.5px; }
+.perillas { display: flex; flex-wrap: wrap; gap: 4px 0; margin-top: 8px; }
+#controles { display: contents; }
+.serie { order: 9; flex-basis: 100%; margin: 2px 0 0; padding: 0; border: 0; background: none; color: var(--tinta-2); font-size: 12px; text-align: left; text-decoration: underline 1px; text-underline-offset: 3px; }
+.serie:disabled { display: none; }
+.control.con-perilla { --g: -135deg; position: relative; display: grid; justify-items: center; align-content: start; width: 25%; text-align: center; }
+.control.con-perilla .cab { display: contents; }
+.control.con-perilla .cab span { order: 3; font-size: 11px; font-weight: 500; line-height: 1.2; }
+.control.con-perilla output { order: 2; margin-top: 3px; font-size: 11px; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.control.con-perilla input { position: absolute; top: 0; width: 1px; height: 1px; opacity: 0; }
+.volumen.con-perilla { margin-left: auto; padding-left: 6px; border-left: 1px solid var(--linea); }
+.perilla {
+  order: 1; position: relative; width: 40px; height: 40px; border-radius: 50%; cursor: ns-resize; touch-action: none;
+  background: radial-gradient(circle at 50% 38%, var(--perilla), var(--perilla-fondo) 70%);
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+/* La escala serigrafiada alrededor, de -135° a 135°. */
+.perilla::before {
+  content: ''; position: absolute; inset: -6px; border-radius: 50%; z-index: -1;
+  background: conic-gradient(from -135deg, var(--escala) 0 270deg, transparent 270deg);
+  -webkit-mask: radial-gradient(circle, transparent 24px, #000 24.5px 25.5px, transparent 26px);
+  mask: radial-gradient(circle, transparent 24px, #000 24.5px 25.5px, transparent 26px);
+}
+.perilla i { position: absolute; inset: 0; transform: rotate(var(--g)); }
+.perilla i::after { content: ''; position: absolute; left: 50%; top: 4px; width: 2px; height: 12px; margin-left: -1px; border-radius: 1px; background: #f2f1ec; }
+.control.con-perilla:has(input:focus-visible) .perilla { outline: 2px solid var(--foco); outline-offset: 7px; }
+.control.con-perilla:has(input:disabled) { opacity: 0.4; }
+
+/* ── Ajustes ── */
+#t-ajustes { padding-top: 2px; }
+fieldset { margin: 12px 0 0; padding: 0 0 12px; border: 0; border-bottom: 1px solid var(--linea); }
+fieldset:last-child { border-bottom: 0; }
+legend { padding: 0; margin-bottom: 6px; font-weight: 500; }
+.opciones { display: flex; gap: 6px; }
+.opciones label { flex: 1; position: relative; cursor: pointer; }
+.opciones input { position: absolute; opacity: 0; pointer-events: none; }
+.opciones span { display: block; padding: 6px 4px; text-align: center; font-size: 12px; border-radius: 6px; background: var(--tecla); box-shadow: 0 2px 0 var(--tecla-sombra); }
+.opciones input:checked + span { transform: translateY(2px); box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2); background: var(--tecla-hundida); font-weight: 600; }
+.opciones input:focus-visible + span { outline: 2px solid var(--foco); outline-offset: 2px; }
+.opciones input:disabled + span { opacity: 0.45; cursor: default; }
+/* Cada tema con su muestra: el cuerpo y la pantalla. */
+.temas span::before { content: ''; display: inline-block; width: 10px; height: 10px; margin: 0 6px -1px 0; border-radius: 3px; border: 1px solid rgba(127, 127, 127, 0.5); }
+.temas input[value='aluminio'] + span::before { background: linear-gradient(135deg, #d6d5cf 55%, #171513 55%); }
+.temas input[value='grafito'] + span::before { background: linear-gradient(135deg, #2c2f34 55%, #0f1012 55%); }
+.temas input[value='nogal'] + span::before { background: linear-gradient(135deg, #3a2c21 55%, #0f0b09 55%); }
+.control.fila { margin-top: 10px; }
+.control.fila .cab { display: flex; justify-content: space-between; }
+.control.fila output { font-variant-numeric: tabular-nums; }
+.control.fila input[type='range'] { width: 100%; accent-color: var(--carril-on); }
+.casilla { position: relative; display: flex; align-items: flex-start; padding: 6px 0; cursor: pointer; }
+.casilla input { position: absolute; opacity: 0; pointer-events: none; }
+/* Un conmutador deslizante, como el de las pilas. */
+.casilla span { position: relative; padding-left: 38px; }
+.casilla span::before {
+  content: ''; position: absolute; left: 0; top: 2px; width: 28px; height: 14px; border-radius: 3px;
+  background: linear-gradient(90deg, var(--muesca) 0 12px, var(--carril) 12px); box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+.casilla input:checked + span::before { background: linear-gradient(90deg, var(--carril) 0 16px, var(--carril-on) 16px); }
+.casilla input:focus-visible + span { outline: 2px solid var(--foco); outline-offset: 2px; }
+.casilla:has(:disabled) { opacity: 0.45; cursor: default; }
+.nota { margin: 6px 0 0; color: var(--tinta-2); font-size: 11.5px; }
 
 /* ── Un nombre que suena: la capa sucia lleva el filtro de su efecto; la limpia aparece al elegirlo ── */
 .nombre { display: inline-grid; }
@@ -99,94 +269,6 @@ kbd { font: 11px ui-monospace, monospace; padding: 1px 6px; border: 1px solid cu
   80% { translate: 0.3px 0; skew: -0.5deg; }
 }
 
-/* ── La lista de efectos ──────────────────────────────────────────────────────────────────────── */
-form { margin-top: 16px; }
-.grupo { margin: 18px 0 4px; color: var(--tenue); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; }
-.efecto { position: relative; display: block; padding: 2px 0 2px 16px; font: 22px/1.3 var(--serif); cursor: pointer; }
-.efecto input { position: absolute; opacity: 0; pointer-events: none; }
-/* El vello de cada nombre: tumbado, y de punta en el elegido. */
-.efecto::before {
-  content: ''; position: absolute; left: 4px; top: 50%; width: 1.5px; height: 15px; margin-top: -9px;
-  background: var(--linea); transform-origin: 50% 100%; transform: rotate(62deg); transition: transform 0.4s, background 0.4s;
-}
-.efecto:hover .sucio, .efecto:has(:focus-visible) .sucio, .efecto:has(:checked) .sucio { opacity: 0; }
-.efecto:hover .limpio, .efecto:has(:focus-visible) .limpio, .efecto:has(:checked) .limpio { opacity: 1; }
-.efecto:has(:checked)::before { transform: none; background: var(--oro); }
-.efecto:has(:focus-visible) .limpio { text-decoration: underline 1px var(--oro); text-underline-offset: 4px; }
-
-#detalle { margin: 2px 0 6px 16px; padding: 2px 0 4px 12px; border-left: 1px solid var(--linea); }
-#desc { margin: 0 0 8px; color: var(--tenue); font-style: italic; }
-.serie { margin: 2px 0 0; padding: 0; border: 0; background: none; color: var(--tenue); font-size: 12px; text-decoration: underline 1px; text-underline-offset: 3px; }
-.serie:hover:not(:disabled) { color: var(--papel); }
-.serie:disabled { visibility: hidden; }
-.nota { margin: 8px 0 0; color: var(--tenue); font-size: 11.5px; }
-
-/* ── Deslizadores: una hilera de vellos, de punta y dorados hasta donde llegas ───────────────────── */
-.control { padding: 5px 0 2px; }
-#ajustes > .control { margin-top: 18px; }
-.control .cab { display: flex; justify-content: space-between; align-items: baseline; }
-.control output { color: var(--oro); font-variant-numeric: tabular-nums; }
-.control .extremos { display: flex; justify-content: space-between; color: var(--tenue); font-size: 11px; }
-input[type='range'] {
-  --p: 50%;
-  width: 100%; height: 22px; margin: 2px 0 0; padding: 0; background: none; cursor: pointer;
-  appearance: none; -webkit-appearance: none;
-}
-input[type='range']:disabled { opacity: 0.35; cursor: default; }
-input[type='range']::-moz-range-track {
-  height: 14px; border: 0;
-  background:
-    repeating-linear-gradient(90deg, transparent 0 1px, var(--fondo) 1px 4px),
-    linear-gradient(90deg, var(--oro) var(--p), transparent var(--p)),
-    linear-gradient(90deg, transparent var(--p), var(--tenue) var(--p)) 0 100% / 100% 35% no-repeat;
-}
-input[type='range']::-webkit-slider-runnable-track {
-  height: 14px;
-  background:
-    repeating-linear-gradient(90deg, transparent 0 1px, var(--fondo) 1px 4px),
-    linear-gradient(90deg, var(--oro) var(--p), transparent var(--p)),
-    linear-gradient(90deg, transparent var(--p), var(--tenue) var(--p)) 0 100% / 100% 35% no-repeat;
-}
-input[type='range']::-moz-range-thumb { width: 3px; height: 22px; border: 0; border-radius: 1px; background: var(--papel); }
-input[type='range']::-webkit-slider-thumb {
-  -webkit-appearance: none; width: 3px; height: 22px; margin-top: -4px; border: 0; border-radius: 1px; background: var(--papel);
-}
-
-/* ── Más ajustes ─────────────────────────────────────────────────────────────────────────────── */
-details { margin-top: 20px; }
-summary {
-  display: flex; align-items: center; gap: 10px; cursor: pointer; list-style: none;
-  color: var(--tenue); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase;
-}
-summary::-webkit-details-marker { display: none; }
-summary::after { content: ''; flex: 1; height: 1px; background: var(--linea); }
-summary:hover, details[open] summary { color: var(--papel); }
-fieldset { margin: 14px 0 0; padding: 0; border: 0; }
-legend { padding: 0; margin-bottom: 4px; }
-.opciones { display: flex; gap: 14px; flex-wrap: wrap; }
-.opciones label { position: relative; cursor: pointer; color: var(--tenue); }
-.opciones input { position: absolute; opacity: 0; pointer-events: none; }
-.opciones label:hover { color: var(--papel); }
-.opciones label:has(:checked) { color: var(--papel); }
-.opciones label:has(:focus-visible) { outline: 1px solid var(--oro); outline-offset: 3px; }
-.segmentos .opciones label { padding-bottom: 2px; border-bottom: 1px solid transparent; }
-.segmentos .opciones label:has(:checked) { border-bottom-color: var(--oro); }
-.visuales .opciones label { display: grid; justify-items: center; gap: 2px; font-size: 11px; }
-.visuales svg { width: 40px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
-.visuales label:has(:checked) svg { stroke: var(--oro); }
-
-/* Casillas: un vello tumbado que se pone de punta. */
-.casilla { position: relative; display: flex; gap: 10px; align-items: baseline; padding: 5px 0; cursor: pointer; }
-.casilla input { position: absolute; opacity: 0; pointer-events: none; }
-.casilla span::before {
-  content: ''; display: inline-block; width: 1.5px; height: 13px; margin: 0 12px -1px 4px;
-  background: var(--tenue); transform-origin: 50% 100%; transform: rotate(62deg); transition: transform 0.35s, background 0.35s;
-}
-.casilla input:checked + span::before { transform: none; background: var(--oro); }
-.casilla input:focus-visible + span { outline: 1px solid var(--oro); outline-offset: 3px; }
-.casilla:has(:disabled) { opacity: 0.35; cursor: default; }
-.interruptor { margin-bottom: -6px; }
-
 @media (prefers-reduced-motion: reduce) {
-  *, *::before { transition: none !important; animation: none !important; }
+  * { transition: none !important; animation: none !important; }
 }

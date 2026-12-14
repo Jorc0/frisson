@@ -73,8 +73,8 @@
     @media (prefers-reduced-motion: reduce) { button path { transition: none; } }
     iframe {
       position: fixed; left: 20px; bottom: 76px; z-index: 2147483000;
-      width: 372px; height: min(640px, calc(100vh - 108px)); border: 1px solid #2b2824; border-radius: 14px;
-      background: #0e0d0c; color-scheme: dark; box-shadow: 0 10px 34px rgba(0, 0, 0, 0.65);
+      width: 372px; height: min(640px, calc(100vh - 108px)); border: 0; border-radius: 14px;
+      background: transparent; color-scheme: normal; box-shadow: 0 10px 34px rgba(0, 0, 0, 0.65);
     }`;
   let anfitrion = null;
   let boton = null;

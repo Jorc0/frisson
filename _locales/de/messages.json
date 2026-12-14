@@ -455,11 +455,38 @@
   "p_cerrar": {
     "message": "Schließen"
   },
-  "p_ahora": {
-    "message": "Läuft gerade"
-  },
   "p_original": {
     "message": "Original"
+  },
+  "p_con": {
+    "message": "Mit Effekt"
+  },
+  "p_efectos": {
+    "message": "Effekte"
+  },
+  "p_ajustes": {
+    "message": "Einstellungen"
+  },
+  "p_graves": {
+    "message": "Bässe"
+  },
+  "p_medios": {
+    "message": "Mitten"
+  },
+  "p_agudos": {
+    "message": "Höhen"
+  },
+  "p_tema": {
+    "message": "Design"
+  },
+  "p_tema_aluminio": {
+    "message": "Aluminium"
+  },
+  "p_tema_grafito": {
+    "message": "Graphit"
+  },
+  "p_tema_nogal": {
+    "message": "Nussbaum"
   },
   "p_sinYoutube": {
     "message": "Öffne ein YouTube-Video"
@@ -482,9 +509,6 @@
   "p_efecto": {
     "message": "Effekt"
   },
-  "p_pista": {
-    "message": "Drück Q im Video und stell den Effekt ein, während er läuft."
-  },
   "p_serie": {
     "message": "Zurücksetzen"
   },
@@ -493,9 +517,6 @@
   },
   "p_igual": {
     "message": "gleich"
-  },
-  "p_mas": {
-    "message": "Mehr Einstellungen"
   },
   "p_transicion": {
     "message": "Übergang vom einen zum anderen"

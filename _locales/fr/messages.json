@@ -455,11 +455,38 @@
   "p_cerrar": {
     "message": "Fermer"
   },
-  "p_ahora": {
-    "message": "En ce moment"
-  },
   "p_original": {
     "message": "Original"
+  },
+  "p_con": {
+    "message": "Avec effet"
+  },
+  "p_efectos": {
+    "message": "Effets"
+  },
+  "p_ajustes": {
+    "message": "Réglages"
+  },
+  "p_graves": {
+    "message": "Graves"
+  },
+  "p_medios": {
+    "message": "Médiums"
+  },
+  "p_agudos": {
+    "message": "Aigus"
+  },
+  "p_tema": {
+    "message": "Thème"
+  },
+  "p_tema_aluminio": {
+    "message": "Aluminium"
+  },
+  "p_tema_grafito": {
+    "message": "Graphite"
+  },
+  "p_tema_nogal": {
+    "message": "Noyer"
   },
   "p_sinYoutube": {
     "message": "Ouvrez une vidéo YouTube"
@@ -482,9 +509,6 @@
   "p_efecto": {
     "message": "Effet"
   },
-  "p_pista": {
-    "message": "Appuyez sur Q sur la vidéo et ajustez pendant la lecture."
-  },
   "p_serie": {
     "message": "Réglages d'usine"
   },
@@ -493,9 +517,6 @@
   },
   "p_igual": {
     "message": "identique"
-  },
-  "p_mas": {
-    "message": "Plus de réglages"
   },
   "p_transicion": {
     "message": "Passage de l'un à l'autre"

@@ -455,11 +455,38 @@
   "p_cerrar": {
     "message": "Cerrar"
   },
-  "p_ahora": {
-    "message": "Ahora suena"
-  },
   "p_original": {
     "message": "Original"
+  },
+  "p_con": {
+    "message": "Con efecto"
+  },
+  "p_efectos": {
+    "message": "Efectos"
+  },
+  "p_ajustes": {
+    "message": "Ajustes"
+  },
+  "p_graves": {
+    "message": "Graves"
+  },
+  "p_medios": {
+    "message": "Medios"
+  },
+  "p_agudos": {
+    "message": "Agudos"
+  },
+  "p_tema": {
+    "message": "Tema"
+  },
+  "p_tema_aluminio": {
+    "message": "Aluminio"
+  },
+  "p_tema_grafito": {
+    "message": "Grafito"
+  },
+  "p_tema_nogal": {
+    "message": "Nogal"
   },
   "p_sinYoutube": {
     "message": "Abre un vídeo de YouTube"
@@ -482,9 +509,6 @@
   "p_efecto": {
     "message": "Efecto"
   },
-  "p_pista": {
-    "message": "Pulsa Q en el vídeo y ve ajustándolo mientras suena."
-  },
   "p_serie": {
     "message": "Valores de serie"
   },
@@ -493,9 +517,6 @@
   },
   "p_igual": {
     "message": "igual"
-  },
-  "p_mas": {
-    "message": "Más ajustes"
   },
   "p_transicion": {
     "message": "Paso de una calidad a otra"
