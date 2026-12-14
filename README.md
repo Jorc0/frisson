@@ -6,6 +6,10 @@
 
 **Hear the song from the room next door. Press Q. Then hear it whole.**
 
+<a href="https://chromewebstore.google.com/detail/frisson/pgjnffjmejdnnkjgbpmlblbfhjnigajd"><img src="docs/images/chrome-web-store.png" width="206" height="58" alt="Available in the Chrome Web Store"></a>
+
+<sub>Firefox: coming soon on addons.mozilla.org · until then, <a href="#install">install it from source</a></sub>
+
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-ffcf40?labelColor=0e0d0c)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/Jorc0/frisson?color=ffcf40&labelColor=0e0d0c)](https://github.com/Jorc0/frisson/releases/latest)
 [![Firefox 128+](https://img.shields.io/badge/Firefox-128%2B-ece5d8?labelColor=0e0d0c)](#install)

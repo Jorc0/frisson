@@ -6,6 +6,10 @@
 
 **Oye la canción desde la habitación de al lado. Pulsa Q. Y luego óyela entera.**
 
+<a href="https://chromewebstore.google.com/detail/frisson/pgjnffjmejdnnkjgbpmlblbfhjnigajd"><img src="docs/images/chrome-web-store.png" width="206" height="58" alt="Disponible en la Chrome Web Store"></a>
+
+<sub>Firefox: pronto en addons.mozilla.org · mientras tanto, <a href="#instalar">instálalo desde el código</a></sub>
+
 [![Licencia: GPL-3.0](https://img.shields.io/badge/licencia-GPL--3.0-ffcf40?labelColor=0e0d0c)](LICENSE)
 [![Versión](https://img.shields.io/github/v/release/Jorc0/frisson?label=versi%C3%B3n&color=ffcf40&labelColor=0e0d0c)](https://github.com/Jorc0/frisson/releases/latest)
 [![Firefox 128+](https://img.shields.io/badge/Firefox-128%2B-ece5d8?labelColor=0e0d0c)](#instalar)
