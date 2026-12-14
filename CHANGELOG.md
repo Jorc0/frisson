@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.7.0
 
 - New panel, like a small device: a key with a drawing for each effect, knobs for its controls, and a screen that is itself the switch button. On the screen, a line shows which part of the sound the effect lets through (bass to treble), and the hair stands up when the original comes back.
 - Clear «With effect | Original» switch, and the settings in their own tab.
