@@ -7,8 +7,11 @@
 // <secretos> es FRISSON_SECRETOS o B:/Apps/config/secretos. Las claves nunca van al repo.
 // Uso:
 //   node herramientas/publicar.mjs --estado              solo mira en qué está cada tienda
-//   node herramientas/publicar.mjs [--solo amo|chrome] [--notas "texto"]
-//                                                        empaqueta (empaquetar.mjs) y sube
+//   node herramientas/publicar.mjs [--solo amo|chrome] [--notas "texto"] [--cancelar]
+//                                                        empaqueta (empaquetar.mjs) y sube; --cancelar retira antes
+//                                                        el envío de Chrome que esté en revisión (si no, Chrome no
+//                                                        deja subir: «You may not edit or publish an item that is in
+//                                                        review»); al retirarlo, sus cambios vuelven al borrador
 import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -22,7 +25,7 @@ const paquete = sufijo => path.join(RAIZ, 'web-ext-artifacts', `frisson-${VERSIO
 const esperar = ms => new Promise(r => setTimeout(r, ms));
 
 const { values: op } = parseArgs({
-  options: { estado: { type: 'boolean' }, solo: { type: 'string' }, notas: { type: 'string' } },
+  options: { estado: { type: 'boolean' }, solo: { type: 'string' }, notas: { type: 'string' }, cancelar: { type: 'boolean' } },
 });
 
 function claves(archivo, nombres) {
@@ -116,6 +119,10 @@ async function estadoChrome(pedirCws) {
 
 async function subirChrome() {
   const pedirCws = await sesionChrome();
+  if (op.cancelar) {
+    await pedirCws('v2/{item}:cancelSubmission', { method: 'POST' });
+    console.log('Chrome: envío en revisión retirado.');
+  }
   const subida = await pedirCws('upload/v2/{item}:upload', {
     method: 'POST', headers: { 'Content-Type': 'application/zip' }, body: fs.readFileSync(paquete('chromium')),
   });
