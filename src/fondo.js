@@ -8,4 +8,11 @@ chrome.permissions.onAdded.addListener(async ({ origins = [] }) => {
 });
 
 // Hasta la 0.4 se guardaban las subidas marcadas de cada vídeo; ya no existen.
-chrome.runtime.onInstalled.addListener(() => chrome.storage.local.remove('marcas'));
+// Tras actualizar, se apunta desde qué versión se venía (la más vieja, si se actualiza varias veces sin mirar):
+// el panel avisa de las novedades hasta que se miran (popup/nucleo.js).
+chrome.runtime.onInstalled.addListener(async ({ reason, previousVersion }) => {
+  chrome.storage.local.remove('marcas');
+  if (reason !== 'update' || !previousVersion) return;
+  const { novedadesDesde } = await chrome.storage.local.get('novedadesDesde');
+  if (!novedadesDesde) chrome.storage.local.set({ novedadesDesde: previousVersion });
+});

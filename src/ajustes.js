@@ -15,6 +15,7 @@ var YFR_AJUSTES_BASE = {
   visualSoloMusica: false, // visualizador solo en music.youtube.com
   empezarEnBaja: false,
   seguirEnAutoplay: false, // si YouTube pasa solo al siguiente vídeo, seguir con el efecto
+  teclaQ: true, // la Q cambia entre el efecto y la original (en YouTube y con el panel delante)
   avisos: true,
   boton: true, // botón redondo en la página de YouTube que abre el panel
   panelFijo: false, // chincheta del panel de la página: clavada, un clic fuera no lo cierra

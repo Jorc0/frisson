@@ -1,0 +1,154 @@
+/* SPDX-License-Identifier: GPL-3.0-only
+   Copyright (C) 2026 Jorc0 */
+/* Lo común a los cuatro diseños (va después del suyo): los cajones (ajustes, novedades, acerca de), que salen a la
+   derecha sin tapar los efectos, el menú rápido del diseño y el aviso de novedades. Cada diseño pone sus colores:
+   --c-fondo, --c-texto, --c-tenue, --c-linea, --c-acento y --c-hover. */
+:root { --ancho-cajon: 312px; }
+
+/* En la barra, el panel se ensancha a la derecha para el cajón. En la página de YouTube lo hace el marco
+   (src/puente.js), que dice cuánto mide el panel y hacia qué lado crece: si crece hacia la izquierda, el panel
+   se queda pegado a la derecha y el cajón sale por la izquierda. */
+body.con-cajon { margin-right: var(--ancho-cajon); }
+body.incrustado.con-cajon { margin-right: 0; }
+body.crece-izq { margin-left: auto; }
+body.crece-izq .cajon { right: auto; left: 0; border-left: 0; border-right: 1px solid var(--c-linea); box-shadow: 10px 0 28px rgba(0, 0, 0, 0.16); }
+@starting-style { body.crece-izq .cajon { transform: translateX(-28px); } }
+/* Si no cabe al lado (ventana estrecha o mucho zoom), el cajón va encima del panel, de lado a lado. */
+body.cajon-encima .cajon { left: 0; right: 0; width: auto; }
+header.agarre { cursor: grab; user-select: none; }
+header.agarre:active { cursor: grabbing; }
+
+/* Solo para lectores de pantalla. */
+.solo-lector { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* La ayuda de una casilla, debajo de ella y solo cuando está marcada. */
+.ayuda { margin: 0 0 6px; color: var(--c-tenue); font-size: 11.5px; line-height: 1.4; }
+.casilla:not(:has(input:checked)) + .ayuda { display: none; }
+
+header > .marca { margin-right: auto; }
+header .icono svg { display: block; }
+header .icono[aria-expanded='true'] { color: var(--c-texto); background: var(--c-hover); }
+
+/* ── El aviso de novedades: una pastilla discreta junto al nombre, hasta que se miran ── */
+.aviso-novedad {
+  display: inline-flex; align-items: center; gap: 6px; height: 22px; margin-right: 6px; padding: 0 9px 0 8px;
+  border: 1px solid var(--c-linea); border-radius: 11px; background: none; color: var(--c-tenue);
+  font-size: 11px; font-weight: 500; line-height: 1; white-space: nowrap;
+}
+.aviso-novedad[hidden] { display: none; }
+.aviso-novedad::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--c-acento);
+  animation: latido 2.4s ease-in-out 3;
+}
+.aviso-novedad:hover { color: var(--c-texto); border-color: var(--c-tenue); }
+@keyframes latido { 50% { opacity: 0.25; } }
+
+/* ── Menú rápido del diseño (y los colores del aparato) ── */
+.menu-rapido {
+  position: fixed; inset: auto; margin: 0; min-width: 170px; padding: 6px;
+  border: 1px solid var(--c-linea); border-radius: 10px; background: var(--c-fondo); color: var(--c-texto);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3); font-size: 13px;
+}
+.menu-rapido p { margin: 6px 8px 4px; color: var(--c-tenue); font-size: 11px; letter-spacing: 0.04em; }
+.menu-rapido [role='separator'] { margin: 8px 0 2px; border-top: 1px solid var(--c-linea); }
+.menu-rapido button {
+  display: flex; align-items: center; gap: 8px; width: 100%; padding: 6px 8px; border: 0; border-radius: 6px;
+  background: none; color: inherit; text-align: left;
+}
+.menu-rapido button:hover { background: var(--c-hover); }
+.menu-rapido button::before { content: ''; flex: none; width: 6px; height: 6px; border-radius: 50%; }
+.menu-rapido button[aria-checked='true']::before { background: var(--c-acento); }
+.menu-rapido button[data-tema]::after {
+  content: ''; order: -1; flex: none; width: 12px; height: 12px; border-radius: 3px; border: 1px solid rgba(0, 0, 0, 0.25);
+}
+.menu-rapido [data-tema='aluminio']::after { background: #d6d5cf; }
+.menu-rapido [data-tema='grafito']::after { background: #1d1f22; }
+.menu-rapido [data-tema='nogal']::after { background: #3a2a1f; }
+
+/* ── Los cajones ── */
+.cajon {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 20; width: var(--ancho-cajon);
+  display: flex; flex-direction: column;
+  border-left: 1px solid var(--c-linea); background: var(--c-fondo); color: var(--c-texto);
+  box-shadow: -10px 0 28px rgba(0, 0, 0, 0.16);
+  transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s ease-out;
+}
+@starting-style { .cajon { transform: translateX(28px); opacity: 0; } }
+.cajon[hidden] { display: none; }
+.cajon-cab {
+  flex: none; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 8px 0 16px;
+  border-bottom: 1px solid var(--c-linea); font-weight: 600;
+}
+.cajon-cab span { flex: 1; }
+.cajon-cab button {
+  display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 8px;
+  background: none; color: var(--c-tenue);
+}
+.cajon-cab button:hover { color: var(--c-texto); background: var(--c-hover); }
+.cajon-cuerpo { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 4px 16px 16px; scrollbar-width: thin; }
+.cajon:focus { outline: none; }
+.cajon-cuerpo > fieldset:nth-last-child(2) { border-bottom: 0; }
+
+/* Sitio del panel en YouTube: una pantalla pequeña con sus cuatro esquinas, y «libre». */
+.sitio-fila { display: flex; gap: 14px; align-items: flex-start; }
+.sitio label { position: relative; cursor: pointer; }
+.sitio input { position: absolute; opacity: 0; pointer-events: none; }
+.sitio .mapa {
+  flex: none; display: grid; grid-template-columns: 1fr 1fr; width: 96px; height: 60px;
+  border: 1px solid var(--c-linea); border-radius: 6px;
+}
+.sitio .mapa label { display: flex; padding: 6px; }
+.sitio .mapa .sitio-sd, .sitio .mapa .sitio-id { justify-content: flex-end; }
+.sitio .mapa .sitio-ii, .sitio .mapa .sitio-id { align-items: flex-end; }
+.sitio .mapa span {
+  width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--c-tenue); font-size: 0; overflow: hidden;
+}
+.sitio .mapa label:hover span { border-color: var(--c-texto); }
+/* Lo marcado, con un aro del color del texto: el del acento solo no se distingue bien en todos los temas. */
+.sitio .mapa input:checked + span { background: var(--c-acento); border-color: var(--c-acento); box-shadow: 0 0 0 2px var(--c-fondo), 0 0 0 3px var(--c-texto); }
+.sitio-libre { flex: 1; }
+.sitio-libre label, .sitio-tamano label { display: inline-flex; align-items: center; gap: 6px; }
+.sitio-libre span::before, .sitio-tamano label span::before {
+  content: ''; display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -2px;
+  border-radius: 50%; border: 1px solid var(--c-tenue);
+}
+.sitio-libre input:checked + span::before, .sitio-tamano input:checked + span::before {
+  background: var(--c-acento); border-color: var(--c-acento); box-shadow: 0 0 0 2px var(--c-fondo), 0 0 0 3px var(--c-texto);
+}
+.sitio input:focus-visible + span { outline: 2px solid var(--c-texto); outline-offset: 2px; }
+.sitio .nota { margin: 4px 0 0; color: var(--c-tenue); font-size: 11.5px; line-height: 1.4; }
+.sitio-tamano { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 12px; }
+.sitio-tamano > span { color: var(--c-tenue); font-size: 12px; }
+.cajon-pie { display: flex; gap: 16px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--c-linea); }
+.cajon-pie button, .cajon a {
+  padding: 0; border: 0; background: none; color: var(--c-tenue); font-size: 12px;
+  text-decoration: underline 1px; text-underline-offset: 3px;
+}
+.cajon-pie button:hover, .cajon a:hover { color: var(--c-texto); }
+
+/* Novedades: cada versión con lo que trae, la nueva (o las que no se habían visto) marcada. */
+.version { margin: 14px 0 0; padding-bottom: 12px; border-bottom: 1px solid var(--c-linea); }
+.version:last-child { border-bottom: 0; }
+.version h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 13px; font-weight: 600; }
+.version h3 small {
+  padding: 2px 7px; border-radius: 9px; background: var(--c-acento); color: #1c1c1a;
+  font-size: 10.5px; font-weight: 600; letter-spacing: 0.02em;
+}
+.version h3 small.tuya { background: none; border: 1px solid var(--c-linea); color: var(--c-tenue); }
+.version ul { margin: 0; padding-left: 18px; color: var(--c-tenue); font-size: 12.5px; line-height: 1.5; }
+.version li + li { margin-top: 4px; }
+.version.nueva ul { color: var(--c-texto); }
+
+/* Acerca de */
+.acerca { display: grid; align-content: start; gap: 12px; padding-top: 14px; font-size: 12.5px; line-height: 1.5; }
+.acerca .ficha { display: flex; align-items: center; gap: 12px; }
+.acerca .ficha img { width: 44px; height: 44px; }
+.acerca .ficha b { display: block; font-size: 16px; }
+.acerca .ficha span, .acerca .tenue { color: var(--c-tenue); }
+.acerca p { margin: 0; }
+.acerca nav { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cajon { transition: opacity 0.15s; }
+  @starting-style { .cajon { transform: none; } }
+  .aviso-novedad::before { animation: none; }
+}

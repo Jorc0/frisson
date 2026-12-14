@@ -114,8 +114,8 @@ body[data-suena='nada'] #estado { color: var(--tinta-2); font-weight: 400; }
 #pulsador:active:not(:disabled) { transform: scale(0.96); }
 #pulsador:disabled { opacity: 0.5; cursor: default; }
 
-/* ── La trasera: los ajustes ── */
-.trasera { padding-top: 4px; }
+/* ── Los ajustes, en su cajón (comun.css): sus colores ── */
+:root { --c-fondo: var(--chapa); --c-texto: var(--tinta); --c-tenue: var(--tinta-2); --c-linea: var(--linea); --c-acento: var(--led); --c-hover: rgba(0, 0, 0, 0.06); }
 fieldset { margin: 14px 0 0; padding: 0 0 12px; border: 0; border-bottom: 1px solid var(--linea); }
 legend { padding: 0; margin-bottom: 6px; font-weight: 500; }
 .opciones { display: flex; gap: 6px; }

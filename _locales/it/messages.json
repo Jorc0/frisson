@@ -12,7 +12,7 @@
     "message": "▼ {nombre}"
   },
   "a_otra": {
-    "message": "Un'altra estensione sta già usando l'audio di questo video (un equalizzatore o un amplificatore di volume?)"
+    "message": "Un'altra estensione (un equalizzatore?) usa già l'audio di questo video"
   },
   "a_sinVideo": {
     "message": "In questa pagina non c'è nessun video"
@@ -63,7 +63,7 @@
     "message": "Video compresso"
   },
   "e_comprimido_d": {
-    "message": "Come un video ricaricato mille volte: spento e senz'aria. Sotto i 40 kbps, in mono."
+    "message": "Come un video ricaricato mille volte: spento e senz'aria."
   },
   "c_comprimido_kbps": {
     "message": "Qualità"
@@ -447,7 +447,7 @@
     "message": "stridulo"
   },
   "p_permiso": {
-    "message": "Il browser non lascia entrare l'estensione su YouTube finché non le dai il permesso."
+    "message": "Frisson ha bisogno del tuo permesso per funzionare su YouTube."
   },
   "p_permitir": {
     "message": "Consenti su YouTube"
@@ -463,9 +463,6 @@
   },
   "p_con": {
     "message": "Con effetto"
-  },
-  "p_efectos": {
-    "message": "Effetti"
   },
   "p_ajustes": {
     "message": "Impostazioni"
@@ -536,9 +533,6 @@
   "p_ahora": {
     "message": "In riproduzione"
   },
-  "p_mas": {
-    "message": "Altre impostazioni"
-  },
   "p_pista": {
     "message": "Premi Q sul video e regola mentre suona."
   },
@@ -603,7 +597,7 @@
     "message": "Cerchio"
   },
   "p_visual_nota": {
-    "message": "Compare quando passi all'effetto, grigio e spento; esplode a colori quando torna l'originale e sparisce qualche secondo dopo. Con «Anche senza l'effetto» è su tutti i video, ma allora Frisson prende l'audio di ognuno e le altre estensioni audio (equalizzatori, amplificatori di volume) non possono usarlo contemporaneamente."
+    "message": "Grigio con l'effetto, si accende a colori quando torna l'originale."
   },
   "p_visual_siempre": {
     "message": "Anche senza l'effetto"
@@ -615,7 +609,7 @@
     "message": "Inizia ogni video con l'effetto"
   },
   "p_seguir": {
-    "message": "Quando YouTube passa da solo al video successivo, mantieni l'effetto"
+    "message": "Mantieni l'effetto se il video successivo parte da solo"
   },
   "p_avisos": {
     "message": "Avvisi sul video"
@@ -625,5 +619,110 @@
   },
   "b_abrir": {
     "message": "Apri Frisson"
+  },
+  "p_visual_siempre_t": {
+    "message": "Occupa l'audio di ogni video: equalizzatori e amplificatori non potranno usarlo."
+  },
+  "p_novedades": {
+    "message": "Novità"
+  },
+  "p_acerca": {
+    "message": "Informazioni"
+  },
+  "p_nuevo": {
+    "message": "Nuovo"
+  },
+  "p_aviso_novedad": {
+    "message": "Frisson è stato aggiornato: guarda le novità"
+  },
+  "p_version": {
+    "message": "Versione {v}"
+  },
+  "p_tienes": {
+    "message": "Hai la versione {v}."
+  },
+  "p_privacidad": {
+    "message": "Non raccoglie alcun dato: tutto avviene nel tuo browser."
+  },
+  "p_web": {
+    "message": "Sito web"
+  },
+  "p_opinar": {
+    "message": "Dicci cosa ne pensi"
+  },
+  "p_codigo": {
+    "message": "Codice sorgente"
+  },
+  "p_licencia": {
+    "message": "Licenza (GPL-3.0)"
+  },
+  "p_creditos": {
+    "message": "Icone: Lucide (ISC). Caratteri: Archivo, Instrument Serif e Schibsted Grotesk (OFL)."
+  },
+  "p_sitio": {
+    "message": "Posizione su YouTube"
+  },
+  "p_sitio_si": {
+    "message": "In alto a sinistra"
+  },
+  "p_sitio_sd": {
+    "message": "In alto a destra"
+  },
+  "p_sitio_ii": {
+    "message": "In basso a sinistra"
+  },
+  "p_sitio_id": {
+    "message": "In basso a destra"
+  },
+  "p_sitio_libre": {
+    "message": "Libera"
+  },
+  "p_sitio_nota": {
+    "message": "Trascina il pannello dall’alto per spostarlo, o tira il suo angolo per ridimensionarlo."
+  },
+  "b_asa": {
+    "message": "Ridimensiona il pannello (doppio clic: dimensione abituale)"
+  },
+  "nv_0_8_0": {
+    "message": "Le impostazioni si aprono in una finestrella accanto al pannello: non coprono più gli effetti.\nCon la tavolozza in alto cambi design (e colore, in Apparecchio) in un attimo.\nQui vedi le novità di ogni versione, con un avviso discreto quando c’è qualcosa.\nSu YouTube puoi portare il pannello in qualsiasi angolo o dove vuoi, e cambiarne la dimensione.\nTesti più brevi e facili da leggere.\nPiù facile da usare con tastiera e lettore di schermo, e il tasto Q si può disattivare."
+  },
+  "nv_0_7_0": {
+    "message": "Nuovo pannello, come un piccolo apparecchio: un tasto illustrato per ogni effetto, manopole per regolarlo e uno schermo che fa da interruttore.\nTre colori: alluminio, grafite e noce.\nAltri design tra cui scegliere: Classico, Curva e Pedale.\nSu YouTube il pannello esce dal pulsante rotondo e ci rientra. La puntina lo tiene aperto."
+  },
+  "nv_0_6_2": {
+    "message": "Il disegno sopra il video appare con l’effetto e sparisce qualche secondo dopo il ritorno dell’originale.\nPuoi tenerlo sempre visibile, o solo su YouTube Music."
+  },
+  "nv_0_6_1": {
+    "message": "Funziona in Chrome, Edge e Brave, oltre che in Firefox.\nQ cambia anche con il pannello di Frisson in primo piano."
+  },
+  "nv_0_6_0": {
+    "message": "Nuovo nome: Frisson.\nOra in 11 lingue: segue quella del tuo browser.\nOpzione per mantenere l’effetto quando YouTube avvia da solo il video successivo."
+  },
+  "nv_0_5_0": {
+    "message": "15 effetti in tre gruppi, ognuno con le sue regolazioni.\nUn disegno sopra il video: grigio con l’effetto, a colori quando torna l’originale."
+  },
+  "nv_0_4_0": {
+    "message": "Regolazioni per ogni suono, con nomi di cose reali (spessore del muro, distanza…).\nPulsante rotondo su YouTube che apre il pannello sopra il video."
+  },
+  "nv_0_1_0": {
+    "message": "Prima versione: premi Q e passa da un suono scadente alla qualità originale, senza stacchi."
+  },
+  "lang": {
+    "message": "it"
+  },
+  "p_teclaQ": {
+    "message": "Cambia con il tasto Q"
+  },
+  "p_tamano": {
+    "message": "Dimensione"
+  },
+  "p_tamano_p": {
+    "message": "Piccolo"
+  },
+  "p_tamano_m": {
+    "message": "Normale"
+  },
+  "p_tamano_g": {
+    "message": "Grande"
   }
 }

@@ -30,11 +30,12 @@ html { scrollbar-width: thin; scrollbar-color: var(--linea) transparent; }
 button { font: inherit; color: inherit; cursor: pointer; }
 :focus-visible { outline: 1px solid var(--oro); outline-offset: 3px; }
 
-header { display: flex; justify-content: space-between; align-items: baseline; }
+header { display: flex; align-items: baseline; gap: 2px; }
 .marca { font: italic 24px/1 var(--serif); letter-spacing: 0.01em; }
-#fijar, #cerrar { border: 0; padding: 2px 4px; background: none; color: var(--tenue); font-size: 14px; }
-#fijar { margin-left: auto; align-self: center; line-height: 0; }
-#fijar:hover, #cerrar:hover { color: var(--papel); }
+header button { align-self: center; border: 0; padding: 4px; background: none; color: var(--tenue); font-size: 14px; line-height: 0; }
+#cerrar { line-height: 1; }
+header button { min-width: 24px; min-height: 24px; }
+header button:hover, header button[aria-expanded='true'] { color: var(--papel); }
 /* La chincheta: tumbada, el panel se cierra al pulsar fuera; clavada, se queda abierto. */
 #fijar svg { transform: rotate(45deg); transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.5); }
 #fijar[aria-pressed='true'] { color: var(--oro); }
@@ -122,15 +123,9 @@ input[type='range']::-webkit-slider-thumb {
   -webkit-appearance: none; width: 3px; height: 22px; margin-top: -4px; border: 0; border-radius: 1px; background: var(--papel);
 }
 
-/* ── Más ajustes ─────────────────────────────────────────────────────────────────────────────── */
-details { margin-top: 20px; }
-summary {
-  display: flex; align-items: center; gap: 10px; cursor: pointer; list-style: none;
-  color: var(--tenue); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase;
-}
-summary::-webkit-details-marker { display: none; }
-summary::after { content: ''; flex: 1; height: 1px; background: var(--linea); }
-summary:hover, details[open] summary { color: var(--papel); }
+/* ── Cajones (comun.css) ─────────────────────────────────────────────────────────────────────── */
+:root { --c-fondo: var(--fondo); --c-texto: var(--papel); --c-tenue: var(--tenue); --c-linea: var(--linea); --c-acento: var(--oro); --c-hover: rgba(255, 255, 255, 0.06); }
+.cajon-cab span { font: italic 21px/1 var(--serif); }
 fieldset { margin: 14px 0 0; padding: 0; border: 0; }
 legend { padding: 0; margin-bottom: 4px; }
 .opciones { display: flex; gap: 14px; flex-wrap: wrap; }

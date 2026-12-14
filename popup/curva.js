@@ -77,15 +77,25 @@ function pintarMiniaturas() {
   }
 }
 
+// Mientras la lista está abierta, lo de debajo no se alcanza con el tabulador; al cerrarla, el foco vuelve al botón.
+const debajo = () => [document.getElementById('principal'), ...form.children].filter(el => !el.matches('.capa, .cajon'));
+const btnLista = document.getElementById('abrir-lista');
 function abrirCapa(id) {
   const capa = document.getElementById(id);
   capa.hidden = false;
   document.body.classList.add('con-capa');
+  for (const el of debajo()) el.inert = true;
+  btnLista.setAttribute('aria-expanded', 'true');
   (capa.querySelector('input:checked') || capa.querySelector('.volver')).focus();
 }
 function cerrarCapas() {
+  if (!document.body.classList.contains('con-capa')) return;
+  const desde = [...document.querySelectorAll('.capa')].some(c => c.contains(document.activeElement));
   for (const c of document.querySelectorAll('.capa')) c.hidden = true;
   document.body.classList.remove('con-capa');
+  for (const el of debajo()) el.inert = false;
+  btnLista.setAttribute('aria-expanded', 'false');
+  if (desde || document.activeElement === document.body) btnLista.focus();
 }
 
 // Una línea por octava y la del 0 (el sonido entero).
@@ -100,11 +110,8 @@ svgCurva.querySelector('.llano').setAttribute('d', `M0 ${(DB_MAX / (DB_MAX - DB_
 for (const [id, cual] of [['s-efecto', 'efecto'], ['s-original', 'original']]) {
   document.getElementById(id).addEventListener('click', () => { if (document.body.dataset.suena !== cual) cambiar(); });
 }
-document.getElementById('abrir-lista').addEventListener('click', () => abrirCapa('lista'));
-const btnAjustes = document.getElementById('abrir-ajustes');
-btnAjustes.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>';
-btnAjustes.addEventListener('click', () => abrirCapa('mas'));
-document.getElementById('cerrar').innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+btnLista.addEventListener('click', () => abrirCapa('lista'));
+document.getElementById('cerrar').replaceChildren(icono('cerrar', 18));
 for (const b of document.querySelectorAll('.volver')) b.addEventListener('click', cerrarCapas);
 // Con una pantalla abierta, Esc vuelve atrás (y no cierra el panel).
 addEventListener('keydown', e => {

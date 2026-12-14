@@ -29,12 +29,14 @@
   let estado = 'alta'; // lo que suena, o hacia lo que va
   let inicioPendiente = false; // «empezar en baja» en cuanto se pueda
   let fin = null; // { t, estado }: cuándo se acabó el último vídeo y cómo sonaba
+  let lengua = 'en'; // la de los textos (para los avisos sobre el vídeo)
 
   document.addEventListener('yfr:datos', e => {
     let d;
     try { d = JSON.parse(e.detail); } catch { return; }
     if (!d || !d.ajustes) return;
     if (d.textos) L.usarTextos(d.textos, d.idioma);
+    if (d.idioma) lengua = d.idioma;
     ajustes = L.migrar(d.ajustes);
     if (grafo && calidadAplicada !== JSON.stringify(calidadActual())) aplicarCalidad(grafo);
     planificar();
@@ -467,7 +469,7 @@
 
   window.addEventListener('keydown', e => {
     if (e.code !== 'KeyQ' || e.shiftKey || e.ctrlKey || e.altKey || e.metaKey || e.repeat) return;
-    if (!ajustes || !ajustes.activado) return;
+    if (!ajustes || !ajustes.activado || ajustes.teclaQ === false) return;
     const el = e.composedPath()[0];
     if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
     e.preventDefault();
@@ -637,12 +639,15 @@
     const sitio = document.fullscreenElement || document.querySelector('#movie_player, ytmusic-player') || document.body;
     if (!cartel) {
       cartel = document.createElement('div');
+      // Los lectores de pantalla lo leen al cambiar (lo de la Q en la página, sin el panel delante).
+      cartel.setAttribute('role', 'status');
       Object.assign(cartel.style, {
         top: '12px', left: '12px', zIndex: '2147483647', maxWidth: '70%',
         padding: '6px 11px', borderRadius: '8px', background: 'rgba(0, 0, 0, 0.72)', color: '#fff',
         font: '600 14px/1.35 Roboto, system-ui, sans-serif', pointerEvents: 'none', transition: 'opacity 0.25s',
       });
     }
+    cartel.lang = lengua;
     cartel.style.position = sitio === document.body ? 'fixed' : 'absolute';
     if (cartel.parentNode !== sitio) sitio.appendChild(cartel);
     cartel.textContent = texto;

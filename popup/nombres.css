@@ -18,7 +18,7 @@
 }
 .fx-pared { filter: blur(1.3px); opacity: 0.8; }
 .fx-auriculares { color: transparent; -webkit-text-stroke: 0.6px var(--sucio); transform: scale(0.82); letter-spacing: 0.08em; }
-.fx-coche { filter: blur(1px); transform: scaleY(1.1); animation: bombo 0.48s ease-out infinite; }
+.fx-coche { filter: blur(1px); transform: scaleY(1.1); animation: bombo 0.48s ease-out 10; }
 .fx-estadio { filter: blur(1.1px); text-shadow: 0.9em 0 3px rgba(143, 163, 184, 0.3); opacity: 0.85; }
 .fx-cueva {
   filter: blur(0.4px);
@@ -27,7 +27,7 @@
 }
 .fx-agua { filter: url(#f-agua) blur(0.5px); color: #7fa6c4; }
 .fx-vinilo { filter: url(#f-grano) blur(0.3px); color: #b9a483; }
-.fx-casete { filter: blur(0.5px); animation: cinta 2.6s ease-in-out infinite; }
+.fx-casete { filter: blur(0.5px); animation: cinta 2.6s ease-in-out 2; }
 .fx-8bits { font: bold 0.78em/1.65 ui-monospace, Consolas, monospace; letter-spacing: 0.02em; filter: url(#f-bloques2); }
 @keyframes bombo { 0% { translate: 0 1.5px; } 30%, 100% { translate: 0 0; } }
 @keyframes cinta {
@@ -35,4 +35,11 @@
   30% { translate: 0.6px 0.4px; skew: -1.5deg; }
   55% { translate: -0.5px -0.3px; skew: 1deg; }
   80% { translate: 0.3px 0; skew: -0.5deg; }
+}
+
+/* Quien pide más contraste ve los nombres limpios (el efecto también se nota en el sonido). Los que se mueven, paran
+   a los pocos segundos (arriba: 10 y 2 vueltas). */
+@media (prefers-contrast: more) {
+  .nombre .sucio { opacity: 0 !important; }
+  .nombre .limpio { opacity: 1 !important; }
 }

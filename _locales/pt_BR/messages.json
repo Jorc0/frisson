@@ -12,7 +12,7 @@
     "message": "▼ {nombre}"
   },
   "a_otra": {
-    "message": "Outra extensão já está usando o áudio deste vídeo (um equalizador ou um amplificador de volume?)"
+    "message": "Outra extensão (um equalizador?) já está usando o áudio deste vídeo"
   },
   "a_sinVideo": {
     "message": "Não tem nenhum vídeo nesta página"
@@ -63,7 +63,7 @@
     "message": "Vídeo comprimido"
   },
   "e_comprimido_d": {
-    "message": "Como um reupload de reupload: abafado e sem ar. Abaixo de 40 kbps, em mono."
+    "message": "Como um reupload de reupload: abafado e sem ar."
   },
   "c_comprimido_kbps": {
     "message": "Qualidade"
@@ -447,7 +447,7 @@
     "message": "estridente"
   },
   "p_permiso": {
-    "message": "O navegador não deixa a extensão entrar no YouTube até você dar permissão."
+    "message": "O Frisson precisa da sua permissão para funcionar no YouTube."
   },
   "p_permitir": {
     "message": "Permitir no YouTube"
@@ -463,9 +463,6 @@
   },
   "p_con": {
     "message": "Com efeito"
-  },
-  "p_efectos": {
-    "message": "Efeitos"
   },
   "p_ajustes": {
     "message": "Ajustes"
@@ -536,9 +533,6 @@
   "p_ahora": {
     "message": "Tocando agora"
   },
-  "p_mas": {
-    "message": "Mais ajustes"
-  },
   "p_pista": {
     "message": "Aperte Q no vídeo e vá ajustando enquanto toca."
   },
@@ -603,7 +597,7 @@
     "message": "Círculo"
   },
   "p_visual_nota": {
-    "message": "Aparece quando você passa para o efeito, cinza e apagado; explode em cores quando o original volta e some alguns segundos depois. Com “Também sem o efeito” fica em todos os vídeos, mas aí o Frisson assume o áudio de cada um e outras extensões de áudio (equalizadores, amplificadores de volume) não conseguem usá-lo ao mesmo tempo."
+    "message": "Cinza durante o efeito, ganha cor quando o original volta."
   },
   "p_visual_siempre": {
     "message": "Também sem o efeito"
@@ -615,7 +609,7 @@
     "message": "Começar cada vídeo com o efeito"
   },
   "p_seguir": {
-    "message": "Quando o YouTube passar sozinho para o próximo vídeo, manter o efeito"
+    "message": "Manter o efeito se o próximo vídeo começar sozinho"
   },
   "p_avisos": {
     "message": "Avisos sobre o vídeo"
@@ -625,5 +619,110 @@
   },
   "b_abrir": {
     "message": "Abrir o Frisson"
+  },
+  "p_visual_siempre_t": {
+    "message": "Ocupa o áudio de cada vídeo: equalizadores e amplificadores não conseguem usá-lo."
+  },
+  "p_novedades": {
+    "message": "Novidades"
+  },
+  "p_acerca": {
+    "message": "Sobre"
+  },
+  "p_nuevo": {
+    "message": "Novo"
+  },
+  "p_aviso_novedad": {
+    "message": "O Frisson foi atualizado: veja as novidades"
+  },
+  "p_version": {
+    "message": "Versão {v}"
+  },
+  "p_tienes": {
+    "message": "Você tem a versão {v}."
+  },
+  "p_privacidad": {
+    "message": "Não coleta nenhum dado: tudo acontece no seu navegador."
+  },
+  "p_web": {
+    "message": "Site"
+  },
+  "p_opinar": {
+    "message": "Conte o que achou"
+  },
+  "p_codigo": {
+    "message": "Código-fonte"
+  },
+  "p_licencia": {
+    "message": "Licença (GPL-3.0)"
+  },
+  "p_creditos": {
+    "message": "Ícones: Lucide (ISC). Fontes: Archivo, Instrument Serif e Schibsted Grotesk (OFL)."
+  },
+  "p_sitio": {
+    "message": "Posição no YouTube"
+  },
+  "p_sitio_si": {
+    "message": "Em cima à esquerda"
+  },
+  "p_sitio_sd": {
+    "message": "Em cima à direita"
+  },
+  "p_sitio_ii": {
+    "message": "Embaixo à esquerda"
+  },
+  "p_sitio_id": {
+    "message": "Embaixo à direita"
+  },
+  "p_sitio_libre": {
+    "message": "Livre"
+  },
+  "p_sitio_nota": {
+    "message": "Arraste o painel pela parte de cima para movê-lo, ou puxe o canto para mudar o tamanho."
+  },
+  "b_asa": {
+    "message": "Mudar o tamanho do painel (clique duplo: tamanho padrão)"
+  },
+  "nv_0_8_0": {
+    "message": "As configurações abrem numa janelinha ao lado do painel: não cobrem mais os efeitos.\nCom a paleta lá em cima você troca de design (e de cor, no Aparelho) num instante.\nAqui você vê o que cada versão traz, com um aviso discreto quando há novidade.\nNo YouTube, leve o painel para qualquer canto ou para onde quiser, e mude o tamanho.\nTextos mais curtos e fáceis de ler.\nMais fácil de usar com teclado e leitor de tela, e a tecla Q pode ser desativada."
+  },
+  "nv_0_7_0": {
+    "message": "Painel novo, como um aparelho: uma tecla com desenho para cada efeito, botões giratórios para ajustar e uma tela que funciona como interruptor.\nTrês cores: alumínio, grafite e nogueira.\nOutros designs para escolher: Clássico, Curva e Pedal.\nNo YouTube o painel sai do botão redondo e volta para ele. O alfinete o mantém aberto."
+  },
+  "nv_0_6_2": {
+    "message": "O desenho sobre o vídeo aparece com o efeito e some alguns segundos depois que o original volta.\nVocê pode deixá-lo sempre visível, ou só no YouTube Music."
+  },
+  "nv_0_6_1": {
+    "message": "Funciona no Chrome, Edge e Brave, além do Firefox.\nO Q também troca com o painel do Frisson na frente."
+  },
+  "nv_0_6_0": {
+    "message": "Novo nome: Frisson.\nAgora em 11 idiomas: segue o do seu navegador.\nOpção para manter o efeito quando o YouTube toca sozinho o próximo vídeo."
+  },
+  "nv_0_5_0": {
+    "message": "15 efeitos em três grupos, cada um com seus ajustes.\nUm desenho sobre o vídeo: cinza com o efeito, colorido quando o original volta."
+  },
+  "nv_0_4_0": {
+    "message": "Ajustes para cada som, com nomes de coisas reais (espessura da parede, distância…).\nBotão redondo no YouTube que abre o painel por cima do vídeo."
+  },
+  "nv_0_1_0": {
+    "message": "Primeira versão: aperte Q e passe de som ruim para a qualidade original, sem cortes."
+  },
+  "lang": {
+    "message": "pt-BR"
+  },
+  "p_teclaQ": {
+    "message": "Alternar com a tecla Q"
+  },
+  "p_tamano": {
+    "message": "Tamanho"
+  },
+  "p_tamano_p": {
+    "message": "Pequeno"
+  },
+  "p_tamano_m": {
+    "message": "Normal"
+  },
+  "p_tamano_g": {
+    "message": "Grande"
   }
 }

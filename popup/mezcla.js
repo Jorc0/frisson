@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 Jorc0
 // El aparato (diseño de serie): pantalla con los vellos, interruptor «Con efecto | Original», teclas con dibujo
-// y perillas, y dos pestañas, «Efectos | Ajustes». Lo común está en nucleo.js.
+// y perillas. Los ajustes y lo demás común están en nucleo.js.
 const txtEstado = document.getElementById('estado');
 const btnCambiar = document.getElementById('cambiar');
 const btnEfecto = document.getElementById('s-efecto');
@@ -15,26 +15,6 @@ txtElegido.append(nuevoNombre('', null));
 function letrero(clave) {
   pintarNombre(txtElegido.firstChild, L.nombreDe(clave), clave);
   txtElegido.classList.toggle('vista', clave !== elegida());
-}
-
-// Pestañas «Efectos | Ajustes» (con las flechas se pasa de una a otra, como manda el patrón de pestañas).
-const pestanas = [...document.querySelectorAll('[role=tab]')];
-function abrirPestana(p) {
-  for (const b of pestanas) {
-    const esta = b === p;
-    b.setAttribute('aria-selected', String(esta));
-    b.tabIndex = esta ? 0 : -1;
-    document.getElementById(b.getAttribute('aria-controls')).hidden = !esta;
-  }
-}
-for (const p of pestanas) {
-  p.addEventListener('click', () => abrirPestana(p));
-  p.addEventListener('keydown', e => {
-    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-    const otra = pestanas[(pestanas.indexOf(p) + 1) % pestanas.length];
-    abrirPestana(otra);
-    otra.focus();
-  });
 }
 
 // ── La pantalla ───────────────────────────────────────────────────────────────────────────────────
@@ -72,6 +52,8 @@ function medir() {
   }
 }
 
+// Cuándo se movió algo por última vez: la brisa se va calmando y a los 5 s para (nada se mueve sin fin).
+let soplo = performance.now();
 // Ponerlos de punta (original) o tumbarlos en 'dur' segundos; la ola cruza la pantalla en ese tiempo.
 function erizar(dur) {
   const ahora = performance.now();
@@ -81,12 +63,14 @@ function erizar(dur) {
     p.dur = quieto.matches ? 0 : dur * 550 * (0.8 + 0.4 * Math.sin(p.fase));
   }
   tau = quieto.matches ? 0 : dur * 300;
+  soplo = ahora;
   if (!animando) animando = requestAnimationFrame(dibujar);
 }
 function recalcular(dur) {
   if (!actual) return;
   paso = respuesta(elegida(), actual.controles[elegida()]).db.map(db => Math.min(1, Math.max(0, 1 + db / 36)));
   tau = quieto.matches ? 0 : dur * 300;
+  soplo = performance.now();
   if (!animando) animando = requestAnimationFrame(dibujar);
 }
 
@@ -103,6 +87,7 @@ function dibujar(ahora) {
   antes = ahora;
   const k = tau ? 1 - Math.exp(-dt / tau) : 1;
   let moviendose = false;
+  const viento = quieto.matches ? 0 : Math.max(0, 1 - (ahora - soplo) / 5000);
   for (let i = 0; i < N; i++) {
     const meta = original ? 1 : paso[i];
     linea[i] += (meta - linea[i]) * k;
@@ -116,8 +101,8 @@ function dibujar(ahora) {
     const f = p.dur ? Math.min(1, Math.max(0, (ahora - p.inicio) / p.dur)) : 1;
     if (f < 1) moviendose = true;
     p.v = p.v0 + ((original ? 1 : 0) - p.v0) * suave(f);
-    // Tumbado: 75°; de punta: casi recto. En reposo se mecen un poco, como con aire.
-    const brisa = quieto.matches ? 0 : Math.sin(ahora / 900 + p.fase) * (0.05 - 0.03 * p.v);
+    // Tumbado: 75°; de punta: casi recto. Tras un cambio se mecen un poco, como con aire.
+    const brisa = Math.sin(ahora / 900 + p.fase) * (0.05 - 0.03 * p.v) * viento;
     const angulo = (1 - p.v) * 1.3 + p.curva * 0.15 + brisa;
     const largo = p.largo * (0.7 + 0.3 * p.v);
     const punta = [p.x + Math.sin(angulo) * largo, base - Math.cos(angulo) * largo];
@@ -143,8 +128,8 @@ function dibujar(ahora) {
   pincel.fillStyle = `rgba(${r}, ${g}, ${b}, 0.1)`;
   pincel.fill();
 
-  // La brisa no para mientras se ve; sin movimiento, se para en cuanto todo llega.
-  if (moviendose || !quieto.matches) animando = requestAnimationFrame(dibujar);
+  // Se sigue dibujando mientras algo se mueve (también la brisa, que se calma sola).
+  if (moviendose || viento > 0) animando = requestAnimationFrame(dibujar);
   else antes = 0;
 }
 

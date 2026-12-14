@@ -12,7 +12,7 @@
     "message": "▼ {nombre}"
   },
   "a_otra": {
-    "message": "別の拡張機能がすでにこの動画の音声を使っています（イコライザーか音量ブースター？）"
+    "message": "別の拡張機能（イコライザー？）がすでにこの動画の音声を使っています"
   },
   "a_sinVideo": {
     "message": "このページには動画がありません"
@@ -63,7 +63,7 @@
     "message": "圧縮しすぎた動画"
   },
   "e_comprimido_d": {
-    "message": "転載の転載みたいに、こもって息苦しい音。40 kbps以下、モノラル。"
+    "message": "転載の転載みたいに、こもって息苦しい音。"
   },
   "c_comprimido_kbps": {
     "message": "音質"
@@ -447,7 +447,7 @@
     "message": "キンキン"
   },
   "p_permiso": {
-    "message": "許可するまで、ブラウザはこの拡張機能をYouTubeに入れてくれません。"
+    "message": "FrissonをYouTubeで動かすには、許可が必要です。"
   },
   "p_permitir": {
     "message": "YouTubeで許可"
@@ -463,9 +463,6 @@
   },
   "p_con": {
     "message": "エフェクトあり"
-  },
-  "p_efectos": {
-    "message": "エフェクト"
   },
   "p_ajustes": {
     "message": "設定"
@@ -536,9 +533,6 @@
   "p_ahora": {
     "message": "再生中"
   },
-  "p_mas": {
-    "message": "詳細設定"
-  },
   "p_pista": {
     "message": "動画の上でQを押して、聴きながら調整してみて。"
   },
@@ -603,7 +597,7 @@
     "message": "円"
   },
   "p_visual_nota": {
-    "message": "エフェクトに切り替えると灰色でくすんだ姿で現れ、元の音に戻るとパッと色づき、数秒後に消えます。「エフェクトなしでも表示」をオンにするとすべての動画に出ますが、そのぶんFrissonが各動画の音声を引き受けるので、ほかの音声系の拡張機能（イコライザーや音量ブースター）は同時に使えません。"
+    "message": "エフェクト中は灰色、元の音に戻るとパッと色づきます。"
   },
   "p_visual_siempre": {
     "message": "エフェクトなしでも表示"
@@ -615,7 +609,7 @@
     "message": "どの動画もエフェクトから始める"
   },
   "p_seguir": {
-    "message": "YouTubeが次の動画を自動再生しても、エフェクトをかけたままにする"
+    "message": "次の動画が自動で始まっても、エフェクトのまま"
   },
   "p_avisos": {
     "message": "動画上の通知"
@@ -625,5 +619,110 @@
   },
   "b_abrir": {
     "message": "Frissonを開く"
+  },
+  "p_visual_siempre_t": {
+    "message": "すべての動画の音声を使うため、イコライザーや音量ブースターは同時に使えません。"
+  },
+  "p_novedades": {
+    "message": "新しい機能"
+  },
+  "p_acerca": {
+    "message": "このアプリについて"
+  },
+  "p_nuevo": {
+    "message": "新着"
+  },
+  "p_aviso_novedad": {
+    "message": "Frisson が更新されました。新しい機能を見る"
+  },
+  "p_version": {
+    "message": "バージョン {v}"
+  },
+  "p_tienes": {
+    "message": "お使いのバージョンは {v} です。"
+  },
+  "p_privacidad": {
+    "message": "データは一切集めません。すべてブラウザの中で動きます。"
+  },
+  "p_web": {
+    "message": "ウェブサイト"
+  },
+  "p_opinar": {
+    "message": "感想を送る"
+  },
+  "p_codigo": {
+    "message": "ソースコード"
+  },
+  "p_licencia": {
+    "message": "ライセンス (GPL-3.0)"
+  },
+  "p_creditos": {
+    "message": "アイコン: Lucide (ISC)。フォント: Archivo、Instrument Serif、Schibsted Grotesk (OFL)。"
+  },
+  "p_sitio": {
+    "message": "YouTube での位置"
+  },
+  "p_sitio_si": {
+    "message": "左上"
+  },
+  "p_sitio_sd": {
+    "message": "右上"
+  },
+  "p_sitio_ii": {
+    "message": "左下"
+  },
+  "p_sitio_id": {
+    "message": "右下"
+  },
+  "p_sitio_libre": {
+    "message": "自由"
+  },
+  "p_sitio_nota": {
+    "message": "上の部分をドラッグして移動、角を引っぱると大きさを変えられます。"
+  },
+  "b_asa": {
+    "message": "パネルの大きさを変える（ダブルクリックで元に戻す）"
+  },
+  "nv_0_8_0": {
+    "message": "設定はパネルの横の小さなウィンドウで開き、エフェクトを隠さなくなりました。\n上のパレットで、デザイン（機材では色も）をすぐに切り替えられます。\n各バージョンの新機能をここで確認できます。新しいことがあると控えめにお知らせします。\nYouTube では、パネルを好きな角や場所に動かし、大きさも変えられます。\n文章を短く、読みやすくしました。\nキーボードやスクリーンリーダーで使いやすくなり、Q キーをオフにできるようになりました。"
+  },
+  "nv_0_7_0": {
+    "message": "小さな機材のような新しいパネル：エフェクトごとに絵のついたキー、調整用のつまみ、スイッチになる画面。\n色は3つ：アルミ、グラファイト、ウォルナット。\nほかのデザインも選べます：クラシック、カーブ、ペダル。\nYouTube ではパネルが丸いボタンから開き、ボタンに戻ります。ピンで開いたままにできます。"
+  },
+  "nv_0_6_2": {
+    "message": "動画の上の絵はエフェクトと一緒に現れ、元の音に戻って数秒後に消えます。\n常に表示することも、YouTube Music だけで表示することもできます。"
+  },
+  "nv_0_6_1": {
+    "message": "Firefox に加えて Chrome、Edge、Brave でも動きます。\nFrisson のパネルが前面にあっても Q で切り替えられます。"
+  },
+  "nv_0_6_0": {
+    "message": "新しい名前：Frisson。\n11 の言語に対応し、ブラウザの言語に合わせます。\nYouTube が次の動画を自動再生しても、エフェクトをそのままにできるオプション。"
+  },
+  "nv_0_5_0": {
+    "message": "3 つのグループに 15 のエフェクト。それぞれに調整があります。\n動画の上に絵：エフェクト中はグレー、元の音に戻るとカラーに。"
+  },
+  "nv_0_4_0": {
+    "message": "音ごとの調整。名前は身近なものから（壁の厚さ、距離…）。\nYouTube に丸いボタン：動画の上にパネルを開きます。"
+  },
+  "nv_0_1_0": {
+    "message": "最初のバージョン：Q を押すと、悪い音から元の音質へ途切れずに切り替わります。"
+  },
+  "lang": {
+    "message": "ja"
+  },
+  "p_teclaQ": {
+    "message": "Q キーで切り替える"
+  },
+  "p_tamano": {
+    "message": "大きさ"
+  },
+  "p_tamano_p": {
+    "message": "小"
+  },
+  "p_tamano_m": {
+    "message": "標準"
+  },
+  "p_tamano_g": {
+    "message": "大"
   }
 }

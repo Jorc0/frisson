@@ -15,7 +15,7 @@
     "description": "{nombre} is the effect name. Keep {nombre} as is."
   },
   "a_otra": {
-    "message": "Another extension is already using this video's audio (an equalizer or a volume booster?)"
+    "message": "Another extension (an equalizer?) is already using this video's audio"
   },
   "a_sinVideo": {
     "message": "There is no video on this page"
@@ -76,7 +76,7 @@
     "description": "Effect name: short, evocative."
   },
   "e_comprimido_d": {
-    "message": "Like a re-upload of a re-upload: dull and airless. Below 40 kbps, in mono."
+    "message": "Like a re-upload of a re-upload: dull and airless."
   },
   "c_comprimido_kbps": {
     "message": "Quality",
@@ -573,7 +573,7 @@
     "description": "Slider: label at the maximum end. Very short."
   },
   "p_permiso": {
-    "message": "Your browser won't let the extension into YouTube until you allow it."
+    "message": "Frisson needs your permission to work on YouTube."
   },
   "p_permitir": {
     "message": "Allow on YouTube"
@@ -590,9 +590,6 @@
   },
   "p_con": {
     "message": "With effect"
-  },
-  "p_efectos": {
-    "message": "Effects"
   },
   "p_ajustes": {
     "message": "Settings"
@@ -664,9 +661,6 @@
     "message": "Now playing",
     "description": "Small label above the name of what is sounding now."
   },
-  "p_mas": {
-    "message": "More settings"
-  },
   "p_pista": {
     "message": "Press Q on the video and tweak it while it plays."
   },
@@ -735,7 +729,7 @@
     "message": "Circle"
   },
   "p_visual_nota": {
-    "message": "It appears when you switch to the effect, grey and dull, bursts into colour when the original comes back and fades out a few seconds later. With “Also without the effect” it's on every video, but Frisson then takes over each video's audio and other audio extensions (equalizers, volume boosters) can't use it at the same time."
+    "message": "Grey during the effect, it lights up in colour when the original comes back."
   },
   "p_visual_siempre": {
     "message": "Also without the effect"
@@ -747,7 +741,7 @@
     "message": "Start every video with the effect"
   },
   "p_seguir": {
-    "message": "When YouTube autoplays the next video, keep the effect on"
+    "message": "Keep the effect when the next video autoplays"
   },
   "p_avisos": {
     "message": "Notices over the video"
@@ -757,5 +751,110 @@
   },
   "b_abrir": {
     "message": "Open Frisson"
+  },
+  "p_visual_siempre_t": {
+    "message": "Takes every video's audio, so equalizers and volume boosters can't use it."
+  },
+  "p_novedades": {
+    "message": "What’s new"
+  },
+  "p_acerca": {
+    "message": "About"
+  },
+  "p_nuevo": {
+    "message": "New"
+  },
+  "p_aviso_novedad": {
+    "message": "Frisson has been updated: see what’s new"
+  },
+  "p_version": {
+    "message": "Version {v}"
+  },
+  "p_tienes": {
+    "message": "You have version {v}."
+  },
+  "p_privacidad": {
+    "message": "Collects no data: everything happens in your browser."
+  },
+  "p_web": {
+    "message": "Website"
+  },
+  "p_opinar": {
+    "message": "Tell us what you think"
+  },
+  "p_codigo": {
+    "message": "Source code"
+  },
+  "p_licencia": {
+    "message": "License (GPL-3.0)"
+  },
+  "p_creditos": {
+    "message": "Icons: Lucide (ISC). Fonts: Archivo, Instrument Serif and Schibsted Grotesk (OFL)."
+  },
+  "p_sitio": {
+    "message": "Place on YouTube"
+  },
+  "p_sitio_si": {
+    "message": "Top left"
+  },
+  "p_sitio_sd": {
+    "message": "Top right"
+  },
+  "p_sitio_ii": {
+    "message": "Bottom left"
+  },
+  "p_sitio_id": {
+    "message": "Bottom right"
+  },
+  "p_sitio_libre": {
+    "message": "Anywhere"
+  },
+  "p_sitio_nota": {
+    "message": "Drag the panel by its top to move it, or pull its corner to resize it."
+  },
+  "b_asa": {
+    "message": "Resize the panel (double-click: usual size)"
+  },
+  "nv_0_8_0": {
+    "message": "Settings open in a small window beside the panel, so they never cover the effects.\nThe palette at the top switches design (and colour, in Device) in a moment.\nThis list shows what each version brings, with a discreet notice when there is something new.\nOn YouTube, put the panel in any corner or wherever you like, and change its size.\nShorter, easier texts.\nEasier to use with the keyboard and screen readers, and the Q key can be turned off."
+  },
+  "nv_0_7_0": {
+    "message": "New panel, like a small device: a key with a drawing for each effect, knobs to adjust it and a screen that works as the switch.\nThree colours for it: aluminum, graphite and walnut.\nOther designs to choose from: Classic, Curve and Pedal.\nOn YouTube the panel grows out of the round button and goes back into it. The pin keeps it open."
+  },
+  "nv_0_6_2": {
+    "message": "The drawing over the video appears with the effect and fades a few seconds after the original comes back.\nYou can keep it always on, or show it only on YouTube Music."
+  },
+  "nv_0_6_1": {
+    "message": "Works in Chrome, Edge and Brave as well as Firefox.\nQ also switches while the Frisson panel is in front."
+  },
+  "nv_0_6_0": {
+    "message": "New name: Frisson.\nNow in 11 languages; it follows your browser’s.\nOption to keep the effect when YouTube plays the next video by itself."
+  },
+  "nv_0_5_0": {
+    "message": "15 effects in three groups, each with its own controls.\nA drawing over the video: grey with the effect, in colour when the original comes back."
+  },
+  "nv_0_4_0": {
+    "message": "Controls for each sound, named after real things (wall thickness, distance…).\nRound button on the YouTube page that opens the panel over the video."
+  },
+  "nv_0_1_0": {
+    "message": "First version: press Q and go from bad sound to the original quality, with no cut."
+  },
+  "lang": {
+    "message": "en"
+  },
+  "p_teclaQ": {
+    "message": "Switch with the Q key"
+  },
+  "p_tamano": {
+    "message": "Size"
+  },
+  "p_tamano_p": {
+    "message": "Small"
+  },
+  "p_tamano_m": {
+    "message": "Normal"
+  },
+  "p_tamano_g": {
+    "message": "Large"
   }
 }

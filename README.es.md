@@ -38,7 +38,7 @@ Ese salto es una forma clásica de provocar *[frisson](https://es.wikipedia.org/
 
 El sonido estropeado es a propósito: es el «antes» que hace que el «después» llegue. Funciona mejor con una canción que conozcas bien, justo antes del estribillo o del drop.
 
-![El panel: el efecto, sus controles y el vello que se eriza cuando se abre el sonido](docs/images/panel.es.png)
+![Dos vistas del panel. A la izquierda, el efecto «Vídeo comprimido» puesto, con su nombre borroso en la pantalla oscura. A la derecha, ha vuelto el sonido original, la pantalla se llena de líneas doradas y los ajustes están abiertos en un cajón al lado del panel, así que los efectos siguen a la vista](docs/images/panel.es.png)
 
 ## Efectos
 
@@ -60,7 +60,10 @@ Cada efecto tiene sus deslizadores, con el nombre de lo que cambiarías en la vi
 - **Empezar cada vídeo con el efecto**, para que la siguiente canción ya sea «antes».
 - **Seguir con el efecto cuando YouTube pasa solo al siguiente vídeo** (desactivado de serie). Solo cuenta cuando el vídeo se acaba solo; si eliges otro a mano, empieza en calidad original.
 - El volumen del efecto, los avisos sobre el vídeo y el botón redondo de la página se pueden ajustar o quitar. El panel que abre ese botón se cierra al pulsar fuera, salvo que lo claves con la chincheta.
-- **Diseño:** cuatro paneles para elegir: *Aparato* (teclas y perillas, en aluminio, grafito o nogal), *Clásico* (cada efecto escrito como suena), *Curva* (una gráfica de lo que el efecto le quita al sonido) y *Pedal* (un pedal de guitarra con su pulsador).
+- **Sitio en YouTube:** el botón redondo y su panel pueden ir en cualquier esquina (el panel se abre hacia el centro) o donde los arrastres, por el botón o por la parte de arriba del panel. Tirando de la esquina libre del panel lo haces más grande o más pequeño.
+- **Diseño:** cuatro paneles para elegir: *Aparato* (teclas y perillas, en aluminio, grafito o nogal), *Clásico* (cada efecto escrito como suena), *Curva* (una gráfica de lo que el efecto le quita al sonido) y *Pedal* (un pedal de guitarra con su pulsador). El botón de la paleta, arriba en el panel, cambia de uno a otro con un clic.
+
+Los ajustes se abren en un cajón al lado del panel (la rueda dentada de arriba), junto a *Novedades* y *Acerca de*. Tras una actualización, una etiqueta «Nuevo» junto al nombre avisa de lo que ha cambiado.
 
 En English, Español, Português (Brasil), Français, Deutsch, Italiano, Русский, हिन्दी, 日本語, 한국어 y 简体中文. El panel sale en el idioma del navegador.
 

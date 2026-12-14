@@ -34,6 +34,8 @@ function medir() {
 }
 
 let objetivo = 0;
+// Cuándo se movió algo por última vez: la brisa se va calmando y a los 5 s para (nada se mueve sin fin).
+let soplo = performance.now();
 // Ponerlos de punta (1) o tumbarlos (0) en 'dur' segundos; la ola cruza el panel en ese tiempo.
 function erizar(hacia, dur) {
   if (hacia === objetivo) return;
@@ -44,6 +46,7 @@ function erizar(hacia, dur) {
     p.inicio = ahora + (quieto.matches ? 0 : (p.x / ancho) * dur * 450);
     p.dur = quieto.matches ? 0 : dur * 550 * (0.8 + 0.4 * Math.sin(p.fase));
   }
+  soplo = ahora;
   if (!animando) animando = requestAnimationFrame(dibujar);
 }
 
@@ -57,13 +60,14 @@ function dibujar(ahora) {
   pincel.clearRect(0, 0, ancho, alto);
   const base = alto - 1.5;
   let moviendose = false;
+  const viento = quieto.matches ? 0 : Math.max(0, 1 - (ahora - soplo) / 5000);
   pincel.lineCap = 'round';
   for (const p of pelos) {
     const f = p.dur ? Math.min(1, Math.max(0, (ahora - p.inicio) / p.dur)) : 1;
     if (f < 1) moviendose = true;
     p.v = p.v0 + (objetivo - p.v0) * suave(f);
-    // Tumbado: 72°; de punta: casi recto. En reposo se mecen un poco, como con aire.
-    const brisa = quieto.matches ? 0 : Math.sin(ahora / 900 + p.fase) * (0.05 - 0.03 * p.v);
+    // Tumbado: 72°; de punta: casi recto. Tras un cambio se mecen un poco, como con aire.
+    const brisa = Math.sin(ahora / 900 + p.fase) * (0.05 - 0.03 * p.v) * viento;
     const angulo = (1 - p.v) * 1.26 + p.curva * 0.15 + brisa;
     const largo = p.largo * (0.8 + 0.2 * p.v);
     const punta = [p.x + Math.sin(angulo) * largo, base - Math.cos(angulo) * largo];
@@ -78,7 +82,7 @@ function dibujar(ahora) {
   }
   pincel.fillStyle = '#2b2824';
   pincel.fillRect(0, base, ancho, 1);
-  if (moviendose || !quieto.matches) animando = requestAnimationFrame(dibujar);
+  if (moviendose || viento > 0) animando = requestAnimationFrame(dibujar);
 }
 
 medir();

@@ -38,7 +38,7 @@ That jump is a classic way to get *[frisson](https://en.wikipedia.org/wiki/Friss
 
 The degraded sound is on purpose: it is the "before" that makes the "after" hit. It works best with a song you know well, just before the chorus or the drop.
 
-![The panel: the effect, its controls and the hair that stands up when the sound opens](docs/images/panel.png)
+![Two views of the panel. Left: the «Compressed video» effect is on, its name blurred on the dark screen. Right: the original sound is back, gold lines fill the screen, and the settings are open in a drawer beside the panel, so the effects stay in view](docs/images/panel.png)
 
 ## Effects
 
@@ -60,7 +60,10 @@ Every effect has its own sliders, named after what you would change in real life
 - **Start every video with the effect**, so the next song is already "before".
 - **Keep the effect when YouTube autoplays the next video** (off by default). Only applies when a video ends on its own; picking another video by hand always starts in full quality.
 - Effect volume, short notices over the video, and the round on-page button can be adjusted or turned off. The panel opened from that button closes when you click outside it, unless you pin it open.
-- **Design:** four panels to choose from: *Device* (keys and knobs, in aluminum, graphite or walnut), *Classic* (each effect written the way it sounds), *Curve* (a graph of what the effect takes away from the sound) and *Pedal* (a guitar pedal with its footswitch).
+- **Place on YouTube:** the round button and its panel can sit in any corner (the panel opens towards the middle) or anywhere you drag them, by the button or by the panel's top. Pull the panel's free corner to make it bigger or smaller.
+- **Design:** four panels to choose from: *Device* (keys and knobs, in aluminum, graphite or walnut), *Classic* (each effect written the way it sounds), *Curve* (a graph of what the effect takes away from the sound) and *Pedal* (a guitar pedal with its footswitch). The palette button at the top of the panel switches between them in one click.
+
+Settings open in a drawer beside the panel (the gear at the top), next to *What's new* and *About*. After an update, a small «New» tag next to the name points to what changed.
 
 Available in English, Español, Português (Brasil), Français, Deutsch, Italiano, Русский, हिन्दी, 日本語, 한국어 and 简体中文. The panel follows the browser language.
 

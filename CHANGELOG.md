@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.8.0
+
+- Settings open in a drawer beside the panel instead of replacing it, so the effects stay in view. The gear at the top opens it in every design.
+- Palette button at the top: switch design (and, in Device, its colour) without going into settings.
+- What's new and About, in the same drawer. After an update, a discreet «New» pill appears next to the name until you look.
+- On the YouTube page the panel can go in any corner (it opens towards the centre) or anywhere: drag the round button or the panel's top. Pull its free corner to resize it (double-click: usual size), or pick Small, Normal or Large. Settings → Place on YouTube.
+- Shorter texts in the panel.
+- Accessibility:
+  - Screen readers hear what is playing only when it changes, and slider values with their units.
+  - Knobs also turn with a click: top half up, bottom half down.
+  - New setting to turn off the Q key.
+  - Focus no longer gets lost when closing the panel, the effect list in *Curve* or after changing design from settings.
+  - The panel closes when you Tab out of it to YouTube, unless it is pinned.
+  - In a narrow window or at high zoom, the settings drawer opens over the panel instead of off-screen.
+  - Better contrast for faint texts.
+  - With «more contrast» set in the system, effect names show clean.
+  - Moving decorations stop after a few seconds.
+
 ## 0.7.1
 
 - Needs Firefox 140 or later (it was 128). Firefox 140 is the first that reads the line where Frisson declares it collects no data.

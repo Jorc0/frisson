@@ -12,7 +12,7 @@
     "message": "▼ {nombre}"
   },
   "a_otra": {
-    "message": "Eine andere Erweiterung nutzt schon den Ton dieses Videos (ein Equalizer oder Lautstärke-Booster?)"
+    "message": "Eine andere Erweiterung (ein Equalizer?) nutzt schon den Ton dieses Videos"
   },
   "a_sinVideo": {
     "message": "Auf dieser Seite gibt es kein Video"
@@ -63,7 +63,7 @@
     "message": "Komprimiertes Video"
   },
   "e_comprimido_d": {
-    "message": "Wie ein Reupload vom Reupload: dumpf und ohne Luft. Unter 40 kbit/s, in Mono."
+    "message": "Wie ein Reupload vom Reupload: dumpf und ohne Luft."
   },
   "c_comprimido_kbps": {
     "message": "Qualität"
@@ -447,7 +447,7 @@
     "message": "schrill"
   },
   "p_permiso": {
-    "message": "Dein Browser lässt die Erweiterung erst auf YouTube, wenn du es erlaubst."
+    "message": "Frisson braucht deine Erlaubnis, um auf YouTube zu laufen."
   },
   "p_permitir": {
     "message": "Auf YouTube erlauben"
@@ -463,9 +463,6 @@
   },
   "p_con": {
     "message": "Mit Effekt"
-  },
-  "p_efectos": {
-    "message": "Effekte"
   },
   "p_ajustes": {
     "message": "Einstellungen"
@@ -536,9 +533,6 @@
   "p_ahora": {
     "message": "Läuft gerade"
   },
-  "p_mas": {
-    "message": "Mehr Einstellungen"
-  },
   "p_pista": {
     "message": "Drück Q im Video und stell den Effekt ein, während er läuft."
   },
@@ -603,7 +597,7 @@
     "message": "Kreis"
   },
   "p_visual_nota": {
-    "message": "Sie erscheint, sobald du zum Effekt wechselst, grau und blass; wenn das Original zurückkommt, explodiert sie in Farbe und verschwindet ein paar Sekunden später. Mit „Auch ohne Effekt“ ist sie bei jedem Video da, aber dann übernimmt Frisson den Ton jedes Videos, sodass andere Audio-Erweiterungen (Equalizer, Lautstärke-Booster) ihn nicht gleichzeitig nutzen können."
+    "message": "Beim Effekt grau, leuchtet sie bunt auf, sobald das Original zurückkommt."
   },
   "p_visual_siempre": {
     "message": "Auch ohne Effekt"
@@ -615,7 +609,7 @@
     "message": "Jedes Video mit dem Effekt starten"
   },
   "p_seguir": {
-    "message": "Wenn YouTube automatisch das nächste Video abspielt, Effekt beibehalten"
+    "message": "Effekt behalten, wenn das nächste Video von selbst startet"
   },
   "p_avisos": {
     "message": "Hinweise über dem Video"
@@ -625,5 +619,110 @@
   },
   "b_abrir": {
     "message": "Frisson öffnen"
+  },
+  "p_visual_siempre_t": {
+    "message": "Belegt den Ton jedes Videos – Equalizer und Lautstärke-Booster gehen dann nicht."
+  },
+  "p_novedades": {
+    "message": "Neuigkeiten"
+  },
+  "p_acerca": {
+    "message": "Über"
+  },
+  "p_nuevo": {
+    "message": "Neu"
+  },
+  "p_aviso_novedad": {
+    "message": "Frisson wurde aktualisiert: sieh dir die Neuigkeiten an"
+  },
+  "p_version": {
+    "message": "Version {v}"
+  },
+  "p_tienes": {
+    "message": "Du hast Version {v}."
+  },
+  "p_privacidad": {
+    "message": "Sammelt keine Daten: Alles passiert in deinem Browser."
+  },
+  "p_web": {
+    "message": "Webseite"
+  },
+  "p_opinar": {
+    "message": "Sag uns deine Meinung"
+  },
+  "p_codigo": {
+    "message": "Quellcode"
+  },
+  "p_licencia": {
+    "message": "Lizenz (GPL-3.0)"
+  },
+  "p_creditos": {
+    "message": "Symbole: Lucide (ISC). Schriften: Archivo, Instrument Serif und Schibsted Grotesk (OFL)."
+  },
+  "p_sitio": {
+    "message": "Platz auf YouTube"
+  },
+  "p_sitio_si": {
+    "message": "Oben links"
+  },
+  "p_sitio_sd": {
+    "message": "Oben rechts"
+  },
+  "p_sitio_ii": {
+    "message": "Unten links"
+  },
+  "p_sitio_id": {
+    "message": "Unten rechts"
+  },
+  "p_sitio_libre": {
+    "message": "Frei"
+  },
+  "p_sitio_nota": {
+    "message": "Zieh das Panel oben, um es zu verschieben, oder an seiner Ecke, um die Größe zu ändern."
+  },
+  "b_asa": {
+    "message": "Größe des Panels ändern (Doppelklick: Standardgröße)"
+  },
+  "nv_0_8_0": {
+    "message": "Die Einstellungen öffnen sich in einem kleinen Fenster neben dem Panel und verdecken die Effekte nicht mehr.\nMit der Palette oben wechselst du schnell das Design (und bei Gerät die Farbe).\nHier siehst du, was jede Version bringt, mit einem dezenten Hinweis, wenn es Neues gibt.\nAuf YouTube kannst du das Panel in jede Ecke oder an jeden Platz schieben und seine Größe ändern.\nKürzere, leichter lesbare Texte.\nEinfacher mit Tastatur und Screenreader zu bedienen, und die Taste Q lässt sich abschalten."
+  },
+  "nv_0_7_0": {
+    "message": "Neues Panel wie ein kleines Gerät: eine Taste mit Bild für jeden Effekt, Drehknöpfe zum Einstellen und ein Bildschirm, der als Schalter dient.\nDrei Farben dafür: Aluminium, Graphit und Nussbaum.\nWeitere Designs zur Wahl: Klassisch, Kurve und Pedal.\nAuf YouTube wächst das Panel aus dem runden Knopf und kehrt in ihn zurück. Mit der Nadel bleibt es offen."
+  },
+  "nv_0_6_2": {
+    "message": "Die Grafik über dem Video erscheint mit dem Effekt und verschwindet ein paar Sekunden nach der Rückkehr des Originals.\nDu kannst sie immer zeigen oder nur auf YouTube Music."
+  },
+  "nv_0_6_1": {
+    "message": "Funktioniert in Chrome, Edge und Brave sowie in Firefox.\nQ schaltet auch um, wenn das Frisson-Panel vorne ist."
+  },
+  "nv_0_6_0": {
+    "message": "Neuer Name: Frisson.\nJetzt in 11 Sprachen: Es folgt der deines Browsers.\nOption, den Effekt zu behalten, wenn YouTube das nächste Video von selbst abspielt."
+  },
+  "nv_0_5_0": {
+    "message": "15 Effekte in drei Gruppen, jeder mit eigenen Reglern.\nEine Grafik über dem Video: grau mit dem Effekt, bunt, wenn das Original zurückkommt."
+  },
+  "nv_0_4_0": {
+    "message": "Regler für jeden Klang, benannt nach echten Dingen (Wandstärke, Entfernung …).\nRunder Knopf auf der YouTube-Seite, der das Panel über dem Video öffnet."
+  },
+  "nv_0_1_0": {
+    "message": "Erste Version: Drück Q und wechsle von schlechtem Klang zur Originalqualität, ohne Unterbrechung."
+  },
+  "lang": {
+    "message": "de"
+  },
+  "p_teclaQ": {
+    "message": "Mit der Taste Q umschalten"
+  },
+  "p_tamano": {
+    "message": "Größe"
+  },
+  "p_tamano_p": {
+    "message": "Klein"
+  },
+  "p_tamano_m": {
+    "message": "Normal"
+  },
+  "p_tamano_g": {
+    "message": "Groß"
   }
 }

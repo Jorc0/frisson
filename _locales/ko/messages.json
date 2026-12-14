@@ -12,7 +12,7 @@
     "message": "▼ {nombre}"
   },
   "a_otra": {
-    "message": "다른 확장 프로그램이 이미 이 영상의 오디오를 쓰고 있어요(이퀄라이저나 볼륨 부스터?)"
+    "message": "다른 확장 프로그램(이퀄라이저?)이 이미 이 영상의 오디오를 쓰고 있어요"
   },
   "a_sinVideo": {
     "message": "이 페이지에는 영상이 없어요"
@@ -63,7 +63,7 @@
     "message": "과하게 압축된 영상"
   },
   "e_comprimido_d": {
-    "message": "퍼 가고 또 퍼 간 영상처럼 먹먹하고 답답해요. 40 kbps 이하, 모노."
+    "message": "퍼 가고 또 퍼 간 영상처럼 먹먹하고 답답해요."
   },
   "c_comprimido_kbps": {
     "message": "음질"
@@ -447,7 +447,7 @@
     "message": "째짐"
   },
   "p_permiso": {
-    "message": "허용하기 전까지 브라우저가 이 확장 프로그램을 YouTube에 들여보내지 않아요."
+    "message": "Frisson이 YouTube에서 작동하려면 허용이 필요해요."
   },
   "p_permitir": {
     "message": "YouTube에서 허용"
@@ -463,9 +463,6 @@
   },
   "p_con": {
     "message": "효과 적용"
-  },
-  "p_efectos": {
-    "message": "효과"
   },
   "p_ajustes": {
     "message": "설정"
@@ -536,9 +533,6 @@
   "p_ahora": {
     "message": "지금 재생 중"
   },
-  "p_mas": {
-    "message": "설정 더 보기"
-  },
   "p_pista": {
     "message": "영상에서 Q를 누르고, 들으면서 조절해 보세요."
   },
@@ -603,7 +597,7 @@
     "message": "원"
   },
   "p_visual_nota": {
-    "message": "효과로 바꾸면 회색으로 칙칙하게 나타났다가, 원래 음질로 돌아오면 확 색이 살아나고 몇 초 뒤 사라져요. ‘효과 없이도’를 켜면 모든 영상에 나오지만, 그러면 Frisson이 각 영상의 오디오를 맡기 때문에 다른 오디오 확장 프로그램(이퀄라이저, 볼륨 부스터)은 동시에 쓸 수 없어요."
+    "message": "효과 중에는 회색, 원래 음질로 돌아오면 확 색이 살아나요."
   },
   "p_visual_siempre": {
     "message": "효과 없이도"
@@ -615,7 +609,7 @@
     "message": "모든 영상을 효과로 시작"
   },
   "p_seguir": {
-    "message": "YouTube가 다음 영상을 자동 재생해도 효과 유지"
+    "message": "다음 영상이 자동 재생돼도 효과 유지"
   },
   "p_avisos": {
     "message": "영상 위 알림"
@@ -625,5 +619,110 @@
   },
   "b_abrir": {
     "message": "Frisson 열기"
+  },
+  "p_visual_siempre_t": {
+    "message": "모든 영상의 오디오를 쓰기 때문에 이퀄라이저나 볼륨 부스터는 같이 쓸 수 없어요."
+  },
+  "p_novedades": {
+    "message": "새로운 기능"
+  },
+  "p_acerca": {
+    "message": "정보"
+  },
+  "p_nuevo": {
+    "message": "새 소식"
+  },
+  "p_aviso_novedad": {
+    "message": "Frisson이 업데이트되었습니다. 새로운 기능 보기"
+  },
+  "p_version": {
+    "message": "버전 {v}"
+  },
+  "p_tienes": {
+    "message": "현재 버전은 {v}입니다."
+  },
+  "p_privacidad": {
+    "message": "어떤 데이터도 수집하지 않습니다. 모든 것이 브라우저 안에서 일어납니다."
+  },
+  "p_web": {
+    "message": "웹사이트"
+  },
+  "p_opinar": {
+    "message": "의견 보내기"
+  },
+  "p_codigo": {
+    "message": "소스 코드"
+  },
+  "p_licencia": {
+    "message": "라이선스 (GPL-3.0)"
+  },
+  "p_creditos": {
+    "message": "아이콘: Lucide (ISC). 글꼴: Archivo, Instrument Serif, Schibsted Grotesk (OFL)."
+  },
+  "p_sitio": {
+    "message": "YouTube에서 위치"
+  },
+  "p_sitio_si": {
+    "message": "왼쪽 위"
+  },
+  "p_sitio_sd": {
+    "message": "오른쪽 위"
+  },
+  "p_sitio_ii": {
+    "message": "왼쪽 아래"
+  },
+  "p_sitio_id": {
+    "message": "오른쪽 아래"
+  },
+  "p_sitio_libre": {
+    "message": "자유"
+  },
+  "p_sitio_nota": {
+    "message": "위쪽을 끌어 옮기고, 모서리를 당겨 크기를 바꾸세요."
+  },
+  "b_asa": {
+    "message": "패널 크기 조절 (더블클릭: 기본 크기)"
+  },
+  "nv_0_8_0": {
+    "message": "설정이 패널 옆의 작은 창에서 열려 더 이상 효과를 가리지 않습니다.\n위쪽 팔레트로 디자인(기기에서는 색상도)을 바로 바꿀 수 있습니다.\n여기서 버전마다 새로운 점을 볼 수 있고, 새 소식이 있으면 조용히 알려 드립니다.\nYouTube에서 패널을 아무 모서리나 원하는 곳으로 옮기고 크기도 바꿀 수 있습니다.\n글을 더 짧고 읽기 쉽게 다듬었습니다.\n키보드와 화면 낭독기로 쓰기 쉬워졌고, Q 키를 끌 수 있습니다."
+  },
+  "nv_0_7_0": {
+    "message": "작은 기기 같은 새 패널: 효과마다 그림이 있는 키, 조절용 노브, 스위치 역할을 하는 화면.\n색상 3가지: 알루미늄, 그래파이트, 월넛.\n다른 디자인도 고를 수 있습니다: 클래식, 곡선, 페달.\nYouTube에서 패널이 둥근 버튼에서 나왔다가 다시 들어갑니다. 핀으로 열어 둘 수 있습니다."
+  },
+  "nv_0_6_2": {
+    "message": "영상 위의 그림이 효과와 함께 나타나고, 원래 소리로 돌아오면 몇 초 뒤 사라집니다.\n항상 보이게 하거나 YouTube Music에서만 보이게 할 수 있습니다."
+  },
+  "nv_0_6_1": {
+    "message": "Firefox뿐 아니라 Chrome, Edge, Brave에서도 작동합니다.\nFrisson 패널이 앞에 있어도 Q로 전환됩니다."
+  },
+  "nv_0_6_0": {
+    "message": "새 이름: Frisson.\n이제 11개 언어 지원: 브라우저 언어를 따릅니다.\nYouTube가 다음 영상을 자동 재생할 때 효과를 유지하는 옵션."
+  },
+  "nv_0_5_0": {
+    "message": "세 그룹, 15가지 효과. 효과마다 조절 장치가 있습니다.\n영상 위의 그림: 효과 중에는 회색, 원래 소리로 돌아오면 컬러."
+  },
+  "nv_0_4_0": {
+    "message": "소리마다 조절 장치. 실제 사물의 이름을 붙였습니다(벽 두께, 거리…).\nYouTube 페이지의 둥근 버튼으로 영상 위에 패널을 엽니다."
+  },
+  "nv_0_1_0": {
+    "message": "첫 버전: Q를 누르면 나쁜 소리에서 원래 음질로 끊김 없이 바뀝니다."
+  },
+  "lang": {
+    "message": "ko"
+  },
+  "p_teclaQ": {
+    "message": "Q 키로 전환"
+  },
+  "p_tamano": {
+    "message": "크기"
+  },
+  "p_tamano_p": {
+    "message": "작게"
+  },
+  "p_tamano_m": {
+    "message": "보통"
+  },
+  "p_tamano_g": {
+    "message": "크게"
   }
 }

@@ -12,7 +12,7 @@
     "message": "▼ {nombre}"
   },
   "a_otra": {
-    "message": "另一个扩展已经在用这个视频的音频了（均衡器还是音量增强器？）"
+    "message": "另一个扩展（均衡器？）已经在用这个视频的音频了"
   },
   "a_sinVideo": {
     "message": "这个页面上没有视频"
@@ -63,7 +63,7 @@
     "message": "压缩过头的视频"
   },
   "e_comprimido_d": {
-    "message": "像被转了一遍又一遍的视频：发闷，没有空气感。低于 40 kbps，单声道。"
+    "message": "像被转了一遍又一遍的视频：发闷，没有空气感。"
   },
   "c_comprimido_kbps": {
     "message": "音质"
@@ -447,7 +447,7 @@
     "message": "刺耳"
   },
   "p_permiso": {
-    "message": "在你允许之前，浏览器不会让这个扩展进入 YouTube。"
+    "message": "Frisson 需要你的允许才能在 YouTube 上运行。"
   },
   "p_permitir": {
     "message": "在 YouTube 上允许"
@@ -463,9 +463,6 @@
   },
   "p_con": {
     "message": "加效果"
-  },
-  "p_efectos": {
-    "message": "效果"
   },
   "p_ajustes": {
     "message": "设置"
@@ -536,9 +533,6 @@
   "p_ahora": {
     "message": "正在播放"
   },
-  "p_mas": {
-    "message": "更多设置"
-  },
   "p_pista": {
     "message": "在视频上按 Q，边听边调。"
   },
@@ -603,7 +597,7 @@
     "message": "圆环"
   },
   "p_visual_nota": {
-    "message": "切换到效果时出现，灰暗无光；回到原始音质时一下子绽放出色彩，几秒后淡出。开启“无效果时也显示”后每个视频都会显示，但 Frisson 会接管每个视频的音频，其他音频扩展（均衡器、音量增强器）就无法同时使用。"
+    "message": "效果时灰暗无光，回到原始音质时绽放出色彩。"
   },
   "p_visual_siempre": {
     "message": "无效果时也显示"
@@ -615,7 +609,7 @@
     "message": "每个视频都从效果开始"
   },
   "p_seguir": {
-    "message": "YouTube 自动播放下一个视频时，保持效果"
+    "message": "下一个视频自动播放时，保持效果"
   },
   "p_avisos": {
     "message": "视频上的提示"
@@ -625,5 +619,110 @@
   },
   "b_abrir": {
     "message": "打开 Frisson"
+  },
+  "p_visual_siempre_t": {
+    "message": "会占用每个视频的音频，均衡器和音量增强器就无法同时使用。"
+  },
+  "p_novedades": {
+    "message": "新功能"
+  },
+  "p_acerca": {
+    "message": "关于"
+  },
+  "p_nuevo": {
+    "message": "新"
+  },
+  "p_aviso_novedad": {
+    "message": "Frisson 已更新：看看有什么新功能"
+  },
+  "p_version": {
+    "message": "版本 {v}"
+  },
+  "p_tienes": {
+    "message": "你的版本是 {v}。"
+  },
+  "p_privacidad": {
+    "message": "不收集任何数据：一切都在你的浏览器里完成。"
+  },
+  "p_web": {
+    "message": "网站"
+  },
+  "p_opinar": {
+    "message": "告诉我们你的看法"
+  },
+  "p_codigo": {
+    "message": "源代码"
+  },
+  "p_licencia": {
+    "message": "许可证 (GPL-3.0)"
+  },
+  "p_creditos": {
+    "message": "图标：Lucide (ISC)。字体：Archivo、Instrument Serif 和 Schibsted Grotesk (OFL)。"
+  },
+  "p_sitio": {
+    "message": "在 YouTube 上的位置"
+  },
+  "p_sitio_si": {
+    "message": "左上"
+  },
+  "p_sitio_sd": {
+    "message": "右上"
+  },
+  "p_sitio_ii": {
+    "message": "左下"
+  },
+  "p_sitio_id": {
+    "message": "右下"
+  },
+  "p_sitio_libre": {
+    "message": "自由"
+  },
+  "p_sitio_nota": {
+    "message": "拖动面板顶部来移动，拖动角落来调整大小。"
+  },
+  "b_asa": {
+    "message": "调整面板大小（双击：恢复默认）"
+  },
+  "nv_0_8_0": {
+    "message": "设置在面板旁边的小窗口里打开，不再挡住效果。\n用顶部的调色板可以马上切换设计（在“设备”里还能换颜色）。\n这里可以看到每个版本的新内容，有新东西时会低调地提醒你。\n在 YouTube 上，可以把面板放到任意角落或任何位置，还能调整大小。\n文字更短，更好读。\n用键盘和读屏软件更方便了，Q 键也可以关闭。"
+  },
+  "nv_0_7_0": {
+    "message": "新面板像一台小设备：每个效果一个带图案的按键，用旋钮调节，屏幕就是开关。\n三种颜色：铝、石墨和胡桃木。\n还有其他设计可选：经典、曲线和踏板。\n在 YouTube 上，面板从圆形按钮里展开，关闭时缩回去。图钉可以让它保持打开。"
+  },
+  "nv_0_6_2": {
+    "message": "视频上的图案随效果出现，恢复原声几秒后消失。\n你可以让它一直显示，或只在 YouTube Music 上显示。"
+  },
+  "nv_0_6_1": {
+    "message": "除了 Firefox，也能在 Chrome、Edge 和 Brave 中使用。\nFrisson 面板在前面时，Q 也能切换。"
+  },
+  "nv_0_6_0": {
+    "message": "新名字：Frisson。\n现在支持 11 种语言，跟随浏览器的语言。\n新选项：YouTube 自动播放下一个视频时保留效果。"
+  },
+  "nv_0_5_0": {
+    "message": "三组共 15 种效果，每种都有自己的调节。\n视频上的图案：效果时是灰色，恢复原声时变成彩色。"
+  },
+  "nv_0_4_0": {
+    "message": "每种声音都有调节，用真实事物命名（墙的厚度、距离……）。\nYouTube 页面上的圆形按钮，可在视频上方打开面板。"
+  },
+  "nv_0_1_0": {
+    "message": "第一个版本：按下 Q，从糟糕的声音切换到原始音质，没有中断。"
+  },
+  "lang": {
+    "message": "zh-CN"
+  },
+  "p_teclaQ": {
+    "message": "用 Q 键切换"
+  },
+  "p_tamano": {
+    "message": "大小"
+  },
+  "p_tamano_p": {
+    "message": "小"
+  },
+  "p_tamano_m": {
+    "message": "标准"
+  },
+  "p_tamano_g": {
+    "message": "大"
   }
 }
