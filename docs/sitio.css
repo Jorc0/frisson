@@ -154,6 +154,7 @@ h1 .entera { transition: color 0.9s ease 0.5s; }
 .fx-vinilo { filter: url(#f-grano) blur(0.014em); color: #b9a483; }
 .fx-casete { filter: blur(0.023em); animation: cinta 2.6s ease-in-out infinite; }
 .fx-8bits { font: bold 0.78em/1.65 ui-monospace, Consolas, monospace; letter-spacing: 0.02em; filter: url(#f-bloques2); }
+.fx-manual { filter: url(#f-grano) blur(0.023em); transform: scaleX(0.86); }
 /* En la portada, letras grandes: el walkie se rompe más y no se encoge (dejaría hueco en la frase). */
 h1 .fx-walkie { transform: none; filter: url(#f-roto-grande) url(#f-grano); }
 @keyframes bombo { 0% { translate: 0 0.07em; } 30%, 100% { translate: 0 0; } }
