@@ -16,6 +16,9 @@
   // Q automática (experimental): el análisis va RETRASO s por delante de lo que se oye (el audio sale con ese
   // retraso), así la apertura del drop cae en el golpe aunque se detecte unos milisegundos después.
   const RETRASO = 0.09;
+  // s que tarda en ponerse o quitarse ese retraso. Mientras cambia, el audio va un poco más lento o más rápido:
+  // en 10 s es un 0,9 % (no se nota); de golpe o en medio segundo se oye como un parón.
+  const RAMPA_RETRASO = 10;
   const FFT = 1024; // ventana de análisis: ~21 ms a 48 kHz
   const CADA = 20; // ms entre análisis
   const CIERRE = 2.5; // s que tarda en cerrarse el sonido cuando la canción se calma
@@ -245,7 +248,10 @@
       salaSeg: 0,
       curva: null,
     };
-    g.params = { seco: g.seco.gain, mojado: g.mojado.gain, lp1: g.lp1.frequency, lp2: g.lp2.frequency, hp: g.hp.frequency };
+    g.params = {
+      seco: g.seco.gain, mojado: g.mojado.gain, lp1: g.lp1.frequency, lp2: g.lp2.frequency, hp: g.hp.frequency,
+      retardo: g.retardo.delayTime,
+    };
     g.mono.channelInterpretation = 'speakers';
     g.cuerpo.gain.value = 0;
     g.temblor.delayTime.value = 0;
@@ -255,7 +261,6 @@
     g.visor.maxDecibels = -20;
     g.escucha.fftSize = FFT;
     g.escucha.smoothingTimeConstant = 0;
-    g.retardo.delayTime.value = retrasoQuerido();
 
     fuente.connect(g.escucha);
     fuente.connect(g.retardo);
@@ -279,6 +284,7 @@
     const t = ctx.currentTime;
     mover(g, 'seco', 1, t, 0);
     mover(g, 'mojado', 0, t, 0);
+    aplicarRetraso(g);
     aplicarCalidad(g);
     return g;
   }
@@ -376,19 +382,19 @@
     suave(g.crujidoNivel.gain, 0.5 * c.crujido * f);
   }
 
-  // Con la Q automática el audio sale RETRASO s tarde; sin ella, sin retraso. El cambio va en medio segundo
-  // (un salto sonaría a corte).
+  // Con la Q automática el audio sale RETRASO s tarde; sin ella, sin retraso. Sale de 0 al enganchar el vídeo
+  // y cambia poco a poco (RAMPA_RETRASO): un salto sería un hueco o un trozo repetido.
   const retrasoQuerido = () => (ajustes && ajustes.activado && ajustes.qAutomatica ? RETRASO : 0);
   // Lo que va retrasado lo que se oye respecto a lo analizado: los cambios del detector se programan con ese desfase.
-  const retraso = () => (grafo ? grafo.retardo.delayTime.value : 0);
+  const retraso = () => {
+    const r = grafo && grafo.rampas.get('retardo');
+    return r ? L.valorEn(r, ctx.currentTime) : 0;
+  };
   function aplicarRetraso(g) {
-    const p = g.retardo.delayTime;
     const v = retrasoQuerido();
-    if (Math.abs(p.value - v) < 1e-4) return;
-    const t = ctx.currentTime;
-    p.cancelScheduledValues(t);
-    p.setValueAtTime(p.value, t);
-    p.linearRampToValueAtTime(v, t + 0.5);
+    const r = g.rampas.get('retardo');
+    if ((r ? r.v1 : 0) === v) return;
+    mover(g, 'retardo', v, ctx.currentTime, RAMPA_RETRASO);
   }
 
   // Lleva un parámetro a 'hacia' entre t0 y t0+dur, saliendo del valor que tenga ahora (o de 'desde').
