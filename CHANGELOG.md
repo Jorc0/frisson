@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.3
+
+- Automatic Q no longer makes the music stop for a moment when it switches on: the small delay it needs now comes in gently over 10 seconds, too slow to hear.
+
 ## 0.8.2
 
 - New experimental setting, off by default: **Automatic Q at the drop**. In songs (YouTube Music, or videos in the Music category), the effect comes in by itself when the music calms down and the original comes back right at the drop. While it is on, the sound runs about 0.1 s late so the drop can be heard coming.
