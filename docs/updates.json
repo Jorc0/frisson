@@ -3,9 +3,9 @@
     "youtube-frisson@jorc0": {
       "updates": [
         {
-          "version": "0.8.2.1",
-          "update_link": "https://github.com/Jorc0/frisson/releases/download/v0.8.2/frisson-0.8.2-firefox.xpi",
-          "update_hash": "sha256:087186b1a08b34402f1ac032d2c0b54340e778eaeaa19fcb63c87d910682163b"
+          "version": "0.8.3.1",
+          "update_link": "https://github.com/Jorc0/frisson/releases/download/v0.8.3/frisson-0.8.3-firefox.xpi",
+          "update_hash": "sha256:0658cf99bf6c7f53553f5e3a266dbc7cb996496e0d3ae99578757f9f97f3beb5"
         }
       ]
     }
