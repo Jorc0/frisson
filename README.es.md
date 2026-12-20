@@ -18,7 +18,7 @@
 
 <img src="docs/images/demo.es.gif" width="800" alt="Frisson en un vídeo: el panel dice «En la habitación de al lado» en letras grises borrosas y el visualizador está gris; se pulsa Q, el nombre pasa a un «Original» dorado, el vello dibujado se eriza y el visualizador se llena de color">
 
-*El GIF no tiene sonido, y el sonido es lo importante: **[míralo con sonido](https://jorc0.github.io/frisson/images/demo.es.mp4)** (13 s), o el **[vídeo de dos minutos con una subida y un drop enteros](https://youtu.be/9bfvnW6WjIY)**.*
+*El GIF no tiene sonido, y el sonido es lo importante: **[míralo con sonido](https://jorc0.github.io/frisson/images/demo.es.mp4)** (13 s), o el **[vídeo de dos minutos con una subida y un drop enteros](https://youtu.be/7JsHS8rSOoU)**.*
 
 </div>
 

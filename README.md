@@ -18,7 +18,7 @@
 
 <img src="docs/images/demo.gif" width="800" alt="Frisson on a video: the panel says 'The room next door' in blurred grey letters and the visualizer is grey; Q is pressed, the name turns into a gold 'Original', the drawn hairs stand up and the visualizer fills with colour">
 
-*The GIF has no sound, and the sound is the point: **[watch it with sound](https://jorc0.github.io/frisson/images/demo.mp4)** (13 s), or the **[two-minute video with a full build-up and drop](https://youtu.be/fCplEPJjjzs)**.*
+*The GIF has no sound, and the sound is the point: **[watch it with sound](https://jorc0.github.io/frisson/images/demo.mp4)** (13 s), or the **[two-minute video with a full build-up and drop](https://youtu.be/L-2OfanP994)**.*
 
 </div>
 
