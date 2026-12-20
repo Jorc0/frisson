@@ -70,6 +70,8 @@
 
   document.addEventListener('play', e => { if (e.target instanceof HTMLVideoElement) elegir(e.target); }, true);
   document.addEventListener('yt-navigate-finish', () => planificar());
+  // Dentro del minirreproductor se cambia de vídeo sin navegar (lista, reproducción automática).
+  document.addEventListener('loadstart', e => { if (e.target === video) planificar(); }, true);
   // Al acabarse un vídeo, YouTube puede pasar solo al siguiente (reproducción automática, listas).
   document.addEventListener('ended', e => { if (e.target === video) fin = { t: Date.now(), estado }; }, true);
   // Un clic o una tecla (menos la Q) después de acabarse es elegir a mano: el siguiente empieza en original.
@@ -83,7 +85,7 @@
 
   function elegirSiFalta() {
     if (video && video.isConnected) return;
-    const v = document.querySelector('#movie_player video, ytmusic-player video, video');
+    const v = document.querySelector('#movie_player video, ytd-miniplayer video, ytmusic-player video, video');
     if (v) elegir(v);
   }
 
@@ -109,7 +111,13 @@
     planificar();
   }
 
-  const idActual = () => L.idDeUrl(location.href);
+  // En el minirreproductor la dirección ya es otra página (inicio, búsqueda…) pero el vídeo sigue
+  // sonando: entonces el identificador se le pide al propio reproductor.
+  function idActual() {
+    const id = L.idDeUrl(location.href);
+    if (id || !video?.isConnected) return id;
+    try { return document.getElementById('movie_player')?.getVideoData?.()?.video_id || null; } catch { return null; }
+  }
 
   // Un vídeo servido desde otro dominio sin permiso (CORS) llega a Web Audio como silencio: no se engancha.
   // YouTube normalmente usa MediaSource (blob:), que sí se puede.

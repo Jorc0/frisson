@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.5
+
+- Works with YouTube's miniplayer: switching to it (I) no longer turns the effect off, and Q keeps working there, also when it moves on to the next video.
+
 ## 0.8.4
 
 - New short description in the browser and the stores, in all 11 languages: hear your songs the way you remember them.
