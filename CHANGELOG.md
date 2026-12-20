@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.8.4
+
+- New short description in the browser and the stores, in all 11 languages: hear your songs the way you remember them.
 ## 0.8.3
 
 - Automatic Q no longer makes the music stop for a moment when it switches on: the small delay it needs now comes in gently over 10 seconds, too slow to hear.

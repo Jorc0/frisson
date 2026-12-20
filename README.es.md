@@ -4,7 +4,7 @@
 
 # Frisson
 
-**Oye la canción desde la habitación de al lado. Pulsa Q. Y luego óyela entera.**
+**Escucha tus canciones como las recuerdas.**
 
 <a href="https://chromewebstore.google.com/detail/frisson/pgjnffjmejdnnkjgbpmlblbfhjnigajd"><img src="docs/images/chrome-web-store.png" width="206" height="58" alt="Disponible en la Chrome Web Store"></a> <a href="https://addons.mozilla.org/es-ES/firefox/addon/frisson/"><img src="docs/images/firefox-get-the-addon.svg" width="172" height="60" alt="Consíguelo para Firefox"></a>
 
@@ -24,17 +24,20 @@
 
 ## Qué es
 
-Una extensión del navegador para YouTube pensada para un momento: la música ha sonado todo el rato apagada, lejos o rota, y de pronto suena entera. Tú eliges cuándo. Pulsa **Q** y el sonido se abre a la calidad original, sin corte y sin que el vídeo vuelva a empezar.
+Una extensión del navegador para YouTube que pone cualquier canción como la oíste una vez: por la megafonía del cole en el recreo, a través de la pared de la fiesta de al lado, en un disco viejo, en la radio del coche de tu padre. Elige un sonido y el vídeo suena a través de él, en directo.
 
-Ese salto es una forma clásica de provocar *[frisson](https://es.wikipedia.org/wiki/Frisson)*, los escalofríos que da cierta música. El cine lo hace cuando una canción sale de la habitación de al lado y llena la pantalla; los DJ, con un filtro que se abre antes del drop. Frisson te deja hacerlo con cualquier vídeo de YouTube, a mano y en el segundo exacto que quieras.
+Una canción nunca es solo la canción: también es dónde la oíste, y oírla así otra vez trae el recuerdo con ella. A algunas personas les basta el sonido, en cualquier momento de la canción: piel de gallina, cosquillas como las del ASMR, *[frisson](https://es.wikipedia.org/wiki/Frisson)*. No le pasa a todo el mundo, ni con los mismos efectos: prueba varios y quédate con los tuyos.
+
+Cuando quieras el contraste, pulsa **Q**: el sonido se abre a la calidad original, sin corte y sin que el vídeo vuelva a empezar.
 
 ## Cómo se usa
 
 1. Abre un vídeo de YouTube.
 2. Elige un efecto en el panel (el botón de la barra del navegador, o el botón redondo que Frisson pone en la página). Desde ese momento el vídeo suena a través de él.
-3. Pulsa **Q** cuando la canción vaya a romper. Otra vez, para volver.
+3. Mueve sus deslizadores hasta que suene como el sitio que recuerdas. Mejor con auriculares.
+4. Pulsa **Q** cuando quieras el original. Otra vez, para volver.
 
-El sonido estropeado es a propósito: es el «antes» que hace que el «después» llegue. Funciona mejor con una canción que conozcas bien, justo antes del estribillo o del drop.
+Funciona mejor con una canción de la que tengas recuerdos. Y si quieres el salto, pulsa Q justo antes del estribillo o del drop.
 
 ![Dos vistas del panel. A la izquierda, el efecto «Vídeo comprimido» puesto, con su nombre borroso en la pantalla oscura. A la derecha, ha vuelto el sonido original, la pantalla se llena de líneas doradas y los ajustes están abiertos en un cajón al lado del panel, así que los efectos siguen a la vista](docs/images/panel.es.png)
 

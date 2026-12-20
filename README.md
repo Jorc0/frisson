@@ -4,7 +4,7 @@
 
 # Frisson
 
-**Hear the song from the room next door. Press Q. Then hear it whole.**
+**Hear your songs the way you remember them.**
 
 <a href="https://chromewebstore.google.com/detail/frisson/pgjnffjmejdnnkjgbpmlblbfhjnigajd"><img src="docs/images/chrome-web-store.png" width="206" height="58" alt="Available in the Chrome Web Store"></a> <a href="https://addons.mozilla.org/firefox/addon/frisson/"><img src="docs/images/firefox-get-the-addon.svg" width="172" height="60" alt="Get the add-on for Firefox"></a>
 
@@ -24,17 +24,20 @@
 
 ## What it is
 
-A browser extension for YouTube built around one moment: the music has been muffled, far away or broken the whole time, and then suddenly it is whole. You choose when. Press **Q** and the sound opens up to full quality, with no cut and no restart.
+A browser extension for YouTube that plays any song the way you once heard it: over the school PA at break time, through the wall of a party next door, on an old record, on your dad's car radio. Pick a sound and the video plays through it, live.
 
-That jump is a classic way to get *[frisson](https://en.wikipedia.org/wiki/Frisson)*, the chills some music gives you. Films do it when a song leaves the room next door and fills the screen; DJs do it with a filter sweep before the drop. Frisson lets you do it to any YouTube video, by hand, at the exact second you want.
+A song is never just the song: it is also where you heard it, and hearing it that way again brings the memory with it. For some people the sound alone is enough, at any moment of the song: goosebumps, ASMR-like tingles, *[frisson](https://en.wikipedia.org/wiki/Frisson)*. Not everyone feels it, and not with the same effects, so try a few and keep your own.
+
+When you want the contrast, press **Q**: the sound opens up to full quality, with no cut and no restart.
 
 ## How to use it
 
 1. Open a video on YouTube.
 2. Pick an effect in the panel (the toolbar button, or the round button Frisson adds to the page). From then on the video plays through it.
-3. Press **Q** when the song is about to hit. Press it again to go back.
+3. Move its sliders until it sounds like the place you remember. Headphones help.
+4. Press **Q** whenever you want the original. Press it again to go back.
 
-The degraded sound is on purpose: it is the "before" that makes the "after" hit. It works best with a song you know well, just before the chorus or the drop.
+It works best with a song you have memories of. And if you want the jump, press Q right before the chorus or the drop.
 
 ![Two views of the panel. Left: the «Compressed video» effect is on, its name blurred on the dark screen. Right: the original sound is back, gold lines fill the screen, and the settings are open in a drawer beside the panel, so the effects stay in view](docs/images/panel.png)
 
