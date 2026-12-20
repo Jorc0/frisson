@@ -6,7 +6,7 @@
 
 **Oye la canción desde la habitación de al lado. Pulsa Q. Y luego óyela entera.**
 
-<a href="https://chromewebstore.google.com/detail/frisson/pgjnffjmejdnnkjgbpmlblbfhjnigajd"><img src="docs/images/chrome-web-store.png" width="206" height="58" alt="Disponible en la Chrome Web Store"></a> <a href="https://addons.mozilla.org/es-ES/firefox/addon/frisson/"><img src="docs/images/firefox-get-the-addon.svg" height="58" alt="Consíguelo para Firefox"></a>
+<a href="https://chromewebstore.google.com/detail/frisson/pgjnffjmejdnnkjgbpmlblbfhjnigajd"><img src="docs/images/chrome-web-store.png" width="206" height="58" alt="Disponible en la Chrome Web Store"></a> <a href="https://addons.mozilla.org/es-ES/firefox/addon/frisson/"><img src="docs/images/firefox-get-the-addon.svg" width="172" height="60" alt="Consíguelo para Firefox"></a>
 
 [![Licencia: GPL-3.0](https://img.shields.io/badge/licencia-GPL--3.0-ffcf40?labelColor=0e0d0c)](LICENSE)
 [![Versión](https://img.shields.io/github/v/release/Jorc0/frisson?label=versi%C3%B3n&color=ffcf40&labelColor=0e0d0c)](https://github.com/Jorc0/frisson/releases/latest)
@@ -70,7 +70,7 @@ En English, Español, Português (Brasil), Français, Deutsch, Italiano, Рус�
 
 **Firefox** (y Zen, LibreWolf, Floorp…), versión 140 o posterior:
 
-<a href="https://addons.mozilla.org/es-ES/firefox/addon/frisson/"><img src="docs/images/firefox-get-the-addon.svg" height="58" alt="Consíguelo para Firefox"></a>
+<a href="https://addons.mozilla.org/es-ES/firefox/addon/frisson/"><img src="docs/images/firefox-get-the-addon.svg" width="172" height="60" alt="Consíguelo para Firefox"></a>
 
 O el mismo archivo firmado por Mozilla, desde GitHub:
 
