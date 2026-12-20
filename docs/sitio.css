@@ -189,7 +189,6 @@ h1 .fx-walkie { transform: none; filter: url(#f-roto-grande) url(#f-grano); }
 .navegadores dt small { display: block; margin-top: 4px; color: var(--tenue); font: 14px/1.4 system-ui, sans-serif; }
 .navegadores dd { margin: 0 0 30px; }
 .navegadores dd:last-child { margin-bottom: 0; }
-.pronto { color: var(--tenue); font: italic 1.2em/1 var(--serif); }
 .navegadores .nota { margin: 10px 0 0; color: var(--tenue); font-size: 15px; }
 
 /* ── Pie: una última hilera de vellos ──────────────────────────────────────────────────────────── */

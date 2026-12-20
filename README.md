@@ -6,9 +6,7 @@
 
 **Hear the song from the room next door. Press Q. Then hear it whole.**
 
-<a href="https://chromewebstore.google.com/detail/frisson/pgjnffjmejdnnkjgbpmlblbfhjnigajd"><img src="docs/images/chrome-web-store.png" width="206" height="58" alt="Available in the Chrome Web Store"></a>
-
-<sub>Firefox: coming soon on addons.mozilla.org · until then, <a href="#install">install the signed file from GitHub</a></sub>
+<a href="https://chromewebstore.google.com/detail/frisson/pgjnffjmejdnnkjgbpmlblbfhjnigajd"><img src="docs/images/chrome-web-store.png" width="206" height="58" alt="Available in the Chrome Web Store"></a> <a href="https://addons.mozilla.org/firefox/addon/frisson/"><img src="docs/images/firefox-get-the-addon.svg" height="58" alt="Get the add-on for Firefox"></a>
 
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-ffcf40?labelColor=0e0d0c)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/Jorc0/frisson?color=ffcf40&labelColor=0e0d0c)](https://github.com/Jorc0/frisson/releases/latest)
@@ -70,7 +68,11 @@ Available in English, Español, Português (Brasil), Français, Deutsch, Italian
 
 ## Install
 
-**Firefox** (and Zen, LibreWolf, Floorp…): *coming soon on addons.mozilla.org*. Until then, the file signed by Mozilla:
+**Firefox** (and Zen, LibreWolf, Floorp…), version 140 or later:
+
+<a href="https://addons.mozilla.org/firefox/addon/frisson/"><img src="docs/images/firefox-get-the-addon.svg" height="58" alt="Get the add-on for Firefox"></a>
+
+Or the same file signed by Mozilla, from GitHub:
 
 1. Download `frisson-<version>-firefox.xpi` from the [latest release](https://github.com/Jorc0/frisson/releases/latest).
 2. Open it with Firefox (or drag it onto a Firefox window) and accept. It stays installed and updates itself.
